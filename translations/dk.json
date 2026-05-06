@@ -1,14 +1,14 @@
 {
   "nav": {
-    "home": "hjem",
-    "about": "om mig",
-    "thoughts": "tanker"
+    "home": "Hjem",
+    "about": "Om mig",
+    "thoughts": "Tanker"
   },
   "home": {
     "location": "Ålborg, Danmark",
     "role": "PhD-studerende @ Ålborg Universitet",
     "field": "Matematik ∩ AI ∩ Kognitiv Videnskab",
-    "tldr": "kort sagt",
+    "tldr": "Kort sagt",
     "summary": "Min forskning udforsker de geometriske fundamenter for multimodal AI, og undersøger hvordan ikke-euklidiske rum bedre kan fange den hierarkiske og kompositionelle natur af visuelle og temporale data. Jeg arbejder på at udvide vision-sprog modeller til at forstå komplekse rumlig-temporal-semantiske relationer i video, og stiller spørgsmålstegn ved om hyperbolske repræsentationer alene er tilstrækkelige, eller om vi har brug for nye geometriske rammer for temporal ræsonnering."
   },
   "about": {
@@ -39,7 +39,7 @@
     "description": "Forskning og tanker om kunstig intelligens, maskinlæring og samfund.",
     "aboutDescription": "Forskning og tanker om kunstig intelligens, maskinlæring og samfund.",
     "thoughtsDescription": "Tanker og skrifter om forskning, teknologi og ideer.",
-    "titleAbout": "À: om mig",
-    "titleThoughts": "À: tanker"
+    "titleAbout": "À: OM MIG",
+    "titleThoughts": "À: TANKER"
   }
 }

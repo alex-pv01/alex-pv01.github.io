@@ -1,14 +1,14 @@
 {
   "nav": {
-    "home": "inici",
-    "about": "sobre mi",
-    "thoughts": "reflexions"
+    "home": "Inici",
+    "about": "Sobre mi",
+    "thoughts": "Reflexions"
   },
   "home": {
     "location": "Aalborg, Dinamarca",
     "role": "Doctorand @ Universitat d'Aalborg",
     "field": "Matemàtiques ∩ IA ∩ Ciència Cognitiva",
-    "tldr": "resum",
+    "tldr": "Resum",
     "summary": "La meva recerca explora els fonaments geomètrics de la IA multimodal, investigant com els espais no euclidians poden capturar millor la naturalesa jeràrquica i composicional de les dades visuals i temporals. Estic treballant en estendre els models de visió i llenguatge per entendre relacions espai-temporal-semàntiques complexes en vídeo, qüestionant si les representacions hiperbòliques són suficients per si soles o si necessitem nous marcs geomètrics per al raonament temporal."
   },
   "about": {
@@ -39,7 +39,7 @@
     "description": "Recerca i reflexions sobre intel·ligència artificial, aprenentatge automàtic i societat.",
     "aboutDescription": "Recerca i reflexions sobre intel·ligència artificial, aprenentatge automàtic i societat.",
     "thoughtsDescription": "Reflexions i escrits sobre recerca, tecnologia i idees.",
-    "titleAbout": "À: sobre mi",
-    "titleThoughts": "À: reflexions"
+    "titleAbout": "À: SOBRE MI",
+    "titleThoughts": "À: REFLEXIONS"
   }
 }
