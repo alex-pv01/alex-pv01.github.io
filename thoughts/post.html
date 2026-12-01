@@ -15,7 +15,7 @@
     <link rel="me" href="https://x.com/alexpujolv">
 
     <!-- Marked.js for Markdown parsing -->
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 
     <!-- MathJax for LaTeX equations -->
     <script>
@@ -212,8 +212,10 @@
         const urlParams = new URLSearchParams(window.location.search);
         const mdFile = urlParams.get('md');
 
-        if (!mdFile) {
-            document.getElementById('post-content').innerHTML = '<p>Error: No markdown file specified.</p>';
+        // Only plain file names in this folder: a URL here would render
+        // someone else's HTML on this site.
+        if (!mdFile || !/^[\w-]+\.md$/.test(mdFile)) {
+            document.getElementById('post-content').innerHTML = '<p>Error: no valid post specified.</p>';
         } else {
             // Fetch and render the markdown file
             fetch(mdFile)
