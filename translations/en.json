@@ -30,6 +30,7 @@
     "tags": "Tags",
     "tagAll": "all",
     "loading": "Loading posts...",
+    "noPosts": "No posts yet.",
     "noPostsFound": "No posts found with the selected tags."
   },
   "post": {

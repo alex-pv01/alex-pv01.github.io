@@ -24,11 +24,11 @@
         return path.split('.').reduce((curr, key) => curr?.[key], obj);
     }
 
-    // Apply translations to all elements with data-i18n attribute
-    function applyTranslations(translations) {
+    // Apply translations to all elements with data-i18n attribute under root
+    function applyTranslations(translations, root = document) {
         if (!translations) return;
 
-        const elements = document.querySelectorAll('[data-i18n]');
+        const elements = root.querySelectorAll('[data-i18n]');
         elements.forEach(element => {
             const key = element.getAttribute('data-i18n');
             const translation = getNestedValue(translations, key);
@@ -46,43 +46,33 @@
         });
 
         // Update document title based on current page
-        updateDocumentTitle(translations);
+        if (root === document) updateDocumentTitle(translations);
     }
 
-    // Update the document title based on the current page
+    // Title and meta description keys per page; pages not listed here
+    // (e.g. thoughts/post.html) set their own title and description.
+    const PAGE_META = {
+        'index.html': { description: 'meta.description' },
+        'about.html': { title: 'meta.titleAbout', description: 'meta.aboutDescription' },
+        'publications.html': { title: 'meta.titlePublications', description: 'meta.publicationsDescription' },
+        'thoughts.html': { title: 'meta.titleThoughts', description: 'meta.thoughtsDescription' }
+    };
+
+    // Update the document title and meta description of the current page
     function updateDocumentTitle(translations) {
-        const path = window.location.pathname;
-        let titleKey = null;
-        let descriptionKey = null;
+        const page = window.location.pathname.split('/').pop() || 'index.html';
+        const keys = PAGE_META[page];
+        if (!keys) return;
 
-        if (path.includes('about.html')) {
-            titleKey = 'meta.titleAbout';
-            descriptionKey = 'meta.aboutDescription';
-        } else if (path.includes('thoughts.html')) {
-            titleKey = 'meta.titleThoughts';
-            descriptionKey = 'meta.thoughtsDescription';
-        } else {
-            // index.html
-            descriptionKey = 'meta.description';
+        const title = keys.title && getNestedValue(translations, keys.title);
+        if (title) {
+            document.title = title;
         }
 
-        // Update title
-        if (titleKey) {
-            const title = getNestedValue(translations, titleKey);
-            if (title) {
-                document.title = title;
-            }
-        }
-
-        // Update meta description
-        if (descriptionKey) {
-            const description = getNestedValue(translations, descriptionKey);
-            if (description) {
-                const metaDescription = document.querySelector('meta[name="description"]');
-                if (metaDescription) {
-                    metaDescription.setAttribute('content', description);
-                }
-            }
+        const description = keys.description && getNestedValue(translations, keys.description);
+        const metaDescription = document.querySelector('meta[name="description"]');
+        if (description && metaDescription) {
+            metaDescription.setAttribute('content', description);
         }
     }
 
@@ -110,7 +100,6 @@
         if (translations) {
             currentTranslations = translations;
             applyTranslations(translations);
-            console.log(`Language switched to: ${lang}`);
         }
     }
 
@@ -137,6 +126,11 @@
             });
         });
     }
+
+    // Let pages translate content they add after load
+    window.i18n = {
+        apply: root => applyTranslations(currentTranslations, root)
+    };
 
     // Initialize when DOM is ready
     if (document.readyState === 'loading') {

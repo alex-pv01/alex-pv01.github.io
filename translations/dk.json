@@ -30,6 +30,7 @@
     "tags": "Tags",
     "tagAll": "alle",
     "loading": "Indlæser indlæg...",
+    "noPosts": "Ingen indlæg endnu.",
     "noPostsFound": "Ingen indlæg fundet med de valgte tags."
   },
   "post": {

@@ -30,6 +30,7 @@
     "tags": "Etiquetes",
     "tagAll": "totes",
     "loading": "Carregant publicacions...",
+    "noPosts": "Encara no hi ha cap entrada.",
     "noPostsFound": "No s'han trobat publicacions amb les etiquetes seleccionades."
   },
   "post": {

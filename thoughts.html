@@ -224,19 +224,25 @@
                 }
 
                 // Extract excerpt (first paragraph, cleaned)
-                const excerpt = content
+                const firstParagraph = content
                     .replace(/<[^>]*>/g, '') // Remove HTML tags
                     .replace(/[#*`]/g, '') // Remove markdown symbols
                     .split('\n\n')
-                    .filter(p => p.trim().length > 0)[0]
-                    .substring(0, 250)
-                    .trim() + '...';
+                    .find(p => p.trim().length > 0) || '';
+                const excerpt = firstParagraph.substring(0, 250).trim() + '...';
 
                 allPosts.push({ mdFile, title, date, tags, excerpt });
 
             } catch (error) {
                 console.error(`Error loading ${mdFile}:`, error);
             }
+        }
+
+        if (allPosts.length === 0) {
+            document.getElementById('tag-filter').style.display = 'none';
+            postsList.innerHTML = '<li style="color: #999;" data-i18n="thoughts.noPosts">No posts yet.</li>';
+            window.i18n?.apply(postsList);
+            return;
         }
 
         // Sort posts by date (newest first)
@@ -261,10 +267,12 @@
         // Add "All" button
         const allButton = document.createElement('span');
         allButton.className = 'tag' + (selectedTags.size === 0 ? ' active' : '');
+        allButton.dataset.all = 'true';
         allButton.setAttribute('data-i18n', 'thoughts.tagAll');
         allButton.textContent = 'all';
         allButton.onclick = () => clearTagFilters();
         tagButtons.appendChild(allButton);
+        window.i18n?.apply(tagButtons);
 
         // Add button for each tag
         const sortedTags = Array.from(allTags).sort();
@@ -272,6 +280,7 @@
             const tagButton = document.createElement('span');
             tagButton.className = 'tag' + (selectedTags.has(tag) ? ' active' : '');
             tagButton.textContent = tag;
+            tagButton.dataset.tag = tag;
             tagButton.onclick = () => toggleTag(tag);
             tagButtons.appendChild(tagButton);
         });
@@ -305,10 +314,10 @@
 
         // Update active state of tag buttons
         document.querySelectorAll('#tag-buttons .tag').forEach(btn => {
-            if (btn.textContent === 'all') {
+            if (btn.dataset.all) {
                 btn.classList.toggle('active', selectedTags.size === 0);
             } else {
-                btn.classList.toggle('active', selectedTags.has(btn.textContent));
+                btn.classList.toggle('active', selectedTags.has(btn.dataset.tag));
             }
         });
 
@@ -322,11 +331,7 @@
 
         // Update active state
         document.querySelectorAll('#tag-buttons .tag').forEach(btn => {
-            if (btn.textContent === 'all') {
-                btn.classList.add('active');
-            } else {
-                btn.classList.remove('active');
-            }
+            btn.classList.toggle('active', Boolean(btn.dataset.all));
         });
 
         displayPosts();
@@ -356,6 +361,7 @@
 
         if (filteredPosts.length === 0) {
             postsList.innerHTML = '<li style="color: #999;" data-i18n="thoughts.noPostsFound">No posts found with the selected tags.</li>';
+            window.i18n?.apply(postsList);
             return;
         }
 
