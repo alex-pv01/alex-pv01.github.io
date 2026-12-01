@@ -166,29 +166,10 @@ blockquote cite:before {
     font-weight: bold;
 }
 
-/* Decorative mesh gradient background (currently unused) */
-.mesh {
-    opacity: 0.6;
-    background-color:hsla(200,100%,50%,1);
-    background-image:
-    radial-gradient(at 40% 20%, hsla(183,100%,74%,1) 0px, transparent 50%),
-    radial-gradient(at 80% 0%, hsla(189,100%,56%,1) 0px, transparent 50%),
-    radial-gradient(at 0% 50%, hsla(181,100%,93%,1) 0px, transparent 50%),
-    radial-gradient(at 80% 50%, hsla(340,100%,76%,1) 0px, transparent 50%),
-    radial-gradient(at 0% 100%, hsla(158,100%,77%,1) 0px, transparent 50%),
-    radial-gradient(at 80% 100%, hsla(242,100%,70%,1) 0px, transparent 50%);
-}
-
 
 /* ========================================
    LAYOUT STRUCTURE
    ======================================== */
-
-/* Particle.js background container */
-#particles-js {
-    width: 100%;
-    height: 100vh;
-}
 
 /* Main content container */
 .content {
@@ -311,16 +292,6 @@ blockquote cite:before {
    CONTENT SECTIONS
    ======================================== */
 
-/* Divider line */
-.divider::before {
-    content: "";
-    border-top: 1pt solid #AAA;
-    display: block;
-    width: 20%;
-    margin: auto;
-    margin-bottom: 2em;
-}
-
 /* Paragraph sections */
 .paragraph {
     clear: both;
@@ -338,19 +309,6 @@ blockquote cite:before {
     font-style: normal;
     font-weight: bold;
     margin-right: 2em;
-}
-
-/* Horizontal link bar */
-ul.link-bar {
-    list-style: none;
-    clear: both;
-    padding-left: 0;
-    text-align: center;
-}
-
-ul.link-bar li {
-    display: inline;
-    margin: 0 1em;
 }
 
 
@@ -383,19 +341,6 @@ ul.my-stuff > li:before {
     left: -1.5em;
 }
 
-/* Share links spacing */
-#share > a {
-    margin-left: 0.5em;
-}
-
-/* Custom icons for specific list items in #stuff section */
-#stuff > ul.my-stuff > li:nth-child(1):before { content: "\F885"; }
-#stuff > ul.my-stuff > li:nth-child(2):before { content: "\F5E7"; }
-#stuff > ul.my-stuff > li:nth-child(3):before { content: "\F828"; }
-#stuff > ul.my-stuff > li:nth-child(4):before { content: "\F444"; }
-
-/* Paper icon for recent papers list */
-#recent-papers > ul.my-stuff > li:before { content: "\F194"; }
 
 
 /* ========================================
