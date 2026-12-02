@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="600" height="300">
+<rect width="600" height="300" fill="#e3f3fe"/>
+<circle cx="150" cy="150" r="110" fill="none" stroke="#00b0ff" stroke-width="3"/>
+<circle cx="300" cy="150" r="110" fill="none" stroke="#FF4F00" stroke-width="3"/>
+<circle cx="450" cy="150" r="110" fill="none" stroke="#228B22" stroke-width="3"/>
+<text x="300" y="285" font-family="monospace" font-size="16" text-anchor="middle" fill="#333">test-figure.svg, 600 x 300</text>
+</svg>
