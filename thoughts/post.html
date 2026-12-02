@@ -128,6 +128,7 @@
                 float: none;
                 margin-right: 0;
                 width: 100%;
+                box-sizing: border-box;
                 border-left: 3px solid var(--highlight-first);
                 padding-left: 1em;
                 margin: 1em 0;
@@ -402,13 +403,26 @@
             if (r.top < box.top || r.bottom > box.bottom) toc.scrollTop += r.top - box.top - box.height / 3;
         }
 
+        // Inline maths cannot break across lines: a formula wider than its
+        // paragraph (on a phone) scrolls sideways on its own instead
+        function fitInlineMath() {
+            document.querySelectorAll('#post-content mjx-container:not([display="true"])').forEach(m => {
+                const parent = m.parentElement.getBoundingClientRect();
+                if (m.getBoundingClientRect().width > parent.width) {
+                    Object.assign(m.style, { display: 'inline-block', maxWidth: '100%', overflowX: 'auto', verticalAlign: 'middle' });
+                }
+            });
+        }
+
         // Render math equations - wait for MathJax to be ready
         function renderMath() {
             const checkMathJax = () => {
                 if (window.MathJax && window.MathJax.typesetPromise) {
-                    MathJax.typesetPromise([document.getElementById('post-content')]).catch((err) => {
-                        console.error('MathJax rendering error:', err);
-                    });
+                    MathJax.typesetPromise([document.getElementById('post-content')])
+                        .then(fitInlineMath)
+                        .catch((err) => {
+                            console.error('MathJax rendering error:', err);
+                        });
                 } else {
                     // MathJax not ready yet, check again in 100ms
                     setTimeout(checkMathJax, 100);

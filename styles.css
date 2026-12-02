@@ -63,8 +63,10 @@
    BASE STYLES
    ======================================== */
 
+/* No margin and no 100vw width: either made every page a few pixels wider
+   than the screen, so it could be dragged sideways */
 body {
-    width: 100vw;
+    margin: 0;
     height: 100vh;
     font-family: 'Atkinson Hyperlegible', sans-serif;
     font-size: 17px;
@@ -203,6 +205,7 @@ blockquote cite:before {
     width: var(--column);
     max-width: 100%;
     padding: 20px 20px;
+    overflow-wrap: break-word;   /* long URLs and words wrap instead of widening the page */
 }
 
 .content b {
@@ -296,6 +299,7 @@ blockquote cite:before {
     list-style: none;
     clear: both;
     width: 100%;
+    padding: 0;
     text-align: center;
     font-size: 1.25em;
 }
