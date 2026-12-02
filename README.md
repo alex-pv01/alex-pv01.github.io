@@ -18,8 +18,16 @@ It is a static site with plain HTML, CSS and JavaScript and no build step. GitHu
 | `js/language.js` | Language switcher, applies `translations/*.json` |
 | `js/theme.js` | Light/dark theme, follows the system setting until toggled |
 | `js/mobile-menu.js` | Menu button for the theme and language controls on small screens |
+| `js/motif.js` | The animated background (see below) |
 | `styles.css` | All shared styles; colours are CSS variables at the top |
+| `fonts/` | Computer Modern (CMU Serif) for headings, under the SIL Open Font License |
 | `.nojekyll` | Tells GitHub Pages to serve files as they are, without Jekyll |
+
+## Colours and background
+
+Three colours, fire, water and plant, are CSS variables at the top of `styles.css`. Each has three forms: the plain one for drawings (`--fire`), a darker one for text with enough contrast (`--fire-ink`), and a pale one for fills (`--fire-tint`).
+
+The background is the Farey tessellation and its Ford horocycles, built in the Lorentz (hyperboloid) model and projected so that the boundary circle sits just off screen. Geodesics are drawn in water, horocycles in fire. It drifts slowly and leans towards the pointer, stays still when the system asks for reduced motion, and fades out behind the text column. The constants at the top of `js/motif.js` set its depth and density.
 
 ## Run locally
 
