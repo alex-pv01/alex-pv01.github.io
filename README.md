@@ -20,6 +20,7 @@ It is a static site with plain HTML, CSS and JavaScript and no build step. GitHu
 | `js/home.js` | Fills the home page's sections and places its menu |
 | `js/posts.js` | Reads the posts' front matter, for the home and thoughts pages |
 | `data/software.json`, `data/news.json` | Software and news shown on the home page |
+| `img/me.jpeg`, `img/me-300.jpg` | The portrait: full size for link previews, 300 px for the home page |
 | `img/software/` | Pictures for the software cards |
 | `js/motif.js` | The animated background (see below) |
 | `styles.css` | All shared styles; colours are CSS variables at the top |
