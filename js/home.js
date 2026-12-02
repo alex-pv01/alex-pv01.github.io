@@ -170,7 +170,8 @@
         if (!posts.length) return;
         const list = document.getElementById('thoughts-list');
         for (const post of posts.slice(0, MAX_LIST)) {
-            const a = make('a', 'row-title', post.title);
+            const a = make('a', 'row-title');
+            a.innerHTML = post.title;   // our own posts: may hold <em>, as on the thoughts page
             a.href = `thoughts/post.html?md=${encodeURIComponent(post.mdFile)}`;
             list.appendChild(row(post.date, a));
         }

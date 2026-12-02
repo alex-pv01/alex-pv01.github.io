@@ -17,12 +17,18 @@ window.posts = {
             }
         }
 
-        posts.sort((a, b) => new Date(b.date) - new Date(a.date));
+        // newest first; a post whose date cannot be read goes last
+        const time = post => { const t = Date.parse(post.date); return isNaN(t) ? -Infinity : t; };
+        posts.sort((a, b) => { const d = time(b) - time(a); return isNaN(d) ? 0 : d; });
         return posts;
     }
 };
 
-// Title, date and tags from the front matter, and the first paragraph as an excerpt
+// A front matter value without the quotes around it, if any: title: "Àlex's post"
+const unquote = value => value.trim().replace(/^(['"])(.*)\1$/, '$2');
+
+// Title, date and tags from the front matter, the text after it, and its first
+// paragraph as an excerpt. The title may hold HTML such as <em>.
 function parsePost(mdFile, markdown) {
     const frontmatterRegex = /^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/;
     const match = markdown.match(frontmatterRegex);
@@ -40,8 +46,8 @@ function parsePost(mdFile, markdown) {
         const dateMatch = frontmatter.match(/date:\s*(.+)/);
         const tagsMatch = frontmatter.match(/tags:\s*\[(.+)\]/);
 
-        if (titleMatch) title = titleMatch[1].replace(/['"]/g, '');
-        if (dateMatch) date = dateMatch[1].replace(/['"]/g, '');
+        if (titleMatch) title = unquote(titleMatch[1]);
+        if (dateMatch) date = unquote(dateMatch[1]);
         if (tagsMatch) tags = tagsMatch[1].split(',').map(t => t.trim());
     }
 
@@ -52,5 +58,5 @@ function parsePost(mdFile, markdown) {
         .find(p => p.trim().length > 0) || '';
     const excerpt = firstParagraph.substring(0, 250).trim() + '...';
 
-    return { mdFile, title, date, tags, excerpt };
+    return { mdFile, title, date, tags, excerpt, content };
 }

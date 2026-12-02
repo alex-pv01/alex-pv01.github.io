@@ -210,6 +210,7 @@
 
     <script src="../js/language.js"></script>
     <script src="../js/mobile-menu.js"></script>
+<script src="../js/posts.js"></script>
 <script src="../js/motif.js"></script>
     <script>
         // Get the markdown file from URL parameter
@@ -228,28 +229,12 @@
                     return response.text();
                 })
                 .then(markdown => {
-                    // Parse frontmatter (title and date)
-                    const frontmatterRegex = /^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/;
-                    const match = markdown.match(frontmatterRegex);
-
-                    let title = 'Untitled';
-                    let date = '';
-                    let content = markdown;
-
-                    if (match) {
-                        // Parse frontmatter
-                        const frontmatter = match[1];
-                        content = match[2];
-
-                        const titleMatch = frontmatter.match(/title:\s*(.+)/);
-                        const dateMatch = frontmatter.match(/date:\s*(.+)/);
-
-                        if (titleMatch) title = titleMatch[1].replace(/['"]/g, '');
-                        if (dateMatch) date = dateMatch[1].replace(/['"]/g, '');
-                    }
+                    // Front matter (title and date) and the text after it: js/posts.js
+                    const { title, date, content } = parsePost(mdFile, markdown);
+                    const plainTitle = title.replace(/<[^>]*>/g, '');
 
                     // Update page title and header
-                    document.title = `À: ${title}`;
+                    document.title = `À: ${plainTitle}`;
 
                     // Update meta description with first paragraph or excerpt
                     const firstParagraph = content.split('\n\n')[0].replace(/[#*`]/g, '').substring(0, 200);
@@ -261,7 +246,7 @@
                     // Update Open Graph tags
                     const ogTitle = document.querySelector('meta[property="og:title"]');
                     if (ogTitle) {
-                        ogTitle.setAttribute('content', `${title} - Àlex Pujol Vidal`);
+                        ogTitle.setAttribute('content', `${plainTitle} - Àlex Pujol Vidal`);
                     }
 
                     // Set post title with highlighted À: prefix
