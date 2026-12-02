@@ -1018,7 +1018,7 @@ h1 {
 }
 
 @media screen and (max-width: 599px) {
-    .about-me [itemprop="description"]:not(.open) {
+    .about-me .summary-text:not(.open) {
         display: -webkit-box;
         -webkit-line-clamp: 4;
         -webkit-box-orient: vertical;

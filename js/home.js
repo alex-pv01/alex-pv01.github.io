@@ -201,7 +201,7 @@
     // On phones the abstract is folded to a few lines (styles.css)
     function foldSummary() {
         const button = document.querySelector('.summary-more');
-        const text = document.querySelector('.about-me [itemprop="description"]');
+        const text = document.querySelector('.about-me .summary-text');
         if (!button || !text) return;
         button.addEventListener('click', () => {
             const open = text.classList.toggle('open');

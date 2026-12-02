@@ -30,12 +30,52 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" media="screen" href="styles.css">
     <link rel="me" href="https://x.com/alexpujolv">
+    <!-- Who this site is about, for search engines (schema.org) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://alex-pv01.github.io/",
+        "mainEntity": {
+            "@type": "Person",
+            "@id": "https://alex-pv01.github.io/#me",
+            "name": "Àlex Pujol Vidal",
+            "url": "https://alex-pv01.github.io/",
+            "image": "https://alex-pv01.github.io/img/me.jpeg",
+            "jobTitle": "PhD student",
+            "description": "PhD student at Aalborg University, researching the geometry of multimodal AI: hyperbolic representations of images and video.",
+            "affiliation": {
+                "@type": "CollegeOrUniversity",
+                "name": "Aalborg University",
+                "url": "https://www.en.aau.dk/"
+            },
+            "memberOf": {
+                "@type": "ResearchOrganization",
+                "name": "Visual Analysis and Perception Lab",
+                "url": "https://vap.aau.dk/"
+            },
+            "alumniOf": {
+                "@type": "CollegeOrUniversity",
+                "name": "University of Barcelona",
+                "url": "https://web.ub.edu/"
+            },
+            "sameAs": [
+                "https://www.linkedin.com/in/alexpujolv/",
+                "https://scholar.google.com/citations?user=KtNIzQcAAAAJ",
+                "https://github.com/alex-pv01",
+                "https://x.com/alexpujolv",
+                "https://alexpujolv.substack.com/",
+                "https://orcid.org/0009-0004-0126-6692"
+            ]
+        }
+    }
+    </script>
     
 <script src="js/theme.js"></script>
 </head>
-<body class="home" itemtype="https://schema.org/ProfilePage" itemscope>
+<body class="home">
 	
-    <div class="content home" itemprop="mainEntity" itemtype="https://schema.org/Person" itemscope="">
+    <div class="content home">
         <!-- The menu sticks to the top once scrolled there. js/home.js points
              the section links at the sections it fills and hides the rest;
              without JavaScript they lead to the pages. The latest work, right
@@ -51,7 +91,7 @@
         <div class="home-hero">
             <section class="vcard">
                 <img src="img/me.jpeg" alt="Àlex Pujol Vidal" itemprop="image">
-                <h1 itemprop="name"><span style="color: var(--highlight-first);">À</span>lex<span style="font-weight: 400;margin-left:0.1ex;"> Pujol Vidal</span></h1>
+                <h1><span style="color: var(--highlight-first);">À</span>lex<span style="font-weight: 400;margin-left:0.1ex;"> Pujol Vidal</span></h1>
                 <p class="labels">
                     <span class="first" data-i18n="home.role">PhD Student @ Aalborg University</span><br>
                     <span data-i18n="home.field">Mathematics ∩ AI ∩ Cognitive Science</span><br>
@@ -63,18 +103,18 @@
             </section>
             <section class="about-me paragraph" id="about-me">
                 <p><i data-i18n="home.tldr">tl;dr</i></p>
-                <p itemprop="description" data-i18n="home.summary">My research explores the geometric foundations of multimodal AI, investigating how non-Euclidean spaces can better capture the hierarchical and compositional nature of visual and temporal data. I'm working on extending vision-language models to understand complex spatio-temporal-semantic relationships in video, questioning whether hyperbolic representations alone are sufficient or if we need novel geometric frameworks for temporal reasoning.</p>
+                <p class="summary-text" data-i18n="home.summary">My research explores the geometric foundations of multimodal AI, investigating how non-Euclidean spaces can better capture the hierarchical and compositional nature of visual and temporal data. I'm working on extending vision-language models to understand complex spatio-temporal-semantic relationships in video, questioning whether hyperbolic representations alone are sufficient or if we need novel geometric frameworks for temporal reasoning.</p>
                 <button class="summary-more" type="button" data-i18n="home.readMore">Read more</button>
             </section>
             <section class="social paragraph" id="social">
                 <ul class="links">
-                    <li><a href="https://www.linkedin.com/in/alexpujolv/" title="LinkedIn" aria-label="LinkedIn" itemprop="sameAs" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a></li>
-                    <li><a href="https://scholar.google.com/citations?user=KtNIzQcAAAAJ&hl=ca" title="Google Scholar" aria-label="Google Scholar" itemprop="sameAs" target="_blank" rel="noopener"><i class="bi bi-mortarboard-fill"></i></a></li>
-                    <li><a href="https://github.com/alex-pv01" title="GitHub" aria-label="GitHub" itemprop="sameAs" target="_blank" rel="noopener"><i class="bi bi-github"></i></a></li>
-                    <li><a href="https://x.com/alexpujolv" title="X" aria-label="X" itemprop="sameAs" target="_blank" rel="noopener"><i class="bi bi-twitter-x"></i></a></li>
+                    <li><a href="https://www.linkedin.com/in/alexpujolv/" title="LinkedIn" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a></li>
+                    <li><a href="https://scholar.google.com/citations?user=KtNIzQcAAAAJ&hl=ca" title="Google Scholar" aria-label="Google Scholar" target="_blank" rel="noopener"><i class="bi bi-mortarboard-fill"></i></a></li>
+                    <li><a href="https://github.com/alex-pv01" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener"><i class="bi bi-github"></i></a></li>
+                    <li><a href="https://x.com/alexpujolv" title="X" aria-label="X" target="_blank" rel="noopener"><i class="bi bi-twitter-x"></i></a></li>
                     <li><a href="mailto:alexpv@create.aau.dk" title="Email" aria-label="Email"><i class="bi bi-envelope-at"></i></a></li>
-                    <li><a href="https://alexpujolv.substack.com/" title="Substack" aria-label="Substack" itemprop="sameAs" target="_blank" rel="noopener"><i class="bi bi-substack"></i></a></li>
-                    <li><a href="https://orcid.org/0009-0004-0126-6692" title="ORCID" aria-label="ORCID" itemprop="sameAs" target="_blank" rel="noopener"><i class="bi bi-person-badge"></i></a></li>
+                    <li><a href="https://alexpujolv.substack.com/" title="Substack" aria-label="Substack" target="_blank" rel="noopener"><i class="bi bi-substack"></i></a></li>
+                    <li><a href="https://orcid.org/0009-0004-0126-6692" title="ORCID" aria-label="ORCID" target="_blank" rel="noopener"><i class="bi bi-person-badge"></i></a></li>
                 </ul>
             </section>
         </div>

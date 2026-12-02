@@ -127,6 +127,33 @@
             button.textContent = open ? 'Show less' : 'Read more';
         });
     });
+
+    // The papers as structured data for search engines (schema.org), read from
+    // this page so that the list above stays the one place to edit them
+    (function () {
+        const me = 'https://alex-pv01.github.io/#me';
+        const papers = [...document.querySelectorAll('article.paper')].map(article => {
+            const title = article.querySelector('.paper-title a');
+            const year = (article.querySelector('.venue')?.textContent.match(/\b(19|20)\d\d\b/) || [])[0];
+            const arxiv = [...article.querySelectorAll('.paper-links a')].map(a => a.href).filter(h => h.includes('arxiv.org'));
+            const paper = {
+                '@type': 'ScholarlyArticle',
+                name: title.textContent.trim(),
+                url: title.href,
+                author: [...article.querySelectorAll('.authors a')].map(a =>
+                    a.closest('.me') ? { '@type': 'Person', '@id': me, name: 'Àlex Pujol Vidal', url: 'https://alex-pv01.github.io/', sameAs: a.href }
+                                    : { '@type': 'Person', name: a.textContent.trim(), sameAs: a.href }),
+                abstract: article.querySelector('.abstract')?.textContent.trim(),
+            };
+            if (year) paper.datePublished = year;
+            if (arxiv.length) paper.sameAs = arxiv;
+            return paper;
+        });
+        const script = document.createElement('script');
+        script.type = 'application/ld+json';
+        script.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': papers });
+        document.head.appendChild(script);
+    })();
 </script>
 <script src="js/motif.js"></script>
 </body></html>
