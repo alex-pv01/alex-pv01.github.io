@@ -80,7 +80,7 @@ Posts are written in one language; only the interface around them is translated.
 
 ## The home page
 
-Below the portrait, the home page has four sections, filled by `js/home.js` from the site's data. A section with nothing in it stays hidden, and so does its link in the menu. The menu starts above the portrait and stays at the top once scrolled there.
+Below the portrait, the home page has four sections, filled by `js/home.js` from the site's data. A section with nothing in it stays hidden, and so does its link in the menu. The menu starts above the portrait and stays at the top once scrolled there; it links to every section but the latest work, which comes right under the portrait. On phones it shows only the initials of its entries.
 
 | Section | Comes from | Shows |
 | --- | --- | --- |

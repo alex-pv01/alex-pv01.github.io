@@ -1043,6 +1043,22 @@ h1 {
         padding-right: 48px;
     }
 
+    /* The menu shows only its entries' initials; the whole word stays in
+       the page for screen readers and follows the language switch */
+    .content nav ul li {
+        margin-right: 1.4em;
+    }
+
+    .content nav a {
+        display: inline-block;
+        font-size: 0;
+    }
+
+    .content nav a::first-letter {
+        font-size: 17px;
+        text-transform: uppercase;
+    }
+
     .content.home .site-nav {
         padding-right: 60px;
     }
