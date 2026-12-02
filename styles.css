@@ -11,6 +11,8 @@
 
 /* Light mode colors (default) */
 :root {
+    /* Width of the content column: 800px up to a ~1500px window, then wider, at most 1100px */
+    --column: clamp(800px, 60vw - 100px, 1100px);
     --bg-color: #ffffff;
     --text-color: #000000;
     --text-secondary: #666666;
@@ -198,7 +200,7 @@ blockquote cite:before {
     height: 100vh;
     margin: 0;
     padding: 0;
-    width: 800px;
+    width: var(--column);
     max-width: 100%;
     padding: 20px 20px;
 }
@@ -570,7 +572,7 @@ ul.my-stuff > li:before {
 
     /* Thoughts page content width */
     .thought {
-        width: 800px;
+        width: var(--column);
     }
 
     .thought h1 {

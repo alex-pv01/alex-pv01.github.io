@@ -93,7 +93,7 @@
     const pointer = { x: 0, y: 0, active: false };
     // the lean, smoothed twice: (x1, y1) follows the pointer, (x, y) follows (x1, y1)
     const lean = { x1: 0, y1: 0, x: 0, y: 0 };
-    let W = 0, H = 0, raf = 0, last = 0, colors = null;
+    let W = 0, H = 0, colHalf = 440, raf = 0, last = 0, colors = null;
 
     function readColors() {
         const css = getComputedStyle(document.documentElement);
@@ -104,6 +104,9 @@
     function resize() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         W = window.innerWidth; H = window.innerHeight;
+        // half the width kept clear for the text: the content column plus 40px
+        const col = document.querySelector('.content');
+        colHalf = col ? col.getBoundingClientRect().width / 2 + 40 : 440;
         canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.lineJoin = 'round'; ctx.lineCap = 'round';
@@ -141,7 +144,7 @@
             ctx.fillStyle = 'rgba(0,0,0,0.9)';
             ctx.fillRect(0, 0, W, H);
         } else {
-            const half = Math.min(440, W / 2), ramp = 90;
+            const half = Math.min(colHalf, W / 2), ramp = 90;
             const x0 = W / 2 - half - ramp, x1 = W / 2 + half + ramp, f = ramp / (x1 - x0);
             const grad = ctx.createLinearGradient(x0, 0, x1, 0);
             grad.addColorStop(0, 'rgba(0,0,0,0)');
@@ -162,7 +165,7 @@
 
         // the viewpoint: centre drawn at scale R / 2, boundary just off screen
         const ox = W / 2, oy = H / 2, half = 0.5 * Math.hypot(W, H);
-        const margin = Math.max((W - 880) / 2, 0);
+        const margin = Math.max(W / 2 - colHalf, 0);
         const R = Math.max(W / 2 - 0.45 * margin, 0.5 * Math.min(W, H));
         const scale = 1.03 * half, c = 1 - 2 * scale / R;
 
