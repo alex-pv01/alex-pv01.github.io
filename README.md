@@ -9,7 +9,6 @@ It is a static site with plain HTML, CSS and JavaScript and no build step. GitHu
 | Path | What it is |
 | --- | --- |
 | `index.html` | Home: the portrait on the first screen, then the latest papers and software, news, publications and thoughts (see below) |
-| `about.html` | Background and research focus |
 | `publications.html` | Peer-reviewed publications |
 | `thoughts.html` | Blog index, built in the browser from `thoughts/posts.json` |
 | `thoughts/post.html` | Renders one Markdown post: `post.html?md=<file>.md` |

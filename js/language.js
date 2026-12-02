@@ -53,7 +53,6 @@
     // (e.g. thoughts/post.html) set their own title and description.
     const PAGE_META = {
         'index.html': { description: 'meta.description' },
-        'about.html': { title: 'meta.titleAbout', description: 'meta.aboutDescription' },
         'publications.html': { title: 'meta.titlePublications', description: 'meta.publicationsDescription' },
         'thoughts.html': { title: 'meta.titleThoughts', description: 'meta.thoughtsDescription' }
     };
