@@ -652,18 +652,6 @@ h1 {
     margin: 0;
 }
 
-.proto-tag {
-    font-family: 'Fira Code', monospace;
-    font-size: 0.45em;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    background: var(--accent-tint);
-    color: var(--accent);
-    padding: 0.2em 0.6em;
-    border-radius: 4px;
-    vertical-align: middle;
-}
-
 /* Publications */
 .paper {
     display: grid;
