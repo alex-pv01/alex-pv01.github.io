@@ -619,3 +619,46 @@ h1, h2, h3 {
 h1 {
     font-size: 2.3em;
 }
+
+/* Home */
+.vcard h1 {
+    font-size: 2.8em;
+    letter-spacing: -0.01em;
+}
+
+.labels {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.78em;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 2em;
+    color: var(--text-secondary);
+}
+
+.labels .first {
+    color: var(--text-color);
+}
+
+.content section.opening {
+    clear: both;
+    margin-top: 1em;
+}
+
+.opening p {
+    font-family: 'CMU Serif', Georgia, serif;
+    font-size: 1.55em;
+    line-height: 1.35em;
+    margin: 0;
+}
+
+.proto-tag {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.45em;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--accent-tint);
+    color: var(--accent);
+    padding: 0.2em 0.6em;
+    border-radius: 4px;
+    vertical-align: middle;
+}
