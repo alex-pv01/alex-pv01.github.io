@@ -42,10 +42,12 @@
     "backToThoughts": "← Torna a totes les reflexions"
   },
   "meta": {
-    "description": "Recerca i reflexions sobre intel·ligència artificial, aprenentatge automàtic i societat.",
-    "publicationsDescription": "Publicacions revisades per parells d'Àlex Pujol Vidal.",
-    "thoughtsDescription": "Reflexions i escrits sobre recerca, tecnologia i idees.",
-    "titlePublications": "À: PUBLICACIONS",
-    "titleThoughts": "À: REFLEXIONS"
+    "description": "Àlex Pujol Vidal, doctorand a la Universitat d'Aalborg. Recerca sobre la geometria de la IA multimodal: representacions hiperbòliques d'imatges i vídeo.",
+    "publicationsDescription": "Publicacions revisades per parells d'Àlex Pujol Vidal sobre geometria hiperbòlica, models de visió i llenguatge i desaprenentatge automàtic.",
+    "thoughtsDescription": "Reflexions d'Àlex Pujol Vidal sobre recerca, tecnologia i idees.",
+    "notFoundDescription": "Aquesta pàgina no existeix.",
+    "titlePublications": "Publicacions · Àlex Pujol Vidal",
+    "titleThoughts": "Reflexions · Àlex Pujol Vidal",
+    "titleNotFound": "Pàgina no trobada · Àlex Pujol Vidal"
   }
 }

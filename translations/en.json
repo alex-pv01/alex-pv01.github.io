@@ -42,10 +42,12 @@
     "backToThoughts": "← Back to all thoughts"
   },
   "meta": {
-    "description": "Research and thoughts on artificial intelligence, machine learning, and society.",
-    "publicationsDescription": "Peer-reviewed publications by Àlex Pujol Vidal.",
-    "thoughtsDescription": "Thoughts and writings on research, technology, and ideas.",
-    "titlePublications": "À: Publications",
-    "titleThoughts": "À: Thoughts"
+    "description": "Àlex Pujol Vidal, PhD student at Aalborg University, researching the geometry of multimodal AI: hyperbolic representations of images and video.",
+    "publicationsDescription": "Peer-reviewed publications by Àlex Pujol Vidal on hyperbolic geometry, vision-language models and machine unlearning.",
+    "thoughtsDescription": "Thoughts by Àlex Pujol Vidal on research, technology and ideas.",
+    "notFoundDescription": "This page does not exist.",
+    "titlePublications": "Publications · Àlex Pujol Vidal",
+    "titleThoughts": "Thoughts · Àlex Pujol Vidal",
+    "titleNotFound": "Page not found · Àlex Pujol Vidal"
   }
 }

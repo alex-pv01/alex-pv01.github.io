@@ -49,34 +49,30 @@
         if (root === document) updateDocumentTitle(translations);
     }
 
-    // Title and meta description keys per page; pages not listed here
-    // (e.g. thoughts/post.html) set their own title and description.
-    const PAGE_META = {
-        'index.html': { description: 'meta.description' },
-        'publications.html': { title: 'meta.titlePublications', description: 'meta.publicationsDescription' },
-        'thoughts.html': { title: 'meta.titleThoughts', description: 'meta.thoughtsDescription' }
-    };
-
-    // Update the document title and meta description of the current page
+    // A page names the translation keys of its title and meta description on
+    // <html>: data-i18n-title="meta.titlePublications" data-i18n-description="...".
+    // Pages without them (the posts) keep their own.
     function updateDocumentTitle(translations) {
-        const page = window.location.pathname.split('/').pop() || 'index.html';
-        const keys = PAGE_META[page];
-        if (!keys) return;
+        const keys = document.documentElement.dataset;
 
-        const title = keys.title && getNestedValue(translations, keys.title);
+        const title = keys.i18nTitle && getNestedValue(translations, keys.i18nTitle);
         if (title) {
             document.title = title;
         }
 
-        const description = keys.description && getNestedValue(translations, keys.description);
+        const description = keys.i18nDescription && getNestedValue(translations, keys.i18nDescription);
         const metaDescription = document.querySelector('meta[name="description"]');
         if (description && metaDescription) {
             metaDescription.setAttribute('content', description);
         }
     }
 
+    // The language codes of the page, for <html lang>
+    const LANG_CODES = { en: 'en', cat: 'ca', dk: 'da' };
+
     // Update UI to reflect current language
     function updateLanguageUI(lang) {
+        document.documentElement.lang = LANG_CODES[lang] || 'en';
         const langSpans = document.querySelectorAll('.language-selector span[data-lang]');
         langSpans.forEach(span => {
             const spanLang = span.getAttribute('data-lang');

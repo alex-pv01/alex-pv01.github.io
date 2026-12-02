@@ -42,10 +42,12 @@
     "backToThoughts": "← Tilbage til alle tanker"
   },
   "meta": {
-    "description": "Forskning og tanker om kunstig intelligens, maskinlæring og samfund.",
-    "publicationsDescription": "Fagfællebedømte publikationer af Àlex Pujol Vidal.",
-    "thoughtsDescription": "Tanker og skrifter om forskning, teknologi og ideer.",
-    "titlePublications": "À: PUBLIKATIONER",
-    "titleThoughts": "À: TANKER"
+    "description": "Àlex Pujol Vidal, PhD-studerende ved Aalborg Universitet, forsker i geometrien bag multimodal AI: hyperbolske repræsentationer af billeder og video.",
+    "publicationsDescription": "Fagfællebedømte publikationer af Àlex Pujol Vidal om hyperbolsk geometri, vision-sprog-modeller og machine unlearning.",
+    "thoughtsDescription": "Tanker af Àlex Pujol Vidal om forskning, teknologi og ideer.",
+    "notFoundDescription": "Denne side findes ikke.",
+    "titlePublications": "Publikationer · Àlex Pujol Vidal",
+    "titleThoughts": "Tanker · Àlex Pujol Vidal",
+    "titleNotFound": "Siden blev ikke fundet · Àlex Pujol Vidal"
   }
 }
