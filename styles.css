@@ -18,9 +18,24 @@
     --border-color: #eeeeee;
     --code-bg: #f8f9fa;
     --link-color: #000000;
-    --highlight-first: #228B22;     /* Green - used for name highlight */
-    --highlight-second: #FF4F00;    /* Orange */
-    --highlight-third: #00b0ff;     /* Blue */
+
+    /* Fire, water, plant. The plain colour is for drawings, -ink for text
+       (contrast of 4.5 or more on the background), -tint for pale fills. */
+    --fire: #FF4F00;
+    --fire-ink: #d54004;
+    --fire-tint: #ffebe5;
+    --water: #00b0ff;
+    --water-ink: #047bb3;
+    --water-tint: #e3f3fe;
+    --plant: #228B22;
+    --plant-ink: #1a871c;
+    --plant-tint: #e7f5e6;
+
+    --accent: var(--fire-ink);
+    --accent-tint: var(--fire-tint);
+    --highlight-first: var(--plant-ink);    /* the À */
+    --highlight-second: var(--fire-ink);
+    --highlight-third: var(--water-ink);
 }
 
 /* Dark mode colors */
@@ -32,9 +47,13 @@
     --border-color: #333333;
     --code-bg: #2d2d2d;
     --link-color: #e0e0e0;
-    --highlight-first: #228B22;
-    --highlight-second: #FF4F00;
-    --highlight-third: #00b0ff;
+
+    --fire-ink: #ff754c;
+    --fire-tint: #3f271f;
+    --water-ink: #43afef;
+    --water-tint: #1a3140;
+    --plant-ink: #65bc61;
+    --plant-tint: #223320;
 }
 
 
