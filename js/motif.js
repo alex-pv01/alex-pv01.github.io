@@ -12,7 +12,9 @@
    The hyperboloid is projected from the point (c, 0, 0) of its axis (c = -1
    would be the Poincaré disk, c -> -infinity the Gans plane), with c chosen
    so that the boundary circle sits just outside the screen. A slow drift and
-   the pointer move it by a Lorentz boost and a turn. */
+   the pointer move it by a Lorentz boost and a turn. The pointer only adds a
+   small lean to the drift, through two smoothing stages, so the picture
+   starts and stops moving gently. */
 (function () {
     'use strict';
 
@@ -22,6 +24,8 @@
     const SPACING = 0.7;      // hyperbolic distance between them
     const SAMPLES = 81;       // points per curve
     const T0 = 40;            // seconds: the still frame shown with reduced motion
+    const LEAN = 0.15;        // how far the picture leans towards the pointer
+    const FOLLOW = 0.6;       // seconds: time constant of each of the two smoothing stages
 
     // ------------------------------------------------------------ the curves
     const curves = (() => {
@@ -86,7 +90,9 @@
     const ctx = canvas.getContext('2d');
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const pointer = { x: 0, y: 0, active: false, strength: 0 };
+    const pointer = { x: 0, y: 0, active: false };
+    // the lean, smoothed twice: (x1, y1) follows the pointer, (x, y) follows (x1, y1)
+    const lean = { x1: 0, y1: 0, x: 0, y: 0 };
     let W = 0, H = 0, raf = 0, last = 0, colors = null;
 
     function readColors() {
@@ -159,11 +165,9 @@
         const R = Math.max(W / 2 - 0.45 * margin, 0.5 * Math.min(W, H));
         const scale = 1.03 * half, c = 1 - 2 * scale / R;
 
-        // drift, leaning towards the pointer: the boost that takes the
+        // drift plus the lean towards the pointer: the boost that takes the
         // centre to the point a of the Poincaré disk, then a turn
-        let ax = 0.28 * Math.cos(0.04 * t), ay = 0.22 * Math.sin(0.03 * t);
-        ax += (0.45 * (pointer.x - ox) / half - ax) * pointer.strength;
-        ay += (0.45 * (pointer.y - oy) / half - ay) * pointer.strength;
+        const ax = 0.28 * Math.cos(0.04 * t) + lean.x, ay = 0.22 * Math.sin(0.03 * t) + lean.y;
         const an = Math.min(Math.hypot(ax, ay), 0.9);
         const eta = 2 * Math.atanh(an), ch = Math.cosh(eta), sh = Math.sinh(eta);
         const ux = an > 1e-9 ? ax / Math.hypot(ax, ay) : 1, uy = an > 1e-9 ? ay / Math.hypot(ax, ay) : 0;
@@ -196,11 +200,21 @@
         maskColumn();
     }
 
+    // Move the lean towards its target, by time rather than by frame.
+    function ease(dt) {
+        const half = 0.5 * Math.hypot(W, H), k = 1 - Math.exp(-dt / FOLLOW);
+        const tx = pointer.active ? LEAN * (pointer.x - W / 2) / half : 0;
+        const ty = pointer.active ? LEAN * (pointer.y - H / 2) / half : 0;
+        lean.x1 += (tx - lean.x1) * k; lean.y1 += (ty - lean.y1) * k;
+        lean.x += (lean.x1 - lean.x) * k; lean.y += (lean.y1 - lean.y) * k;
+    }
+
     function frame(ts) {
         raf = requestAnimationFrame(frame);
         if (ts - last < 1000 / 30 - 4) return;
+        const dt = Math.min((ts - last) / 1000, 0.1);
         last = ts;
-        pointer.strength += ((pointer.active ? 1 : 0) - pointer.strength) * 0.04;
+        ease(dt);
         render(T0 + ts / 1000);
     }
 
