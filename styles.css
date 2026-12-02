@@ -67,7 +67,6 @@
    than the screen, so it could be dragged sideways */
 body {
     margin: 0;
-    height: 100vh;
     font-family: 'Atkinson Hyperlegible', sans-serif;
     font-size: 17px;
     background-color: var(--bg-color);
@@ -195,13 +194,14 @@ blockquote cite:before {
    ======================================== */
 
 /* Main content container */
+/* The column is in the normal flow, centred, and the page grows with it: an
+   absolutely placed column scrolling inside a fixed-height body confused the
+   phone browsers' collapsing address bar, which then covered the menu */
 .content {
-    position: absolute;
-    top: 0%;
+    position: relative;
     box-sizing: border-box;
-    height: 100vh;
-    margin: 0;
-    padding: 0;
+    min-height: 100vh;
+    margin: 0 auto;
     width: var(--column);
     max-width: 100%;
     padding: 20px 20px;
@@ -479,7 +479,7 @@ ul.my-stuff > li:before {
     .mobile-menu-open .theme-toggle {
         display: flex;
         position: fixed !important;
-        top: 60px !important;
+        top: 54px !important;
         right: 15px !important;
         width: 36px;
         height: 36px;
@@ -490,7 +490,7 @@ ul.my-stuff > li:before {
     .mobile-menu-open .language-selector {
         display: flex;
         position: fixed !important;
-        top: 67px !important;
+        top: 61px !important;
         right: 58px !important;
         font-size: 0.85em;
         gap: 0.3em;
@@ -504,7 +504,7 @@ ul.my-stuff > li:before {
     /* Mobile menu toggle button */
     .mobile-menu-toggle {
         position: fixed;
-        top: 15px;
+        top: 9px;   /* centred 27px from the top, as the menu */
         right: 15px;
         background: none;
         border: 1px solid var(--text-secondary);
@@ -557,11 +557,6 @@ ul.my-stuff > li:before {
 
 @media screen and (min-width: 600px) {
     /* Main content container */
-    .content {
-        left: 50%;
-        transform: translateX(-50%);
-    }
-
 
     /* Thoughts page content width */
     .thought {
@@ -804,8 +799,6 @@ h1 {
 
 /* The portrait fills the first screen: js/home.js sets the space above and below it */
 .content.home {
-    height: auto;
-    min-height: 100vh;
     padding-top: var(--hero-top, 15vh);
 }
 
