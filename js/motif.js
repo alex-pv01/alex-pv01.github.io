@@ -132,7 +132,8 @@
         }
     }
 
-    // Fade the drawing where the text column is, so it stays readable.
+    // Clear the drawing where the text column is: faint lines moving behind
+    // the text make the letters look tilted. Phones keep a trace of it.
     function maskColumn() {
         ctx.globalCompositeOperation = 'destination-out';
         ctx.globalAlpha = 1;
@@ -144,8 +145,8 @@
             const x0 = W / 2 - half - ramp, x1 = W / 2 + half + ramp, f = ramp / (x1 - x0);
             const grad = ctx.createLinearGradient(x0, 0, x1, 0);
             grad.addColorStop(0, 'rgba(0,0,0,0)');
-            grad.addColorStop(f, 'rgba(0,0,0,0.94)');
-            grad.addColorStop(1 - f, 'rgba(0,0,0,0.94)');
+            grad.addColorStop(f, 'rgba(0,0,0,1)');
+            grad.addColorStop(1 - f, 'rgba(0,0,0,1)');
             grad.addColorStop(1, 'rgba(0,0,0,0)');
             ctx.fillStyle = grad;
             ctx.fillRect(x0, 0, x1 - x0, H);
