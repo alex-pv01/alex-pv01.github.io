@@ -21,6 +21,7 @@ It is a static site with plain HTML, CSS and JavaScript and no build step. GitHu
 | `js/motif.js` | The animated background (see below) |
 | `styles.css` | All shared styles; colours are CSS variables at the top |
 | `fonts/` | Computer Modern (CMU Serif) for headings, under the SIL Open Font License |
+| `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | The green "À" icon, from the CMU Serif bold glyph. The SVG turns a lighter green in dark mode; the ICO is the fallback for browsers without SVG icons |
 | `.nojekyll` | Tells GitHub Pages to serve files as they are, without Jekyll |
 
 ## Colours and background
