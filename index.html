@@ -19,18 +19,23 @@
     
 <script src="js/theme.js"></script>
 </head>
-<body itemtype="https://schema.org/ProfilePage" itemscope>
+<body class="home" itemtype="https://schema.org/ProfilePage" itemscope>
 	
-    <div class="content" itemprop="mainEntity" itemtype="https://schema.org/Person" itemscope="">
-        <div class="content-wrapper">
-            <nav>
-                <ul>
-                    <li><a href="about.html" data-i18n="nav.about">about me</a></li>
-                    <li><a href="publications.html" data-i18n="nav.publications">publications</a></li>
-                    <li><a href="thoughts.html" data-i18n="nav.thoughts">thoughts</a></li>
-                </ul>
-            </nav>
+    <div class="content home" itemprop="mainEntity" itemtype="https://schema.org/Person" itemscope="">
+        <!-- The menu sticks to the top once scrolled there. js/home.js points
+             the section links at the sections it fills and hides the rest;
+             without JavaScript they lead to the pages. -->
+        <nav class="site-nav">
+            <ul>
+                <li><a href="about.html" data-i18n="nav.about">about me</a></li>
+                <li hidden><a href="#latest" data-section="latest" data-i18n="nav.latest">latest</a></li>
+                <li hidden><a href="#news" data-section="news" data-i18n="nav.news">news</a></li>
+                <li><a href="publications.html" data-section="publications" data-i18n="nav.publications">publications</a></li>
+                <li><a href="thoughts.html" data-section="thoughts" data-i18n="nav.thoughts">thoughts</a></li>
+            </ul>
+        </nav>
 
+        <div class="home-hero">
             <section class="vcard">
                 <img src="img/me.jpeg" alt="Àlex Pujol Vidal" itemprop="image">
                 <h1 itemprop="name"><span style="color: var(--highlight-first);">À</span>lex<span style="font-weight: 400;margin-left:0.1ex;"> Pujol Vidal</span></h1>
@@ -59,6 +64,33 @@
                 </ul>
             </section>
         </div>
+
+        <section class="home-section" id="latest" hidden>
+            <h2 data-i18n="home.latestHeading">Latest articles &amp; software</h2>
+            <p class="labels" data-i18n="home.papers">Papers</p>
+            <div class="shelf" id="latest-papers"></div>
+            <p class="labels" data-i18n="home.software">Software &amp; projects</p>
+            <div class="shelf" id="latest-software"></div>
+        </section>
+
+        <section class="home-section" id="news" hidden>
+            <h2 data-i18n="home.newsHeading">News</h2>
+            <ul class="rows" id="news-list"></ul>
+        </section>
+
+        <section class="home-section" id="publications" hidden>
+            <h2 data-i18n="home.publicationsHeading">Publications</h2>
+            <div class="papers" id="publications-list"></div>
+            <a class="see-more" href="publications.html"><span data-i18n="home.allPublications">All publications</span> &rarr;</a>
+        </section>
+
+        <section class="home-section" id="thoughts" hidden>
+            <h2 data-i18n="home.thoughtsHeading">Thoughts</h2>
+            <ul class="rows" id="thoughts-list"></ul>
+            <a class="see-more" href="thoughts.html"><span data-i18n="home.allThoughts">All thoughts</span> &rarr;</a>
+        </section>
+
+        <p class="home-footer">Libertas perfundet omnia luce</p>
     </div>
 
     <!-- Language Selector -->
@@ -82,5 +114,7 @@
     
     <script src="js/language.js"></script>
     <script src="js/mobile-menu.js"></script>
+    <script src="js/posts.js"></script>
+    <script src="js/home.js"></script>
     <script src="js/motif.js"></script>
 </body></html>

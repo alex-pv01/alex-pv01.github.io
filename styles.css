@@ -562,13 +562,6 @@ ul.my-stuff > li:before {
         transform: translateX(-50%);
     }
 
-    /* Content wrapper - vertically centers on desktop */
-    .content-wrapper {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-    }
-
 
     /* Thoughts page content width */
     .thought {
@@ -796,5 +789,238 @@ h1 {
     .paper {
         grid-template-columns: 1fr;
         gap: 1em;
+    }
+}
+
+
+/* ========================================
+   HOME: portrait, sticky menu, sections
+   ======================================== */
+
+/* js/home.js hides empty sections and menu links */
+[hidden] {
+    display: none !important;
+}
+
+/* The portrait fills the first screen: js/home.js sets the space above and below it */
+.content.home {
+    height: auto;
+    min-height: 100vh;
+    padding-top: var(--hero-top, 15vh);
+}
+
+.home-hero {
+    margin-bottom: var(--hero-bottom, 15vh);
+}
+
+/* The menu rides up with the page, then stays at the top: a thin bar, its
+   links on the same line as the language selector and the theme button
+   (centred 26px from the top) */
+.content.home .site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    margin: 0 -20px;
+    padding: 0 20px;
+    background: var(--bg-color);
+    transition: box-shadow 0.2s ease;
+}
+
+.content.home .site-nav ul li {
+    margin-bottom: 0;
+}
+
+.content.home .site-nav.stuck {
+    box-shadow: 0 1px 0 var(--border-color);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html:has(body.home) {
+        scroll-behavior: smooth;
+    }
+}
+
+/* .content section sets 2em: this has to be more specific */
+.content .home-section {
+    margin-top: 9em;
+    scroll-margin-top: 80px;   /* the menu's 52px and some air */
+}
+
+.home-section h2 {
+    font-size: 2em;
+    margin: 0 0 0.4em;
+}
+
+.home-section .labels {
+    margin: 1.2em 0 0.6em;
+}
+
+/* Cards: picture, short title, one line */
+.shelf {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3em;
+    padding: 10px 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--bg-color);
+    color: var(--text-color);
+    text-decoration: none;
+    font-style: normal;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.card::after,
+.see-more::after,
+.row-title::after {
+    content: none !important;
+}
+
+.card-fig {
+    display: block;
+    aspect-ratio: 4 / 3;
+    margin-bottom: 0.35em;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.card-fig img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.card-fig.placeholder {
+    background: var(--ph, var(--border-color));
+}
+
+.card-title {
+    font-weight: 700;
+    font-size: 0.95em;
+    line-height: 1.25em;
+}
+
+.card-text {
+    font-size: 0.82em;
+    line-height: 1.35em;
+    color: var(--text-secondary);
+}
+
+/* A paper reached from the menu or a card lands under the menu */
+.content.home .paper {
+    scroll-margin-top: 80px;
+}
+
+/* Dated rows: news and thoughts */
+.rows {
+    list-style: none;
+    margin: 0.6em 0 0;
+    padding: 0;
+}
+
+.rows li {
+    display: grid;
+    grid-template-columns: 5.5em minmax(0, 1fr);
+    gap: 1em;
+    padding: 0.7em 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.rows li::before {
+    content: none;
+}
+
+.row-date {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.8em;
+    color: var(--text-secondary);
+    padding-top: 0.12em;
+}
+
+.row-title {
+    font-weight: 700;
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+.row-title:hover {
+    color: var(--accent);
+}
+
+/* "All publications", "All thoughts", "Older news" */
+.see-more {
+    display: inline-block;
+    margin-top: 1.4em;
+    padding: 0.5em 1.1em;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: none;
+    color: var(--accent);
+    font-family: 'Fira Code', monospace;
+    font-size: 0.75em;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-style: normal;
+    cursor: pointer;
+}
+
+.see-more:hover {
+    background: var(--accent-tint);
+}
+
+.home-footer {
+    margin-top: 9em;
+    padding: 2em 0 3em;
+    border-top: 1pt solid var(--border-color);
+    color: #999;
+    text-align: center;
+}
+
+/* The theme button and the language selector, centred 26px from the top */
+@media screen and (min-width: 600px) {
+    .theme-toggle {
+        top: 8px;
+        width: 36px;
+        height: 36px;
+        font-size: 1.1em;
+    }
+
+    .language-selector {
+        top: 8px;
+        right: 66px;
+        height: 36px;
+    }
+
+    .language-selector span {
+        padding: 0 0.4em;
+        line-height: 36px;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    .shelf {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .shelf {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }

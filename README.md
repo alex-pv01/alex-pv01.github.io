@@ -8,7 +8,7 @@ It is a static site with plain HTML, CSS and JavaScript and no build step. GitHu
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | Home: name, photo, short abstract, links |
+| `index.html` | Home: the portrait on the first screen, then the latest papers and software, news, publications and thoughts (see below) |
 | `about.html` | Background and research focus |
 | `publications.html` | Peer-reviewed publications |
 | `thoughts.html` | Blog index, built in the browser from `thoughts/posts.json` |
@@ -18,6 +18,10 @@ It is a static site with plain HTML, CSS and JavaScript and no build step. GitHu
 | `js/language.js` | Language switcher, applies `translations/*.json` |
 | `js/theme.js` | Light/dark theme, follows the system setting until toggled |
 | `js/mobile-menu.js` | Menu button for the theme and language controls on small screens |
+| `js/home.js` | Fills the home page's sections and places its menu |
+| `js/posts.js` | Reads the posts' front matter, for the home and thoughts pages |
+| `data/software.json`, `data/news.json` | Software and news shown on the home page |
+| `img/software/` | Pictures for the software cards |
 | `js/motif.js` | The animated background (see below) |
 | `styles.css` | All shared styles; colours are CSS variables at the top |
 | `fonts/` | Computer Modern (CMU Serif) for headings, under the SIL Open Font License |
@@ -74,9 +78,41 @@ What the renderer supports:
 
 Posts are written in one language; only the interface around them is translated.
 
+## The home page
+
+Below the portrait, the home page has four sections, filled by `js/home.js` from the site's data. A section with nothing in it stays hidden, and so does its link in the menu. The menu starts above the portrait and stays at the top once scrolled there.
+
+| Section | Comes from | Shows |
+| --- | --- | --- |
+| Latest articles & software | papers marked `data-selected` in `publications.html`, and `data/software.json` | at most 5 of each, as cards |
+| News | `data/news.json` | 11, the older ones behind a button |
+| Publications | `publications.html` | at most 11, as on that page (figure, authors, abstract, links), then a link to it |
+| Thoughts | `thoughts/posts.json` | at most 11, then a link to the page |
+
 ## Add a publication
 
-Edit the list in `publications.html`. Each entry is one `<li>` with the title linked to the paper, the authors linked to their ORCID, and the venue with optional `[Code]` link. This page is not translated.
+Edit the list in `publications.html`, newest first. Each paper is one `<article class="paper">`: a figure (an `<img>` inside `.paper-fig`, or the coloured placeholder), the venue, the title linked to the paper, the authors linked to their ORCID, the abstract and the links. This page is not translated.
+
+The home page reads the same file. Attributes on the `<article>` set how the paper appears there:
+
+- `id`: the anchor its card in the latest papers leads to.
+- `data-short`: the short title in bold on the card.
+- `data-tagline`: the one line under it.
+- `data-selected`: the paper is among the latest on the home page.
+
+## Add software or news
+
+`data/software.json` lists the software cards, the first 5 shown:
+
+```json
+[{ "name": "rft", "text": "One line about it", "url": "https://...", "image": "img/software/rft-tree.jpg" }]
+```
+
+`data/news.json` lists the news, newest first. `date` is a year and month; `text` may hold links (`<a href="...">`) and emphasis:
+
+```json
+[{ "date": "2026-11", "text": "Paper accepted at <a href=\"https://...\">a workshop</a>" }]
+```
 
 ## Translations
 
