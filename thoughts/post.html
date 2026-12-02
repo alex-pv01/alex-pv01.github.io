@@ -24,8 +24,10 @@
     <script>
         MathJax = {
             tex: {
-                inlineMath: [['$', '$']],
-                displayMath: [['$$', '$$']],
+                // js/protect-math.js turns $...$ and $$...$$ into these, so a
+                // dollar sign in the text stays a dollar sign
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']],
                 tags: 'ams',
                 packages: {'[+]': ['ams']}
             },
@@ -45,6 +47,10 @@
             top: 120px;
             width: 160px;
             font-size: 0.9em;
+            /* a long table of contents scrolls on its own */
+            max-height: calc(100vh - 140px);
+            overflow-y: auto;
+            scrollbar-width: thin;
         }
 
         .toc h3 {
@@ -133,6 +139,18 @@
             }
         }
 
+        /* Wide images shrink to the column; wide tables scroll sideways */
+        #post-content img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        #post-content table {
+            display: block;
+            max-width: 100%;
+            overflow-x: auto;
+        }
+
         /* Math equations styling */
         mjx-container {
             overflow-x: auto;
@@ -211,6 +229,7 @@
     <script src="../js/language.js"></script>
     <script src="../js/mobile-menu.js"></script>
 <script src="../js/posts.js"></script>
+<script src="../js/protect-math.js"></script>
 <script src="../js/motif.js"></script>
     <script>
         // Get the markdown file from URL parameter
@@ -260,8 +279,9 @@
                         gfm: true
                     });
 
-                    // Render markdown to HTML
-                    const html = marked.parse(content);
+                    // Render markdown to HTML, the maths set aside meanwhile
+                    const math = protectMath(content);
+                    const html = math.restore(marked.parse(math.text));
                     document.getElementById('post-content').innerHTML = html;
 
                     // Generate Table of Contents
@@ -370,8 +390,16 @@
                 const activeLink = document.querySelector(`.toc a[href="#${activeHeading.id}"]`);
                 if (activeLink) {
                     activeLink.classList.add('active');
+                    keepInView(activeLink);
                 }
             }
+        }
+
+        // Scroll a long table of contents so that the current section shows
+        function keepInView(link) {
+            const toc = document.getElementById('toc');
+            const box = toc.getBoundingClientRect(), r = link.getBoundingClientRect();
+            if (r.top < box.top || r.bottom > box.bottom) toc.scrollTop += r.top - box.top - box.height / 3;
         }
 
         // Render math equations - wait for MathJax to be ready
@@ -430,6 +458,7 @@
                             const activeLink = document.querySelector(`.toc a[href="#${id}"]`);
                             if (activeLink) {
                                 activeLink.classList.add('active');
+                                keepInView(activeLink);
                             }
                         }
                     }
