@@ -846,9 +846,7 @@ h1 {
     scroll-margin-top: 80px;   /* the menu's 52px and some air */
 }
 
-/* the papers' titles (h3 here, js/home.js) keep the size they had as h2 */
-.home-section h2,
-.home-section h3.paper-title {
+.home-section h2 {
     font-size: 2em;
     margin: 0 0 0.4em;
 }
