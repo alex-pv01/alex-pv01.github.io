@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Make a page of its own for each post, and the sitemap.
+
+Run it after adding, changing or removing a post, or after editing
+thoughts/post.html:
+
+    python3 tools/build.py
+
+For each file listed in thoughts/posts.json it writes thoughts/<slug>.html: a
+copy of thoughts/post.html with the post's title, description and address
+already in its <head>. Search engines other than Google, and the link previews
+of LinkedIn, X, WhatsApp or Slack, do not run JavaScript and only see what is
+written there. The text itself is still rendered in the browser from <slug>.md.
+Pages it made for posts no longer listed are removed. It also rewrites
+sitemap.xml.
+
+Only the standard library is used.
+"""
+import html
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = 'https://alex-pv01.github.io/'
+# The pages listed in the sitemap besides the posts
+PAGES = ['', 'publications.html', 'thoughts.html']
+MARK = '<!-- Made by tools/build.py'
+
+
+def unquote(value):
+    value = value.strip()
+    match = re.match(r'^([\'"])(.*)\1$', value)
+    return match.group(2) if match else value
+
+
+def read_post(md_file, text):
+    """Title, date, description and content, read as parsePost in js/posts.js does."""
+    match = re.match(r'^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$', text)
+    front, content = (match.group(1), match.group(2)) if match else ('', text)
+
+    def field(name):
+        found = re.search(rf'^{name}:\s*(.+)', front, re.M)
+        return unquote(found.group(1)) if found else ''
+
+    title = field('title') or 'Untitled'
+    description = field('description')
+    if not description:
+        text = re.sub(r'<[^>]*>', '', content)
+        text = re.sub(r'[#*`]', '', re.sub(r'^#{1,6}\s.*$', '', text, flags=re.M))
+        first = next((p for p in text.split('\n\n') if p.strip()), '')
+        plain = ' '.join(re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', first).split())
+        cut = plain.rfind(' ', 0, 158)
+        description = plain if len(plain) <= 160 else plain[:cut if cut > 0 else 157] + '…'
+    return {'title': title, 'date': field('date'), 'description': description}
+
+
+def replace_once(page, old, new, md_file):
+    if page.count(old) != 1:
+        sys.exit(f'tools/build.py: thoughts/post.html no longer has {old!r} once; '
+                 f'update the script before building {md_file}')
+    return page.replace(old, new)
+
+
+def make_page(template, md_file, post):
+    slug = md_file[:-3]
+    url = f'{SITE}thoughts/{slug}.html'
+    plain = re.sub(r'<[^>]*>', '', post['title'])
+    attr = lambda s: html.escape(s, quote=True)
+    head = (f'    <link rel="canonical" href="{url}">\n'
+            f'    <meta property="og:url" content="{url}">\n')
+    if re.match(r'^\d{4}-\d{2}-\d{2}$', post['date']):
+        head += f'    <meta property="article:published_time" content="{post["date"]}">\n'
+
+    page = template
+    for old, new in [
+        ('<!DOCTYPE html>\n', f'<!DOCTYPE html>\n{MARK} from post.html and {md_file}: '
+                              'edit those and run it again -->\n'),
+        ('<title>Thoughts · Àlex Pujol Vidal</title>', f'<title>{html.escape(plain)} · Àlex Pujol Vidal</title>'),
+        ('<meta name="description" content="Thoughts by Àlex Pujol Vidal on research, technology and ideas.">\n',
+         f'<meta name="description" content="{attr(post["description"])}">\n' + head),
+        ('<meta property="og:title" content="Thoughts · Àlex Pujol Vidal">', f'<meta property="og:title" content="{attr(plain)}">'),
+        ('<meta property="og:description" content="Thoughts by Àlex Pujol Vidal on research, technology and ideas.">',
+         f'<meta property="og:description" content="{attr(post["description"])}">'),
+        ('<body>', f'<body data-post="{md_file}">'),
+        ('<h1 id="post-title"><span data-i18n="post.loading">Loading...</span></h1>',
+         f'<h1 id="post-title"><span style="color: var(--highlight-first);">À: </span>{post["title"]}</h1>'),
+        ('<span style="color: #999;" id="post-date"></span>',
+         f'<span style="color: #999;" id="post-date">{html.escape(post["date"])}</span>'),
+    ]:
+        page = replace_once(page, old, new, md_file)
+    return page
+
+
+def main():
+    thoughts = ROOT / 'thoughts'
+    template = (thoughts / 'post.html').read_text(encoding='utf-8')
+    listed = json.loads((thoughts / 'posts.json').read_text(encoding='utf-8'))
+
+    made, dates = set(), {}
+    for md_file in listed:
+        if not re.fullmatch(r'[\w-]+\.md', md_file):
+            sys.exit(f'tools/build.py: {md_file!r} in posts.json is not a plain <slug>.md name')
+        source = thoughts / md_file
+        if not source.exists():
+            sys.exit(f'tools/build.py: thoughts/{md_file} is listed in posts.json but missing')
+        post = read_post(md_file, source.read_text(encoding='utf-8'))
+        target = thoughts / f'{md_file[:-3]}.html'
+        if target.exists() and MARK not in target.read_text(encoding='utf-8'):
+            sys.exit(f'tools/build.py: thoughts/{target.name} was not made by this script; rename {md_file}')
+        target.write_text(make_page(template, md_file, post), encoding='utf-8')
+        made.add(target.name)
+        dates[target.name] = post['date']
+        print(f'thoughts/{target.name}')
+
+    for page in thoughts.glob('*.html'):
+        if page.name not in made and MARK in page.read_text(encoding='utf-8'):
+            page.unlink()
+            print(f'removed thoughts/{page.name}')
+
+    urls = [f'  <url><loc>{SITE}{path}</loc></url>' for path in PAGES]
+    for name in sorted(made):
+        lastmod = dates[name] if re.match(r'^\d{4}-\d{2}-\d{2}$', dates[name]) else ''
+        urls.append(f'  <url><loc>{SITE}thoughts/{name}</loc>'
+                    + (f'<lastmod>{lastmod}</lastmod>' if lastmod else '') + '</url>')
+    (ROOT / 'sitemap.xml').write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + '\n'.join(urls) + '\n</urlset>\n', encoding='utf-8')
+    print(f'sitemap.xml: {len(urls)} pages')
+
+
+if __name__ == '__main__':
+    main()

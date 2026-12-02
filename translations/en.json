@@ -41,6 +41,10 @@
     "loadingPost": "Loading post...",
     "backToThoughts": "← Back to all thoughts"
   },
+  "notFound": {
+    "heading": "Page not found",
+    "text": "This page does not exist, or it has moved. Perhaps you will find what you were looking for here:"
+  },
   "meta": {
     "description": "Àlex Pujol Vidal, PhD student at Aalborg University, researching the geometry of multimodal AI: hyperbolic representations of images and video.",
     "publicationsDescription": "Peer-reviewed publications by Àlex Pujol Vidal on hyperbolic geometry, vision-language models and machine unlearning.",

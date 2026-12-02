@@ -41,6 +41,10 @@
     "loadingPost": "Indlæser indlæg...",
     "backToThoughts": "← Tilbage til alle tanker"
   },
+  "notFound": {
+    "heading": "Siden blev ikke fundet",
+    "text": "Denne side findes ikke, eller den er flyttet. Måske finder du det, du ledte efter, her:"
+  },
   "meta": {
     "description": "Àlex Pujol Vidal, PhD-studerende ved Aalborg Universitet, forsker i geometrien bag multimodal AI: hyperbolske repræsentationer af billeder og video.",
     "publicationsDescription": "Fagfællebedømte publikationer af Àlex Pujol Vidal om hyperbolsk geometri, vision-sprog-modeller og machine unlearning.",

@@ -2,7 +2,7 @@
 
 Personal academic website of Àlex Pujol Vidal, PhD student at the Visual Analysis and Perception Lab, Aalborg University: <https://alex-pv01.github.io>.
 
-It is a static site with plain HTML, CSS and JavaScript and no build step. GitHub Pages serves the `main` branch as is. The interface is available in English, Catalan and Danish, with light and dark themes.
+It is a static site with plain HTML, CSS and JavaScript. GitHub Pages serves the `main` branch as is. The one script, `tools/build.py`, makes a page for each post and the sitemap (see [Write a post](#write-a-post)). The interface is available in English, Catalan and Danish, with light and dark themes.
 
 ## Structure
 
@@ -13,6 +13,10 @@ It is a static site with plain HTML, CSS and JavaScript and no build step. GitHu
 | `thoughts.html` | Blog index, built in the browser from `thoughts/posts.json` |
 | `thoughts/post.html` | Renders one Markdown post: `post.html?md=<file>.md` |
 | `thoughts/*.md` | Blog posts |
+| `thoughts/<slug>.html` | A post's own page, made by `tools/build.py` from `post.html`: do not edit |
+| `tools/build.py` | Makes the posts' pages and `sitemap.xml` |
+| `sitemap.xml`, `robots.txt` | For search engines: the pages to index |
+| `404.html` | Shown by GitHub Pages for any address it does not have |
 | `translations/{en,cat,dk}.json` | Interface text in each language |
 | `js/language.js` | Language switcher, applies `translations/*.json` |
 | `js/theme.js` | Light/dark theme, follows the system setting until toggled |
@@ -67,6 +71,16 @@ python3 -m http.server 8000
    ["<slug>.md"]
    ```
 
+3. Make its page and update the sitemap:
+
+   ```sh
+   python3 tools/build.py
+   ```
+
+   The post's address is `thoughts/<slug>.html`, a copy of `post.html` with the title, description and address already in its `<head>`, for search engines and link previews, which do not run JavaScript. Run it again after changing a post's title, date or description, after removing a post, and after editing `post.html`. A post without its page still opens, through `404.html`, but search engines will not find it.
+
+The description shown by search engines and link previews is the first paragraph, cut to 160 characters. To write it yourself, add `description: ...` to the front matter.
+
 What the renderer supports:
 
 - **Markdown**, GitHub-flavoured, through [marked](https://marked.js.org/). A single line break is kept as a line break.
@@ -119,6 +133,14 @@ The home page reads the same file. Attributes on the `<article>` set how the pap
 Any element with `data-i18n="section.key"` gets its text from `translations/<lang>.json`. Add `data-i18n-html` when the translation contains HTML such as links. The text written in the HTML is the English fallback shown before the translations load. A new key has to be added to all three JSON files.
 
 Content added by JavaScript after the page loads can be translated with `window.i18n.apply(element)`.
+
+## Search engines and link previews
+
+- **Titles and descriptions**: each page's `<head>` holds its English title and description, which is what search engines and link previews read. The translated ones are under `meta` in `translations/*.json`, named on `<html data-i18n-title="..." data-i18n-description="...">`; keep the two in step.
+- **Link previews** use the Open Graph tags (`og:`) and `twitter:card` in the `<head>`, with the full-size portrait as the image.
+- **Structured data** (schema.org): the JSON-LD block in `index.html` describes you (job, affiliation, profiles); update it when those change. `publications.html` describes its papers itself, from the list.
+- **A new page** needs its own `<link rel="canonical">` and `og:` tags, and its address in `PAGES` in `tools/build.py`.
+- **Removed pages** answer with `404.html`. It is marked `noindex`, and so is a post that does not exist.
 
 ## Deploy
 

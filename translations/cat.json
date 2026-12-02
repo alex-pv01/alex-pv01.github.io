@@ -41,6 +41,10 @@
     "loadingPost": "Carregant publicació...",
     "backToThoughts": "← Torna a totes les reflexions"
   },
+  "notFound": {
+    "heading": "Pàgina no trobada",
+    "text": "Aquesta pàgina no existeix, o s'ha mogut. Potser trobaràs el que buscaves aquí:"
+  },
   "meta": {
     "description": "Àlex Pujol Vidal, doctorand a la Universitat d'Aalborg. Recerca sobre la geometria de la IA multimodal: representacions hiperbòliques d'imatges i vídeo.",
     "publicationsDescription": "Publicacions revisades per parells d'Àlex Pujol Vidal sobre geometria hiperbòlica, models de visió i llenguatge i desaprenentatge automàtic.",

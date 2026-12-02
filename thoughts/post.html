@@ -248,14 +248,36 @@
 <script src="../js/protect-math.js"></script>
 <script src="../js/motif.js"></script>
     <script>
-        // Get the markdown file from URL parameter
-        const urlParams = new URLSearchParams(window.location.search);
-        const mdFile = urlParams.get('md');
+        // The post: named on <body data-post> on the pages tools/build.py makes,
+        // otherwise post.html?md=<file>.md
+        const builtPage = document.body.dataset.post;
+        const mdFile = builtPage || new URLSearchParams(window.location.search).get('md');
+
+        // A post that is not there is not a page: search engines are told to drop it
+        function notFound(message) {
+            document.getElementById('post-content').innerHTML = `<p>${message}</p>`;
+            const robots = document.createElement('meta');
+            robots.name = 'robots';
+            robots.content = 'noindex';
+            document.head.appendChild(robots);
+        }
+
+        // Add a <meta property=...> or <link rel=...> to the head, or update it
+        function setHead(tag, key, value) {
+            const [attr, valueAttr] = tag === 'link' ? ['rel', 'href'] : [key.startsWith('og:') ? 'property' : 'name', 'content'];
+            let element = document.head.querySelector(`${tag}[${attr}="${key}"]`);
+            if (!element) {
+                element = document.createElement(tag);
+                element.setAttribute(attr, key);
+                document.head.appendChild(element);
+            }
+            element.setAttribute(valueAttr, value);
+        }
 
         // Only plain file names in this folder: a URL here would render
         // someone else's HTML on this site.
         if (!mdFile || !/^[\w-]+\.md$/.test(mdFile)) {
-            document.getElementById('post-content').innerHTML = '<p>Error: no valid post specified.</p>';
+            notFound('Error: no valid post specified.');
         } else {
             // Fetch and render the markdown file
             fetch(mdFile)
@@ -265,23 +287,19 @@
                 })
                 .then(markdown => {
                     // Front matter (title and date) and the text after it: js/posts.js
-                    const { title, date, content } = parsePost(mdFile, markdown);
+                    const { title, date, description, page, content } = parsePost(mdFile, markdown);
                     const plainTitle = title.replace(/<[^>]*>/g, '');
 
-                    // Update page title and header
-                    document.title = `À: ${plainTitle}`;
-
-                    // Update meta description with first paragraph or excerpt
-                    const firstParagraph = content.split('\n\n')[0].replace(/[#*`]/g, '').substring(0, 200);
-                    const metaDescription = document.querySelector('meta[name="description"]');
-                    if (metaDescription) {
-                        metaDescription.setAttribute('content', firstParagraph);
-                    }
-
-                    // Update Open Graph tags
-                    const ogTitle = document.querySelector('meta[property="og:title"]');
-                    if (ogTitle) {
-                        ogTitle.setAttribute('content', `${plainTitle} - Àlex Pujol Vidal`);
+                    // Title, description and address of the post; a page made by
+                    // tools/build.py has them in its <head> already
+                    if (!builtPage) {
+                        const url = `https://alex-pv01.github.io/thoughts/${page}`;
+                        document.title = `${plainTitle} · Àlex Pujol Vidal`;
+                        setHead('meta', 'description', description);
+                        setHead('meta', 'og:title', plainTitle);
+                        setHead('meta', 'og:description', description);
+                        setHead('meta', 'og:url', url);
+                        setHead('link', 'canonical', url);
                     }
 
                     // Set post title with highlighted À: prefix
@@ -307,7 +325,7 @@
                     renderMath();
                 })
                 .catch(error => {
-                    document.getElementById('post-content').innerHTML = `<p>Error loading post: ${error.message}</p>`;
+                    notFound(`Error loading post: ${error.message}`);
                     console.error('Error loading markdown:', error);
                 });
         }

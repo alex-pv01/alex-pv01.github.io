@@ -27,8 +27,11 @@ window.posts = {
 // A front matter value without the quotes around it, if any: title: "Àlex's post"
 const unquote = value => value.trim().replace(/^(['"])(.*)\1$/, '$2');
 
-// Title, date and tags from the front matter, the text after it, and its first
-// paragraph as an excerpt. The title may hold HTML such as <em>.
+// Title, date and tags from the front matter, the text after it, its first
+// paragraph as an excerpt, a description for search engines (the front
+// matter's description:, or the excerpt cut to 160 characters) and the name of
+// its page (thoughts/<slug>.html, made by tools/build.py, which reads posts
+// the same way). The title may hold HTML such as <em>.
 function parsePost(mdFile, markdown) {
     const frontmatterRegex = /^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/;
     const match = markdown.match(frontmatterRegex);
@@ -36,6 +39,7 @@ function parsePost(mdFile, markdown) {
     let title = 'Untitled';
     let date = '';
     let tags = [];
+    let description = '';
     let content = markdown;
 
     if (match) {
@@ -45,18 +49,28 @@ function parsePost(mdFile, markdown) {
         const titleMatch = frontmatter.match(/title:\s*(.+)/);
         const dateMatch = frontmatter.match(/date:\s*(.+)/);
         const tagsMatch = frontmatter.match(/tags:\s*\[(.+)\]/);
+        const descriptionMatch = frontmatter.match(/^description:\s*(.+)/m);
 
         if (titleMatch) title = unquote(titleMatch[1]);
         if (dateMatch) date = unquote(dateMatch[1]);
         if (tagsMatch) tags = tagsMatch[1].split(',').map(t => t.trim());
+        if (descriptionMatch) description = unquote(descriptionMatch[1]);
     }
 
     const firstParagraph = content
         .replace(/<[^>]*>/g, '') // Remove HTML tags
+        .replace(/^#{1,6}\s.*$/gm, '') // and headings
         .replace(/[#*`]/g, '') // Remove markdown symbols
         .split('\n\n')
         .find(p => p.trim().length > 0) || '';
     const excerpt = firstParagraph.substring(0, 250).trim() + '...';
 
-    return { mdFile, title, date, tags, excerpt, content };
+    if (!description) {
+        const plain = firstParagraph.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\s+/g, ' ').trim();
+        const cut = plain.lastIndexOf(' ', 157);
+        description = plain.length <= 160 ? plain : plain.slice(0, cut > 0 ? cut : 157) + '…';
+    }
+    const page = mdFile.replace(/\.md$/, '.html');
+
+    return { mdFile, title, date, tags, excerpt, description, page, content };
 }
