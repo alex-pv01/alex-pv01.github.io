@@ -1036,24 +1036,35 @@ h1 {
         padding-right: 48px;
     }
 
-    /* The menu shows only its entries' initials; the whole word stays in
-       the page for screen readers and follows the language switch */
+    /* the menu's whole words on one line: no arrows, closer together */
     .content nav ul li {
-        margin-right: 1.4em;
+        margin-right: 1em;
     }
 
-    .content nav a {
-        display: inline-block;
-        font-size: 0;
+    .content nav ul li:last-child {
+        margin-right: 0;
     }
 
-    .content nav a::first-letter {
-        font-size: 17px;
-        text-transform: uppercase;
+    .content nav ul li::before {
+        content: none;
     }
 
+    /* centred on the menu button's line (27px from the top) */
     .content.home .site-nav {
         padding-right: 60px;
+        min-height: 54px;
+    }
+
+    /* the menu of the other pages on the menu button's line */
+    .content {
+        padding-top: 14.5px;
+    }
+}
+
+/* the narrowest phones: a smaller menu, still on one line */
+@media screen and (max-width: 359px) {
+    .content nav a {
+        font-size: 14px;
     }
 }
 

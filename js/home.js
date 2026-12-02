@@ -183,7 +183,9 @@
     function placeHero() {
         const nav = document.querySelector('.site-nav'), hero = document.querySelector('.home-hero');
         const used = nav.offsetHeight + hero.offsetHeight;
-        const top = Math.max(20, (window.innerHeight - used) / 2);
+        // on a phone whose screen it does not fit, the menu starts at the very
+        // top, on the menu button's line
+        const top = Math.max(window.innerWidth < 600 ? 0 : 20, (window.innerHeight - used) / 2);
         const root = document.documentElement.style;
         root.setProperty('--hero-top', `${top}px`);
         root.setProperty('--hero-bottom', `${Math.max(40, window.innerHeight - top - used)}px`);
