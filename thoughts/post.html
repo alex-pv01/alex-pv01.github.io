@@ -65,9 +65,13 @@
             scrollbar-width: thin;
         }
 
-        .toc h3 {
+        /* not a heading: the page's first heading is the post's title */
+        .toc .side-title {
+            font-family: 'CMU Serif', Georgia, serif;
+            font-weight: 700;
             font-size: 1em;
-            margin-bottom: 0.5em;
+            line-height: normal;
+            margin: 1em 0 0.5em;
             color: var(--text-secondary);
         }
 
@@ -189,7 +193,7 @@
 
     <!-- Table of Contents -->
     <nav id="toc" class="toc">
-        <h3 data-i18n="post.contents">Contents</h3>
+        <p class="side-title" data-i18n="post.contents">Contents</p>
         <ul id="toc-list"></ul>
     </nav>
 

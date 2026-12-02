@@ -153,6 +153,13 @@
         const list = document.getElementById('publications-list');
         for (const paper of papers.slice(0, MAX_LIST)) {
             const article = document.importNode(paper.node, true);
+            // under the section's heading, a paper's title is one level down
+            const title = article.querySelector('h2.paper-title');
+            if (title) {
+                const h3 = make('h3', title.className);
+                h3.append(...title.childNodes);
+                title.replaceWith(h3);
+            }
             const button = article.querySelector('.more');
             if (button) button.addEventListener('click', () => {
                 const open = article.querySelector('.abstract').classList.toggle('open');

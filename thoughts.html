@@ -42,9 +42,13 @@
         font-size: 0.9em;
     }
 
-    #tag-filter h3 {
+    /* not a heading: the page's first heading is its title */
+    #tag-filter .side-title {
+        font-family: 'CMU Serif', Georgia, serif;
+        font-weight: 700;
         font-size: 1em;
-        margin-bottom: 0.5em;
+        line-height: normal;
+        margin: 1em 0 0.5em;
         color: var(--text-secondary);
         display: inline-block;
     }
@@ -131,7 +135,7 @@
 
     <!-- Tag Filter Sidebar -->
     <nav id="tag-filter">
-        <h3 data-i18n="thoughts.tags">Tags</h3>
+        <p class="side-title" data-i18n="thoughts.tags">Tags</p>
         <button class="filter-mode-toggle" id="filter-mode-toggle" aria-label="Toggle filter mode">
             <span id="filter-mode-icon">∪</span>
         </button>
