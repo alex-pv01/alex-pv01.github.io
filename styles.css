@@ -583,3 +583,39 @@ ul.my-stuff > li:before {
         width: 150px;
     }
 }
+
+/* ========================================
+   REDESIGN: serif display type, mono labels, papers
+   ======================================== */
+
+/* Computer Modern (CMU Serif, SIL Open Font License: fonts/OFL.txt) */
+@font-face {
+    font-family: 'CMU Serif';
+    src: url('fonts/cmu-serif-roman.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'CMU Serif';
+    src: url('fonts/cmu-serif-bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'CMU Serif';
+    src: url('fonts/cmu-serif-italic.woff2') format('woff2');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+h1, h2, h3 {
+    font-family: 'CMU Serif', Georgia, serif;
+    text-transform: none;
+}
+
+h1 {
+    font-size: 2.3em;
+}
