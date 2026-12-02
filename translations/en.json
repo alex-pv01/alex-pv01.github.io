@@ -22,7 +22,9 @@
     "thoughtsHeading": "Thoughts",
     "olderNews": "Older news",
     "allPublications": "All publications",
-    "allThoughts": "All thoughts"
+    "allThoughts": "All thoughts",
+    "readMore": "Read more",
+    "showLess": "Show less"
   },
   "about": {
     "heading": "About Me",

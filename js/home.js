@@ -196,7 +196,22 @@
         update();
     }
 
+    // On phones the abstract is folded to a few lines (styles.css)
+    function foldSummary() {
+        const button = document.querySelector('.summary-more');
+        const text = document.querySelector('.about-me [itemprop="description"]');
+        if (!button || !text) return;
+        button.addEventListener('click', () => {
+            const open = text.classList.toggle('open');
+            button.setAttribute('data-i18n', open ? 'home.showLess' : 'home.readMore');
+            button.textContent = open ? 'Show less' : 'Read more';
+            window.i18n?.apply(button.parentNode);
+            placeHero();
+        });
+    }
+
     async function init() {
+        foldSummary();
         placeHero();
         watchNav();
         window.addEventListener('resize', placeHero, { passive: true });

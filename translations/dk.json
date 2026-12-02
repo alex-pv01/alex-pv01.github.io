@@ -22,7 +22,9 @@
     "thoughtsHeading": "Tanker",
     "olderNews": "Ældre nyheder",
     "allPublications": "Alle publikationer",
-    "allThoughts": "Alle tanker"
+    "allThoughts": "Alle tanker",
+    "readMore": "Læs mere",
+    "showLess": "Vis mindre"
   },
   "about": {
     "heading": "Om mig",

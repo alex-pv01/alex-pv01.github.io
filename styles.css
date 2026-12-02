@@ -295,22 +295,18 @@ blockquote cite:before {
    SOCIAL MEDIA LINKS
    ======================================== */
 
+/* The icons spread evenly over the column, on one line */
 .social ul.links {
     list-style: none;
     clear: both;
-    width: 100%;
-    padding: 0;
-    text-align: center;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1em;
     font-size: 1.25em;
 }
 
 .social ul.links > li {
-    display: inline-block;
-    margin: 0em 2em;
-}
-
-.social ul.links > li:first-child {
-    margin-left: -2em;
+    margin: 0;
 }
 
 /* ========================================
@@ -1014,6 +1010,41 @@ h1 {
     .language-selector span {
         padding: 0 0.4em;
         line-height: 36px;
+    }
+}
+
+/* "Read more" under the abstract: phones only, where the abstract is folded */
+.summary-more {
+    display: none;
+    background: none;
+    border: 0;
+    padding: 0;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.78em;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+@media screen and (max-width: 599px) {
+    .about-me [itemprop="description"]:not(.open) {
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .summary-more {
+        display: inline-block;
+    }
+
+    /* leave room on the right for the menu button (⋮) */
+    .content nav {
+        padding-right: 48px;
+    }
+
+    .content.home .site-nav {
+        padding-right: 60px;
     }
 }
 

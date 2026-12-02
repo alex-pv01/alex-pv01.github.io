@@ -22,7 +22,9 @@
     "thoughtsHeading": "Reflexions",
     "olderNews": "Notícies anteriors",
     "allPublications": "Totes les publicacions",
-    "allThoughts": "Totes les reflexions"
+    "allThoughts": "Totes les reflexions",
+    "readMore": "Llegeix més",
+    "showLess": "Mostra'n menys"
   },
   "about": {
     "heading": "Sobre mi",
