@@ -584,6 +584,7 @@ ul.my-stuff > li:before {
     }
 }
 
+
 /* ========================================
    REDESIGN: serif display type, mono labels, papers
    ======================================== */
@@ -661,4 +662,149 @@ h1 {
     padding: 0.2em 0.6em;
     border-radius: 4px;
     vertical-align: middle;
+}
+
+/* Publications */
+.paper {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 1.8em;
+    padding: 2.2em 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.paper:first-child {
+    border-top: 0;
+    padding-top: 1em;
+}
+
+.paper-fig {
+    margin: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    align-self: start;
+}
+
+.paper-fig img {
+    display: block;
+    width: 100%;
+}
+
+.paper-fig.placeholder {
+    aspect-ratio: 4 / 3;
+    background: var(--ph, var(--border-color));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.7em;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+.venue {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.72em;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 0.6em;
+    line-height: 1.4em;
+}
+
+.venue::before {
+    content: '';
+    display: inline-block;
+    width: 0.55em;
+    height: 0.55em;
+    border-radius: 50%;
+    background: currentColor;
+    margin-right: 0.7em;
+    position: relative;
+    top: -0.08em;
+}
+
+.paper-title {
+    font-size: 1.4em;
+    line-height: 1.22em;
+    margin: 0 0 0.55em;
+}
+
+.paper a, .paper a:visited {
+    font-style: normal;
+}
+
+.paper a::after {
+    content: none;
+}
+
+.authors {
+    font-size: 0.88em;
+    line-height: 1.55em;
+    color: var(--text-secondary);
+    margin: 0 0 0.9em;
+}
+
+.authors a, .authors a:visited {
+    color: inherit;
+}
+
+.authors .me a {
+    color: var(--text-color);
+}
+
+.abstract {
+    font-size: 0.92em;
+    line-height: 1.6em;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    overflow: hidden;
+}
+
+.abstract.open {
+    display: block;
+}
+
+.paper-links {
+    margin: 1em 0 0;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.78em;
+    letter-spacing: 0.06em;
+}
+
+.paper-links a, .paper-links a:visited {
+    color: var(--accent);
+    margin-right: 1.5em;
+}
+
+.paper-links a::after {
+    content: '\2197';
+    font-family: 'Fira Code', monospace !important;
+    font-size: 0.85em;
+    margin-left: 0.3em;
+    opacity: 0.7;
+}
+
+.paper-links .more {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.paper-links .more:hover {
+    color: var(--text-color);
+}
+
+@media screen and (max-width: 700px) {
+    .paper {
+        grid-template-columns: 1fr;
+        gap: 1em;
+    }
 }
