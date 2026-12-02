@@ -408,9 +408,15 @@ ul.my-stuff > li:before {
     transition: transform 0.3s ease;
 }
 
-/* Invert ORCID logo in dark mode */
-[data-theme="dark"] img[src*="orcid.svg"] {
-    filter: invert(1);
+/* The ORCID iD as one more Bootstrap icon: <i class="bi bi-orcid">, drawn in
+   the text colour from img/orcid.svg (Bootstrap Icons has no ORCID) */
+.bi-orcid::before {
+    content: "";
+    width: 1em;
+    height: 1em;
+    background-color: currentColor;
+    -webkit-mask: url('img/orcid.svg') center / contain no-repeat;
+    mask: url('img/orcid.svg') center / contain no-repeat;
 }
 
 
