@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Thoughts · Àlex Pujol Vidal</title>
     <meta name="description" content="Thoughts by Àlex Pujol Vidal on research, technology and ideas.">
+    <!-- Only the posts' own pages are for search engines: tools/build.py takes these two lines out of them -->
+    <meta name="robots" content="noindex">
     <link rel="icon" href="../favicon.ico" sizes="32x32">
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -253,13 +255,28 @@
         const builtPage = document.body.dataset.post;
         const mdFile = builtPage || new URLSearchParams(window.location.search).get('md');
 
-        // A post that is not there is not a page: search engines are told to drop it
-        function notFound(message) {
-            document.getElementById('post-content').innerHTML = `<p>${message}</p>`;
-            const robots = document.createElement('meta');
-            robots.name = 'robots';
-            robots.content = 'noindex';
-            document.head.appendChild(robots);
+        // A post that is not there: the page says so in the reader's language,
+        // as 404.html does, and search engines are told to drop it
+        function notFound(reason) {
+            console.error(reason);
+            const keys = document.documentElement.dataset;
+            keys.i18nTitle = 'meta.titleNotFound';
+            keys.i18nDescription = 'meta.notFoundDescription';
+            document.title = 'Page not found · Àlex Pujol Vidal';
+            document.getElementById('toc').style.display = 'none';
+            document.getElementById('post-title').innerHTML =
+                '<span style="color: var(--highlight-first);">À: </span><span data-i18n="notFound.heading">Page not found</span>';
+            const content = document.getElementById('post-content');
+            content.innerHTML = '<p data-i18n="notFound.text">This page does not exist, or it has moved. Perhaps you will find what you were looking for here:</p>';
+            content.appendChild(document.querySelector('#header nav ul').cloneNode(true));
+            // now if the translations are in, otherwise js/language.js does it when they are
+            window.i18n?.apply(document);
+            if (!document.head.querySelector('meta[name="robots"]')) {
+                const robots = document.createElement('meta');
+                robots.name = 'robots';
+                robots.content = 'noindex';
+                document.head.appendChild(robots);
+            }
         }
 
         // Add a <meta property=...> or <link rel=...> to the head, or update it
@@ -277,7 +294,7 @@
         // Only plain file names in this folder: a URL here would render
         // someone else's HTML on this site.
         if (!mdFile || !/^[\w-]+\.md$/.test(mdFile)) {
-            notFound('Error: no valid post specified.');
+            notFound(`No valid post given: ${mdFile}`);
         } else {
             // Fetch and render the markdown file
             fetch(mdFile)
@@ -324,10 +341,7 @@
                     // Render LaTeX equations with MathJax (wait for it to load)
                     renderMath();
                 })
-                .catch(error => {
-                    notFound(`Error loading post: ${error.message}`);
-                    console.error('Error loading markdown:', error);
-                });
+                .catch(error => notFound(error));
         }
 
         // Generate Table of Contents from headings

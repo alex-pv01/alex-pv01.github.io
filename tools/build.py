@@ -89,6 +89,8 @@ def make_page(template, md_file, post):
         ('<meta property="og:title" content="Thoughts · Àlex Pujol Vidal">', f'<meta property="og:title" content="{attr(plain)}">'),
         ('<meta property="og:description" content="Thoughts by Àlex Pujol Vidal on research, technology and ideas.">',
          f'<meta property="og:description" content="{attr(post["description"])}">'),
+        ("    <!-- Only the posts' own pages are for search engines: tools/build.py takes these two lines out of them -->\n"
+         '    <meta name="robots" content="noindex">\n', ''),
         ('<body>', f'<body data-post="{md_file}">'),
         ('<h1 id="post-title"><span data-i18n="post.loading">Loading...</span></h1>',
          f'<h1 id="post-title"><span style="color: var(--highlight-first);">À: </span>{post["title"]}</h1>'),
