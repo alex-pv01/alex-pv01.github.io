@@ -14,7 +14,7 @@ It is a static site with plain HTML, CSS and JavaScript. GitHub Pages serves the
 | `thoughts/post.html` | Renders one Markdown post: `post.html?md=<file>.md` |
 | `thoughts/*.md` | Blog posts |
 | `thoughts/<slug>.html` | A post's own page, made by `tools/build.py` from `post.html`: do not edit |
-| `tools/build.py` | Makes the posts' pages and `sitemap.xml` |
+| `tools/build.py` | Makes the posts' pages and `sitemap.xml`; hides the thoughts page while it has no posts |
 | `sitemap.xml`, `robots.txt` | For search engines: the pages to index |
 | `404.html` | Shown by GitHub Pages for any address it does not have |
 | `translations/{en,cat,dk}.json` | Interface text in each language |
@@ -78,6 +78,8 @@ python3 -m http.server 8000
    ```
 
    The post's address is `thoughts/<slug>.html`, a copy of `post.html` with the title, description and address already in its `<head>`, for search engines and link previews, which do not run JavaScript. Run it again after changing a post's title, date or description, after removing a post, and after editing `post.html`. A post without its page still opens, through `404.html`, but search engines will not find it.
+
+   While there are no posts, the thoughts page is hidden: the script hides every link to it (`<li data-posts>`), marks it `noindex` and leaves it out of the sitemap. With the first post it undoes all three.
 
 The description shown by search engines and link previews is the first paragraph, cut to 160 characters. To write it yourself, add `description: ...` to the front matter.
 

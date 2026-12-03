@@ -14,6 +14,11 @@ written there. The text itself is still rendered in the browser from <slug>.md.
 Pages it made for posts no longer listed are removed. It also rewrites
 sitemap.xml.
 
+While posts.json is empty the thoughts page has nothing on it: the script
+then hides the links to it (every <li data-posts> in the site's pages gets
+hidden), marks it noindex and leaves it out of the sitemap, and undoes all
+three once there is a post.
+
 Only the standard library is used.
 """
 import html
@@ -24,8 +29,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://alex-pv01.github.io/'
-# The pages listed in the sitemap besides the posts
-PAGES = ['', 'publications.html', 'thoughts.html']
+# The pages listed in the sitemap besides the posts, and the thoughts page
+# once there are posts
+PAGES = ['', 'publications.html']
 MARK = '<!-- Made by tools/build.py'
 
 
@@ -93,18 +99,38 @@ def make_page(template, md_file, post):
     return page
 
 
+def mark_posts(has_posts):
+    """Show the links to the thoughts page, and let search engines index it,
+    only when it has posts."""
+    li = '<li data-posts>' if has_posts else '<li data-posts hidden>'
+    noindex = re.compile(r'^([ \t]*)(<!-- noindex while there are no posts[^\n]*-->\n)'
+                         r'(?:[ \t]*<meta name="robots" content="noindex">\n)?', re.M)
+    for page in sorted(ROOT.glob('*.html')) + [ROOT / 'thoughts' / 'post.html']:
+        text = page.read_text(encoding='utf-8')
+        new = re.sub(r'<li data-posts(?: hidden)?>', li, text)
+        new = noindex.sub(lambda m: m.group(1) + m.group(2) + (
+            '' if has_posts else f'{m.group(1)}<meta name="robots" content="noindex">\n'), new)
+        if new != text:
+            page.write_text(new, encoding='utf-8')
+            print(f'{page.relative_to(ROOT)}: thoughts page {"shown" if has_posts else "hidden"}')
+
+
 def main():
     thoughts = ROOT / 'thoughts'
-    template = (thoughts / 'post.html').read_text(encoding='utf-8')
     listed = json.loads((thoughts / 'posts.json').read_text(encoding='utf-8'))
-
-    made, dates = set(), {}
     for md_file in listed:
         if not re.fullmatch(r'[\w-]+\.md', md_file):
             sys.exit(f'tools/build.py: {md_file!r} in posts.json is not a plain <slug>.md name')
-        source = thoughts / md_file
-        if not source.exists():
+        if not (thoughts / md_file).exists():
             sys.exit(f'tools/build.py: thoughts/{md_file} is listed in posts.json but missing')
+
+    # before the posts' pages, which are copies of post.html
+    mark_posts(bool(listed))
+    template = (thoughts / 'post.html').read_text(encoding='utf-8')
+
+    made, dates = set(), {}
+    for md_file in listed:
+        source = thoughts / md_file
         post = read_post(md_file, source.read_text(encoding='utf-8'))
         target = thoughts / f'{md_file[:-3]}.html'
         if target.exists() and MARK not in target.read_text(encoding='utf-8'):
@@ -119,7 +145,7 @@ def main():
             page.unlink()
             print(f'removed thoughts/{page.name}')
 
-    urls = [f'  <url><loc>{SITE}{path}</loc></url>' for path in PAGES]
+    urls = [f'  <url><loc>{SITE}{path}</loc></url>' for path in PAGES + (['thoughts.html'] if made else [])]
     for name in sorted(made):
         lastmod = dates[name] if re.match(r'^\d{4}-\d{2}-\d{2}$', dates[name]) else ''
         urls.append(f'  <url><loc>{SITE}thoughts/{name}</loc>'
