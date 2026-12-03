@@ -21,6 +21,7 @@ three once there is a post.
 
 Only the standard library is used.
 """
+import datetime
 import html
 import json
 import re
@@ -41,8 +42,27 @@ def unquote(value):
     return match.group(2) if match else value
 
 
+# A paragraph that is only display maths: $$...$$, \[...\] or \begin{...}...\end{...}
+MATHS = re.compile(r'\$\$[\s\S]*\$\$|\\\[[\s\S]*\\\]|\\begin\{[\s\S]*\\end\{[^}]*\}')
+
+
+def first_prose(content):
+    """The first paragraph of prose, as plain text: not a heading, an image or
+    a block of maths. As firstProse in js/posts.js."""
+    text = re.sub(r'<[^>]*>', '', content)
+    text = re.sub(r'^#{1,6}\s.*$', '', text, flags=re.M)
+    text = re.sub(r'\[!\[[^\]]*\]\([^)]*\)\]\([^)]*\)', '', text)   # linked images
+    text = re.sub(r'!\[[^\]]*\]\([^)]*\)', '', text)                     # images
+    first = next((p for p in re.split(r'\n\s*\n', text)
+                  if p.strip() and not MATHS.fullmatch(p.strip())), '')
+    first = re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', first)               # links: their text
+    return ' '.join(re.sub(r'[#*`]', '', first).split())
+
+
 def read_post(md_file, text):
-    """Title, date, description and content, read as parsePost in js/posts.js does."""
+    """Title, date and description, read as parsePost in js/posts.js does.
+    Stops the build on a title that would break the page or a date that is
+    not YYYY-MM-DD."""
     match = re.match(r'^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$', text)
     front, content = (match.group(1), match.group(2)) if match else ('', text)
 
@@ -51,15 +71,26 @@ def read_post(md_file, text):
         return unquote(found.group(1)) if found else ''
 
     title = field('title') or 'Untitled'
+    # the title may hold HTML such as <em>, so a < that is not a tag would
+    # open one and swallow the rest of the page
+    if re.search(r'<[A-Za-z/!?]', re.sub(r'<[A-Za-z/][^<>]*>', '', title)):
+        sys.exit(f'tools/build.py: the title of thoughts/{md_file} has a "<" that is not a tag; write it as &lt;')
+
+    date = field('date')
+    try:
+        datetime.date.fromisoformat(date if re.fullmatch(r'\d{4}-\d{2}-\d{2}', date) else '')
+    except ValueError:
+        sys.exit(f'tools/build.py: thoughts/{md_file} needs date: YYYY-MM-DD, not {date!r}')
+
     description = field('description')
     if not description:
-        text = re.sub(r'<[^>]*>', '', content)
-        text = re.sub(r'[#*`]', '', re.sub(r'^#{1,6}\s.*$', '', text, flags=re.M))
-        first = next((p for p in text.split('\n\n') if p.strip()), '')
-        plain = ' '.join(re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', first).split())
+        plain = first_prose(content)
         cut = plain.rfind(' ', 0, 158)
         description = plain if len(plain) <= 160 else plain[:cut if cut > 0 else 157] + '…'
-    return {'title': title, 'date': field('date'), 'description': description}
+        if len(description) < 70:
+            print(f'thoughts/{md_file}: its description is short ({description!r}); '
+                  'write one in its front matter: description: ...', file=sys.stderr)
+    return {'title': title, 'date': date, 'description': description}
 
 
 def replace_once(page, old, new, md_file):
@@ -72,12 +103,11 @@ def replace_once(page, old, new, md_file):
 def make_page(template, md_file, post):
     slug = md_file[:-3]
     url = f'{SITE}thoughts/{slug}.html'
-    plain = re.sub(r'<[^>]*>', '', post['title'])
+    plain = html.unescape(re.sub(r'<[^>]*>', '', post['title']))   # "k &lt; n" -> "k < n", escaped again below
     attr = lambda s: html.escape(s, quote=True)
     head = (f'    <link rel="canonical" href="{url}">\n'
-            f'    <meta property="og:url" content="{url}">\n')
-    if re.match(r'^\d{4}-\d{2}-\d{2}$', post['date']):
-        head += f'    <meta property="article:published_time" content="{post["date"]}">\n'
+            f'    <meta property="og:url" content="{url}">\n'
+            f'    <meta property="article:published_time" content="{post["date"]}">\n')
 
     page = template
     for old, new in [
@@ -120,23 +150,25 @@ def mark_posts(has_posts):
 def main():
     thoughts = ROOT / 'thoughts'
     listed = json.loads((thoughts / 'posts.json').read_text(encoding='utf-8'))
+    # every post read, and any mistake found, before anything is written
+    posts = {}
     for md_file in listed:
         if not re.fullmatch(r'[\w-]+\.md', md_file):
             sys.exit(f'tools/build.py: {md_file!r} in posts.json is not a plain <slug>.md name')
         if not (thoughts / md_file).exists():
             sys.exit(f'tools/build.py: thoughts/{md_file} is listed in posts.json but missing')
+        target = thoughts / f'{md_file[:-3]}.html'
+        if target.exists() and MARK not in target.read_text(encoding='utf-8'):
+            sys.exit(f'tools/build.py: thoughts/{target.name} was not made by this script; rename {md_file}')
+        posts[md_file] = read_post(md_file, (thoughts / md_file).read_text(encoding='utf-8'))
 
     # before the posts' pages, which are copies of post.html
     mark_posts(bool(listed))
     template = (thoughts / 'post.html').read_text(encoding='utf-8')
 
     made, dates = set(), {}
-    for md_file in listed:
-        source = thoughts / md_file
-        post = read_post(md_file, source.read_text(encoding='utf-8'))
+    for md_file, post in posts.items():
         target = thoughts / f'{md_file[:-3]}.html'
-        if target.exists() and MARK not in target.read_text(encoding='utf-8'):
-            sys.exit(f'tools/build.py: thoughts/{target.name} was not made by this script; rename {md_file}')
         target.write_text(make_page(template, md_file, post), encoding='utf-8')
         made.add(target.name)
         dates[target.name] = post['date']
@@ -149,9 +181,7 @@ def main():
 
     urls = [f'  <url><loc>{SITE}{path}</loc></url>' for path in PAGES + (['thoughts.html'] if made else [])]
     for name in sorted(made):
-        lastmod = dates[name] if re.match(r'^\d{4}-\d{2}-\d{2}$', dates[name]) else ''
-        urls.append(f'  <url><loc>{SITE}thoughts/{name}</loc>'
-                    + (f'<lastmod>{lastmod}</lastmod>' if lastmod else '') + '</url>')
+        urls.append(f'  <url><loc>{SITE}thoughts/{name}</loc><lastmod>{dates[name]}</lastmod></url>')
     (ROOT / 'sitemap.xml').write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

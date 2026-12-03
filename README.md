@@ -64,7 +64,7 @@ python3 -m http.server 8000
    ## A section
    ```
 
-   `date` is shown as written and used to sort posts (newest first), so use a format JavaScript's `Date` can parse. `tags` must sit on one line, in brackets.
+   `date` is written `YYYY-MM-DD`, and sorts the posts, newest first; the script stops on any other form. `tags` must sit on one line, in brackets. The title may hold HTML such as `<em>`, so a `<` that is not a tag is written `&lt;` (the script stops otherwise). Quotes around a value are dropped, but nothing in it is unescaped: wrap a title that holds double quotes in single quotes.
 
 2. Add the file name to `thoughts/posts.json`:
 
@@ -82,7 +82,7 @@ python3 -m http.server 8000
 
    While there are no posts, the thoughts page is hidden: the script hides every link to it (`<li data-posts>`), marks it `noindex` and leaves it out of the sitemap. With the first post it undoes all three.
 
-The description shown by search engines and link previews is the first paragraph, cut to 160 characters. To write it yourself, add `description: ...` to the front matter.
+The description shown by search engines and link previews is the first paragraph of prose (headings, images and blocks of maths are skipped), cut to 160 characters; the script warns when it comes out under 70. To write it yourself, add `description: ...` to the front matter.
 
 What the renderer supports:
 

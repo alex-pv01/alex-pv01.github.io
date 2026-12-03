@@ -49,6 +49,12 @@
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 
     <style>
+        /* room for the post before it is rendered, so that the footer does not
+           paint first and jump down */
+        #post-content {
+            min-height: 100vh;
+        }
+
 
         /* Table of Contents */
         .toc {
@@ -301,7 +307,8 @@
                 .then(markdown => {
                     // Front matter (title and date) and the text after it: js/posts.js
                     const { title, date, description, page, content } = parsePost(mdFile, markdown);
-                    const plainTitle = title.replace(/<[^>]*>/g, '');
+                    // the title as text: tags dropped, &lt; and the like read
+                    const plainTitle = new DOMParser().parseFromString(title, 'text/html').body.textContent;
 
                     // Title, description and address of the post; a page made by
                     // tools/build.py has them in its <head> already
