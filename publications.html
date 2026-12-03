@@ -128,6 +128,18 @@
     // this page so that the list above stays the one place to edit them
     (function () {
         const me = 'https://alex-pv01.github.io/#me';
+        // the authors as written, separated by commas, each with the ORCID iD
+        // it links to, if any; mine (.me) is the home page's Person
+        function authors(list) {
+            const links = new Map([...list.querySelectorAll('a')].map(a => [a.textContent.trim(), a.href]));
+            const mine = list.querySelector('.me')?.textContent.trim();
+            return list.textContent.split(',').map(name => name.trim()).filter(Boolean).map(name => {
+                const person = name === mine ? { '@type': 'Person', '@id': me, name: 'Àlex Pujol Vidal', url: 'https://alex-pv01.github.io/' }
+                                             : { '@type': 'Person', name };
+                if (links.has(name)) person.sameAs = links.get(name);
+                return person;
+            });
+        }
         const papers = [...document.querySelectorAll('article.paper')].map(article => {
             const title = article.querySelector('.paper-title a');
             const year = (article.querySelector('.venue')?.textContent.match(/\b(19|20)\d\d\b/) || [])[0];
@@ -136,9 +148,7 @@
                 '@type': 'ScholarlyArticle',
                 name: title.textContent.trim(),
                 url: title.href,
-                author: [...article.querySelectorAll('.authors a')].map(a =>
-                    a.closest('.me') ? { '@type': 'Person', '@id': me, name: 'Àlex Pujol Vidal', url: 'https://alex-pv01.github.io/', sameAs: a.href }
-                                    : { '@type': 'Person', name: a.textContent.trim(), sameAs: a.href }),
+                author: authors(article.querySelector('.authors')),
                 abstract: article.querySelector('.abstract')?.textContent.trim(),
             };
             if (year) paper.datePublished = year;

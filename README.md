@@ -108,7 +108,7 @@ Below the portrait, the home page has four sections, filled by `js/home.js` from
 
 ## Add a publication
 
-Edit the list in `publications.html`, newest first. Each paper is one `<article class="paper">`: a figure (an `<img>` inside `.paper-fig`, or the coloured placeholder), the venue, the title linked to the paper, the authors linked to their ORCID (your own name as `<b class="me">`, with the surnames in `<span class="surname">`, as in the other papers), the abstract and the links. This page is not translated.
+Edit the list in `publications.html`, newest first. Each paper is one `<article class="paper">`: a figure (an `<img>` inside `.paper-fig`, or the coloured placeholder), the venue, the title linked to the paper, the authors separated by commas, each linked to their ORCID iD when they have one (your own name as `<b class="me">`, with the surnames in `<span class="surname">`, as in the other papers), the abstract and the links. This page is not translated.
 
 The home page reads the same file. Attributes on the `<article>` set how the paper appears there:
 
