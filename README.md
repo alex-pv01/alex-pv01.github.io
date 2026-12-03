@@ -15,6 +15,7 @@ It is a static site with plain HTML, CSS and JavaScript. GitHub Pages serves the
 | `thoughts/*.md` | Blog posts |
 | `thoughts/<slug>.html` | A post's own page, made by `tools/build.py` from `post.html`: do not edit |
 | `tools/build.py` | Makes the posts' pages and `sitemap.xml`; hides the thoughts page while it has no posts |
+| `tools/icons.py` | Makes the icon font with only the icons the site uses (see [Icons](#icons)) |
 | `sitemap.xml`, `robots.txt` | For search engines: the pages to index |
 | `404.html` | Shown by GitHub Pages for any address it does not have |
 | `translations/{en,cat,dk}.json` | Interface text in each language |
@@ -28,7 +29,7 @@ It is a static site with plain HTML, CSS and JavaScript. GitHub Pages serves the
 | `img/software/` | Pictures for the software cards |
 | `js/motif.js` | The animated background (see below) |
 | `styles.css` | All shared styles; colours are CSS variables at the top |
-| `fonts/` | Computer Modern (CMU Serif) for headings, under the SIL Open Font License |
+| `fonts/` | The fonts, served from the site itself: CMU Serif (headings), Atkinson Hyperlegible (text) and Fira Code (labels), under the SIL Open Font License, and the icons (Bootstrap Icons, MIT) |
 | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | The green "À" icon, from the CMU Serif bold glyph. The SVG turns a lighter green in dark mode; the ICO is the fallback for browsers without SVG icons |
 | `.nojekyll` | Tells GitHub Pages to serve files as they are, without Jekyll |
 
@@ -129,6 +130,17 @@ The home page reads the same file. Attributes on the `<article>` set how the pap
 ```json
 [{ "date": "2026-11", "text": "Paper accepted at <a href=\"https://...\">a workshop</a>" }]
 ```
+
+## Icons
+
+Icons are [Bootstrap Icons](https://icons.getbootstrap.com/), written as `<i class="bi bi-NAME"></i>`. Only the ones the site uses are in `fonts/bootstrap-icons.woff2` (2 KB instead of 130 KB). To use another, add its name to `ICONS` in `tools/icons.py` and run it; it needs two packages and the network:
+
+```sh
+pip install fonttools brotli
+python3 tools/icons.py
+```
+
+It rewrites the font and the icons' classes in `styles.css`. The ORCID icon is not one of them: `bi-orcid` draws `img/orcid.svg`.
 
 ## Translations
 
