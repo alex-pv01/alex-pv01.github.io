@@ -160,6 +160,8 @@ Content added by JavaScript after the page loads can be translated with `window.
 
 Push to `main`. GitHub Pages publishes the site within a minute or two.
 
+On each push, a check (`.github/workflows/check.yml`) runs `tools/build.py` and fails if that changes anything, that is, if it was not run after a post changed. GitHub emails you when it fails; the site is published anyway, so run the script and push again.
+
 ## Credits
 
 Fonts: [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/) and [Fira Code](https://github.com/tonsky/FiraCode). Icons: [Bootstrap Icons](https://icons.getbootstrap.com/). Markdown: [marked](https://marked.js.org/). Maths: [MathJax](https://www.mathjax.org/).

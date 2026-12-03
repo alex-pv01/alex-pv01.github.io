@@ -1,0 +1,19 @@
+# Fails when what tools/build.py makes (the posts' pages, the sitemap, the
+# thoughts page shown or hidden) is not up to date in the commit: a post
+# added, changed or removed without running it. GitHub then emails the owner.
+# The site is published anyway: this only reports.
+name: Check the built pages
+
+on: [push, pull_request]
+
+jobs:
+  build-is-current:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Run tools/build.py
+        run: python3 tools/build.py
+      - name: Nothing it writes differs from the commit
+        run: |
+          git status --porcelain
+          test -z "$(git status --porcelain)"
