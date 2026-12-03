@@ -479,30 +479,38 @@ ul.my-stuff > li:before {
         display: none;
     }
 
-    /* Show them when menu is open - positioned absolutely to overlay content */
-    .mobile-menu-open .theme-toggle {
+    /* With the menu open they sit under its button, side by side, opaque
+       over the page until a tap elsewhere closes them */
+    .mobile-menu-open .theme-toggle,
+    .mobile-menu-open .language-selector {
         display: flex;
-        position: fixed !important;
-        top: 54px !important;
-        right: 15px !important;
-        width: 36px;
+        position: fixed;
+        top: 54px;
         height: 36px;
-        font-size: 1.1em;
+        box-sizing: border-box;
+        background: var(--bg-color);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
         z-index: 1001;
+    }
+
+    .mobile-menu-open .theme-toggle {
+        right: 15px;
+        width: 36px;
+        font-size: 1.1em;
     }
 
     .mobile-menu-open .language-selector {
-        display: flex;
-        position: fixed !important;
-        top: 61px !important;
-        right: 58px !important;
+        right: 58px;
+        padding: 0 0.4em;
+        border: 1px solid var(--text-secondary);
+        border-radius: 18px;
         font-size: 0.85em;
         gap: 0.3em;
-        z-index: 1001;
     }
 
     .mobile-menu-open .language-selector span {
-        padding: 0.2em 0.3em;
+        padding: 0 0.3em;
+        line-height: 34px;
     }
 
     /* Mobile menu toggle button */
@@ -510,7 +518,7 @@ ul.my-stuff > li:before {
         position: fixed;
         top: 9px;   /* centred 27px from the top, as the menu */
         right: 15px;
-        background: none;
+        background: var(--bg-color);
         border: 1px solid var(--text-secondary);
         border-radius: 50%;
         width: 36px;
@@ -528,6 +536,14 @@ ul.my-stuff > li:before {
     .mobile-menu-toggle:hover {
         background-color: var(--border-color);
         transform: scale(1.1);
+    }
+
+    /* Only the home page keeps its menu at the top: on the others the
+       buttons scroll away with the page's own menu, and never cover its text */
+    body:not(.home) .mobile-menu-toggle,
+    body:not(.home).mobile-menu-open .theme-toggle,
+    body:not(.home).mobile-menu-open .language-selector {
+        position: absolute;
     }
 
     /* Reorder vcard elements: name → location/info → photo → summary */
