@@ -993,12 +993,18 @@ h1 {
     background: var(--accent-tint);
 }
 
-.home-footer {
+/* The motto at the foot of each page */
+.home-footer,
+.page-footer {
     margin-top: 9em;
     padding: 2em 0 3em;
     border-top: 1pt solid var(--border-color);
-    color: #999;
+    color: var(--text-secondary);
     text-align: center;
+}
+
+.page-footer {
+    margin-top: 3em;
 }
 
 /* The theme button and the language selector, centred 26px from the top */

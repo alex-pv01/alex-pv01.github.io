@@ -94,8 +94,8 @@ def make_page(template, md_file, post):
         ('<body>', f'<body data-post="{md_file}">'),
         ('<h1 id="post-title"><span data-i18n="post.loading">Loading...</span></h1>',
          f'<h1 id="post-title"><span style="color: var(--highlight-first);">À: </span>{post["title"]}</h1>'),
-        ('<span style="color: #999;" id="post-date"></span>',
-         f'<span style="color: #999;" id="post-date">{html.escape(post["date"])}</span>'),
+        ('<span style="color: var(--text-secondary);" id="post-date"></span>',
+         f'<span style="color: var(--text-secondary);" id="post-date">{html.escape(post["date"])}</span>'),
     ]:
         page = replace_once(page, old, new, md_file)
     return page

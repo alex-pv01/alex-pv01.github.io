@@ -158,10 +158,10 @@
         <section class="paragraph" id="posts">
             <!-- Blog post entries -->
             <ul class="org-ul my-stuff" id="posts-list">
-                <li style="color: #999;" data-i18n="thoughts.loading">Loading posts...</li>
+                <li style="color: var(--text-secondary);" data-i18n="thoughts.loading">Loading posts...</li>
             </ul>
         </section>
-        <p style="margin-top: 3em; padding-top: 2em; padding-bottom: 3em; border-top: 1pt solid #ddd; color: #999; text-align: center;">
+        <p class="page-footer">
             Libertas perfundet omnia luce
         </p>
     </div>
@@ -203,14 +203,14 @@
             allPosts = await window.posts.load();
         } catch (error) {
             console.error('Error loading posts.json:', error);
-            postsList.innerHTML = '<li style="color: #999;">Error loading posts.</li>';
+            postsList.innerHTML = '<li style="color: var(--text-secondary);">Error loading posts.</li>';
             return;
         }
         const allTags = new Set(allPosts.flatMap(post => post.tags));
 
         if (allPosts.length === 0) {
             document.getElementById('tag-filter').style.display = 'none';
-            postsList.innerHTML = '<li style="color: #999;" data-i18n="thoughts.noPosts">No posts yet.</li>';
+            postsList.innerHTML = '<li style="color: var(--text-secondary);" data-i18n="thoughts.noPosts">No posts yet.</li>';
             window.i18n?.apply(postsList);
             return;
         }
@@ -323,7 +323,7 @@
         }
 
         if (filteredPosts.length === 0) {
-            postsList.innerHTML = '<li style="color: #999;" data-i18n="thoughts.noPostsFound">No posts found with the selected tags.</li>';
+            postsList.innerHTML = '<li style="color: var(--text-secondary);" data-i18n="thoughts.noPostsFound">No posts found with the selected tags.</li>';
             window.i18n?.apply(postsList);
             return;
         }
@@ -338,7 +338,7 @@
 
             li.innerHTML = `
                 <b><a href="thoughts/${post.page}">${post.title}</a></b>
-                <span style="color: #999; font-size: 0.9em; margin-left: 1em;">${post.date}</span>
+                <span style="color: var(--text-secondary); font-size: 0.9em; margin-left: 1em;">${post.date}</span>
                 ${tagsHtml}
                 <p style="margin-top: 0.5em; padding-left: 0;">${post.excerpt}</p>
             `;
