@@ -118,7 +118,7 @@ The home page reads the same file. Attributes on the `<article>` set how the pap
 
 ## Add software or news
 
-`data/software.json` lists the software cards, the first 5 shown:
+`data/software.json` lists the software cards, the first 5 shown. A card's picture is shown at most about 190 px wide, so 600 × 450 px (4:3) is enough even on phone screens:
 
 ```json
 [{ "name": "rft", "text": "One line about it", "url": "https://...", "image": "img/software/rft-tree.jpg" }]
