@@ -140,7 +140,7 @@ Content added by JavaScript after the page loads can be translated with `window.
 
 - **Titles and descriptions**: each page's `<head>` holds its English title and description, which is what search engines and link previews read. The translated ones are under `meta` in `translations/*.json`, named on `<html data-i18n-title="..." data-i18n-description="...">`; keep the two in step.
 - **Link previews** use the Open Graph tags (`og:`) and `twitter:card` in the `<head>`, with the full-size portrait as the image.
-- **Structured data** (schema.org): the JSON-LD block in `index.html` describes you (job, affiliation, profiles); update it when those change. `publications.html` describes its papers itself, from the list.
+- **Structured data** (schema.org): the JSON-LD block in `index.html` describes the site and you (your name with and without the accent, job, affiliation, profiles); update it when those change. `publications.html` describes its papers itself, from the list.
 - **A new page** needs its own `<link rel="canonical">` and `og:` tags, and its address in `PAGES` in `tools/build.py`.
 - **Removed pages** answer with `404.html`. It is marked `noindex`, and so is a post that does not exist.
 

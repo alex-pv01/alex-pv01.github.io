@@ -34,40 +34,55 @@
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "ProfilePage",
-        "url": "https://alex-pv01.github.io/",
-        "mainEntity": {
-            "@type": "Person",
-            "@id": "https://alex-pv01.github.io/#me",
-            "name": "Àlex Pujol Vidal",
-            "url": "https://alex-pv01.github.io/",
-            "image": "https://alex-pv01.github.io/img/me.jpeg",
-            "jobTitle": "PhD student",
-            "description": "PhD student at Aalborg University, researching the geometry of multimodal AI: hyperbolic representations of images and video.",
-            "affiliation": {
-                "@type": "CollegeOrUniversity",
-                "name": "Aalborg University",
-                "url": "https://www.en.aau.dk/"
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "https://alex-pv01.github.io/#website",
+                "url": "https://alex-pv01.github.io/",
+                "name": "Àlex Pujol Vidal"
             },
-            "memberOf": {
-                "@type": "ResearchOrganization",
-                "name": "Visual Analysis and Perception Lab",
-                "url": "https://vap.aau.dk/"
-            },
-            "alumniOf": {
-                "@type": "CollegeOrUniversity",
-                "name": "University of Barcelona",
-                "url": "https://web.ub.edu/"
-            },
-            "sameAs": [
-                "https://www.linkedin.com/in/alexpujolv/",
-                "https://scholar.google.com/citations?user=KtNIzQcAAAAJ",
-                "https://github.com/alex-pv01",
-                "https://x.com/alexpujolv",
-                "https://alexpujolv.substack.com/",
-                "https://orcid.org/0009-0004-0126-6692"
-            ]
-        }
+            {
+                "@type": "ProfilePage",
+                "url": "https://alex-pv01.github.io/",
+                "isPartOf": { "@id": "https://alex-pv01.github.io/#website" },
+                "mainEntity": {
+                    "@type": "Person",
+                    "@id": "https://alex-pv01.github.io/#me",
+                    "name": "Àlex Pujol Vidal",
+                    "alternateName": ["Alex Pujol Vidal", "alexpujolv"],
+                    "givenName": "Àlex",
+                    "familyName": "Pujol Vidal",
+                    "url": "https://alex-pv01.github.io/",
+                    "image": "https://alex-pv01.github.io/img/me.jpeg",
+                    "jobTitle": "PhD student",
+                    "description": "PhD student at Aalborg University, researching the geometry of multimodal AI: hyperbolic representations of images and video.",
+                    "affiliation": {
+                        "@type": "CollegeOrUniversity",
+                        "name": "Aalborg University",
+                        "url": "https://www.en.aau.dk/"
+                    },
+                    "memberOf": {
+                        "@type": "ResearchOrganization",
+                        "name": "Visual Analysis and Perception Lab",
+                        "url": "https://vap.aau.dk/"
+                    },
+                    "alumniOf": {
+                        "@type": "CollegeOrUniversity",
+                        "name": "University of Barcelona",
+                        "url": "https://web.ub.edu/"
+                    },
+                    "sameAs": [
+                        "https://www.linkedin.com/in/alexpujolv/",
+                        "https://scholar.google.com/citations?user=KtNIzQcAAAAJ",
+                        "https://github.com/alex-pv01",
+                        "https://x.com/alexpujolv",
+                        "https://alexpujolv.substack.com/",
+                        "https://orcid.org/0009-0004-0126-6692",
+                        "https://vbn.aau.dk/en/persons/alexpv/"
+                    ]
+                }
+            }
+        ]
     }
     </script>
     
