@@ -2,8 +2,7 @@
   "nav": {
     "home": "Home",
     "publications": "Publications",
-    "thoughts": "Thoughts",
-    "news": "News"
+    "thoughts": "Thoughts"
   },
   "home": {
     "location": "Aalborg, Denmark",

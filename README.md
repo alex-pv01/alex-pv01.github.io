@@ -22,7 +22,7 @@ It is a static site with plain HTML, CSS and JavaScript. GitHub Pages serves the
 | `js/language.js` | Language switcher, applies `translations/*.json` |
 | `js/theme.js` | Light/dark theme, follows the system setting until toggled |
 | `js/mobile-menu.js` | Menu button for the theme and language controls on small screens |
-| `js/home.js` | Fills the home page's sections and places its menu |
+| `js/home.js` | Fills the home page's sections and centres the portrait on the first screen |
 | `js/posts.js` | Reads the posts' front matter, for the home and thoughts pages |
 | `data/software.json`, `data/news.json` | Software and news shown on the home page |
 | `img/me.jpeg`, `img/me-300.jpg` | The portrait: full size for link previews, 300 px for the home page |
@@ -97,7 +97,7 @@ Posts are written in one language; only the interface around them is translated.
 
 ## The home page
 
-Below the portrait, the home page has four sections, filled by `js/home.js` from the site's data. A section with nothing in it stays hidden, and so does its link in the menu. The menu starts above the portrait and stays at the top once scrolled there; it links to every section but the latest work, which comes right under the portrait.
+Below the portrait, the home page has four sections, filled by `js/home.js` from the site's data. A section with nothing in it stays hidden. The home page has no menu: the Publications and Thoughts sections end with a link to their pages.
 
 | Section | Comes from | Shows |
 | --- | --- | --- |

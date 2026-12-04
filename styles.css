@@ -980,7 +980,7 @@ h1 {
    HOME: portrait, sticky menu, sections
    ======================================== */
 
-/* js/home.js hides empty sections and menu links */
+/* js/home.js hides empty sections */
 [hidden] {
     display: none !important;
 }
@@ -994,30 +994,6 @@ h1 {
     margin-bottom: var(--hero-bottom, 15vh);
 }
 
-/* The menu rides up with the page, then stays at the top: a thin bar, its
-   links on the same line as the language selector and the theme button
-   (centred 26px from the top) */
-.content.home .site-nav {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    display: flex;
-    align-items: center;
-    min-height: 52px;
-    margin: 0 -20px;
-    padding: 0 20px;
-    background: var(--bg-color);
-    transition: box-shadow 0.2s ease;
-}
-
-.content.home .site-nav ul li {
-    margin-bottom: 0;
-}
-
-.content.home .site-nav.stuck {
-    box-shadow: 0 1px 0 var(--border-color);
-}
-
 @media (prefers-reduced-motion: no-preference) {
     html:has(body.home) {
         scroll-behavior: smooth;
@@ -1027,7 +1003,7 @@ h1 {
 /* .content section sets 2em: this has to be more specific */
 .content .home-section {
     margin-top: 9em;
-    scroll-margin-top: 80px;   /* the menu's 52px and some air */
+    scroll-margin-top: 30px;
 }
 
 .home-section h2 {
@@ -1241,12 +1217,6 @@ h1 {
 
     .content nav ul li::before {
         content: none;
-    }
-
-    /* centred on the menu button's line (27px from the top) */
-    .content.home .site-nav {
-        padding-right: 60px;
-        min-height: 54px;
     }
 
     /* the menu of the other pages on the menu button's line */

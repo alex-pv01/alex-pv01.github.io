@@ -8,7 +8,7 @@
                  then a link to it
    Thoughts      the posts in thoughts/posts.json (at most 11), then a link
 
-   A section with nothing in it stays hidden, and so does its menu link. */
+   A section with nothing in it stays hidden. */
 (function () {
     'use strict';
 
@@ -25,15 +25,6 @@
     function show(id) {
         document.getElementById(id).hidden = false;
         shown.add(id);
-    }
-
-    // Menu links to the sections that were filled; the others are hidden
-    function linkSections() {
-        document.querySelectorAll('.site-nav a[data-section]').forEach(a => {
-            const id = a.dataset.section;
-            if (shown.has(id)) a.setAttribute('href', '#' + id);
-            a.closest('li').hidden = !shown.has(id);
-        });
     }
 
     async function getJSON(url) {
@@ -185,24 +176,15 @@
         show('thoughts');
     }
 
-    // The portrait centred in the first screen: the menu starts above it and,
-    // being sticky, rides up with the first scroll until it stays at the top.
+    // The portrait centred in the first screen, or near the top of a screen
+    // it does not fit: on phones below the menu button (⋮, 45px high), whose
+    // line it leaves free
     function placeHero() {
-        const nav = document.querySelector('.site-nav'), hero = document.querySelector('.home-hero');
-        const used = nav.offsetHeight + hero.offsetHeight;
-        // on a phone whose screen it does not fit, the menu starts at the very
-        // top, on the menu button's line
-        const top = Math.max(window.innerWidth < 600 ? 0 : 20, (window.innerHeight - used) / 2);
+        const used = document.querySelector('.home-hero').offsetHeight;
+        const top = Math.max(window.innerWidth < 600 ? 56 : 20, (window.innerHeight - used) / 2);
         const root = document.documentElement.style;
         root.setProperty('--hero-top', `${top}px`);
         root.setProperty('--hero-bottom', `${Math.max(40, window.innerHeight - top - used)}px`);
-    }
-
-    function watchNav() {
-        const nav = document.querySelector('.site-nav');
-        const update = () => nav.classList.toggle('stuck', nav.getBoundingClientRect().top <= 0.5);
-        window.addEventListener('scroll', update, { passive: true });
-        update();
     }
 
     // On phones the abstract is folded to a few lines (styles.css)
@@ -222,13 +204,11 @@
     async function init() {
         foldSummary();
         placeHero();
-        watchNav();
         window.addEventListener('resize', placeHero, { passive: true });
         if (document.fonts) document.fonts.ready.then(placeHero);
         const papers = await getPapers();
         fillPublications(papers);
         await Promise.all([fillLatest(papers), fillNews(), fillThoughts()]);
-        linkSections();
         // a link straight to a section (index.html#news) lands once the sections are filled
         const target = location.hash && document.getElementById(location.hash.slice(1));
         if (target && !target.hidden) target.scrollIntoView();
