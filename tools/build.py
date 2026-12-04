@@ -12,7 +12,7 @@ already in its <head>. Search engines other than Google, and the link previews
 of LinkedIn, X, WhatsApp or Slack, do not run JavaScript and only see what is
 written there. The text itself is still rendered in the browser from <slug>.md.
 Pages it made for posts no longer listed are removed. It also rewrites
-sitemap.xml.
+sitemap.xml, which lists the papers' project pages (papers/*.html) too.
 
 While posts.json is empty the thoughts page has nothing on it: the script
 then hides the links to it (every <li data-posts> in the site's pages gets
@@ -30,8 +30,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://alex-pv01.github.io/'
-# The pages listed in the sitemap besides the posts, and the thoughts page
-# once there are posts
+# The pages listed in the sitemap besides the posts, the papers' project
+# pages (papers/*.html), and the thoughts page once there are posts
 PAGES = ['', 'publications.html']
 MARK = '<!-- Made by tools/build.py'
 
@@ -137,7 +137,7 @@ def mark_posts(has_posts):
     li = '<li data-posts>' if has_posts else '<li data-posts hidden>'
     noindex = re.compile(r'^([ \t]*)(<!-- noindex while there are no posts[^\n]*-->\n)'
                          r'(?:[ \t]*<meta name="robots" content="noindex">\n)?', re.M)
-    for page in sorted(ROOT.glob('*.html')) + [ROOT / 'thoughts' / 'post.html']:
+    for page in sorted(ROOT.glob('*.html')) + sorted(ROOT.glob('papers/*.html')) + [ROOT / 'thoughts' / 'post.html']:
         text = page.read_text(encoding='utf-8')
         new = re.sub(r'<li data-posts(?: hidden)?>', li, text)
         new = noindex.sub(lambda m: m.group(1) + m.group(2) + (
@@ -179,7 +179,8 @@ def main():
             page.unlink()
             print(f'removed thoughts/{page.name}')
 
-    urls = [f'  <url><loc>{SITE}{path}</loc></url>' for path in PAGES + (['thoughts.html'] if made else [])]
+    papers = [f'papers/{page.name}' for page in sorted(ROOT.glob('papers/*.html'))]
+    urls = [f'  <url><loc>{SITE}{path}</loc></url>' for path in PAGES + papers + (['thoughts.html'] if made else [])]
     for name in sorted(made):
         urls.append(f'  <url><loc>{SITE}thoughts/{name}</loc><lastmod>{dates[name]}</lastmod></url>')
     (ROOT / 'sitemap.xml').write_text(

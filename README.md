@@ -10,11 +10,12 @@ It is a static site with plain HTML, CSS and JavaScript. GitHub Pages serves the
 | --- | --- |
 | `index.html` | Home: the portrait on the first screen, then the latest papers and software, news, publications and thoughts (see below) |
 | `publications.html` | Peer-reviewed publications |
+| `papers/<id>.html` | A paper's project page (see [Project pages](#project-pages)); its figures are in `img/papers/<id>/` |
 | `thoughts.html` | Blog index, built in the browser from `thoughts/posts.json` |
 | `thoughts/post.html` | Renders one Markdown post: `post.html?md=<file>.md` |
 | `thoughts/*.md` | Blog posts |
 | `thoughts/<slug>.html` | A post's own page, made by `tools/build.py` from `post.html`: do not edit |
-| `tools/build.py` | Makes the posts' pages and `sitemap.xml`; hides the thoughts page while it has no posts |
+| `tools/build.py` | Makes the posts' pages and `sitemap.xml` (with the project pages); hides the thoughts page while it has no posts |
 | `tools/icons.py` | Makes the icon font with only the icons the site uses (see [Icons](#icons)) |
 | `sitemap.xml`, `robots.txt` | For search engines: the pages to index |
 | `404.html` | Shown by GitHub Pages for any address it does not have |
@@ -24,6 +25,7 @@ It is a static site with plain HTML, CSS and JavaScript. GitHub Pages serves the
 | `js/mobile-menu.js` | Menu button for the theme and language controls on small screens |
 | `js/home.js` | Fills the home page's sections and centres the portrait on the first screen |
 | `js/posts.js` | Reads the posts' front matter, for the home and thoughts pages |
+| `js/project.js` | The BibTeX copy button of the project pages |
 | `data/software.json`, `data/news.json` | Software and news shown on the home page |
 | `img/me.jpeg`, `img/me-300.jpg` | The portrait: full size for link previews, 300 px for the home page |
 | `img/software/` | Pictures for the software cards |
@@ -118,6 +120,17 @@ The home page reads the same file. Attributes on the `<article>` set how the pap
 - `data-selected`: the paper is among the latest on the home page.
 
 A card in the latest papers opens the paper itself, where its title links to.
+
+## Project pages
+
+A paper can have a page of its own, `papers/<id>.html`, named after the `id` of its `<article>`. `papers/hyperbolic-unlearning.html` is the model: copy it and replace its contents. It has the venue, title, authors with their affiliations, the links (paper, supplementary, arXiv, code, BibTeX), a figure, the abstract, the method, the main results, and the BibTeX. Everything on it comes from the paper: the abstract as published, the figures from the arXiv source, the numbers of its tables as printed.
+
+- **Figures** go in `img/papers/<id>/`, as PNG on a white background (they keep it in the dark theme), about 640 px wide, or 480 px for those shown four in a row. `preview.png`, 1200 × 630, is the picture of link previews (`og:image`) and of the paper on the publications page.
+- **Equations** are typeset once with MathJax and kept as inline SVG, which follows the text colour, so that the page loads no MathJax.
+- **Tables** of results are `<table class="results">` inside `<div class="table-scroll">`, which scrolls sideways when the table is wider than the screen.
+- **The `<head>`** holds the paper's own title, description, address, `og:` tags and structured data (`ScholarlyArticle`); update all of them.
+
+Then link it from the paper in `publications.html`, first among its links (`<a class="page" href="papers/<id>.html">Project page</a>`), and run `python3 tools/build.py`, which adds every `papers/*.html` to the sitemap.
 
 ## Add software or news
 

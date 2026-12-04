@@ -849,6 +849,7 @@ h1 {
 .paper-fig img {
     display: block;
     width: 100%;
+    height: auto;
 }
 
 /* a coloured box until the paper has its image */
@@ -972,6 +973,251 @@ h1 {
     .paper {
         grid-template-columns: 1fr;
         gap: 1em;
+    }
+}
+
+
+/* ========================================
+   PROJECT PAGES: a paper's own page, papers/*.html
+   ======================================== */
+
+.project-head {
+    margin: 1.5em 0 2.5em;
+}
+
+.project-head h1 {
+    font-size: 2em;
+    line-height: 1.2em;
+    margin: 0 0 0.6em;
+}
+
+.project-head .authors {
+    font-size: 1em;
+    margin-bottom: 0.4em;
+}
+
+.project-head a, .project-head a:visited {
+    font-style: normal;
+}
+
+.project-head .authors a::after {
+    content: none;
+}
+
+.project-head sup {
+    font-size: 0.65em;
+    line-height: 0;
+}
+
+.authors sup {
+    margin-left: 0.15em;
+}
+
+.affiliations {
+    font-size: 0.82em;
+    line-height: 1.5em;
+    color: var(--text-secondary);
+    margin: 0 0 1.2em;
+}
+
+.affiliations sup {
+    margin-right: 0.15em;
+}
+
+.project-head .paper-links {
+    font-size: 0.85em;
+    line-height: 2em;
+}
+
+/* each link whole on its line, with its arrow */
+.project-head .paper-links a {
+    white-space: nowrap;
+}
+
+/* a link to a part of the same page, and to a project page of this site */
+.paper-links a.local::after {
+    content: '\2193';
+}
+
+.paper-links a.page::after {
+    content: '\2192';
+}
+
+.project-section h2 {
+    font-size: 1.5em;
+    margin: 0 0 0.6em;
+}
+
+.content section.project-section {
+    margin-top: 2.5em;
+}
+
+/* Figures from the paper: drawn on white, so they keep it in the dark theme */
+.project-fig {
+    margin: 2em 0;
+}
+
+.project-fig .panels {
+    display: grid;
+    gap: 0.8em;
+}
+
+.project-fig .panels.two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.project-fig .panels.four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.project-fig .panels figure {
+    margin: 0;
+}
+
+.project-fig img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #ffffff;
+}
+
+.project-fig .panels figcaption {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.7em;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    text-align: center;
+    margin-top: 0.5em;
+}
+
+.project-fig > figcaption {
+    font-size: 0.88em;
+    line-height: 1.55em;
+    color: var(--text-secondary);
+    margin-top: 1em;
+}
+
+/* a series' colour in a caption: a dot before its name */
+.key {
+    white-space: nowrap;
+}
+
+.key::before {
+    content: '';
+    display: inline-block;
+    width: 0.6em;
+    height: 0.6em;
+    border-radius: 50%;
+    background: var(--key);
+    margin-right: 0.3em;
+}
+
+/* An equation typeset by MathJax as SVG, shrunk to fit narrow screens */
+.equation {
+    text-align: center;
+    margin: 1.4em 0;
+    font-size: 1.1em;
+}
+
+.equation svg {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Tables of results, ruled as in the paper; wide ones scroll sideways */
+.table-scroll {
+    overflow-x: auto;
+    margin: 1.2em 0 0;
+}
+
+table.results {
+    border-collapse: collapse;
+    min-width: 100%;
+    font-size: 0.85em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    border-top: 1.5px solid var(--text-color);
+    border-bottom: 1.5px solid var(--text-color);
+}
+
+.results th, .results td {
+    padding: 0.35em 0.5em;
+    text-align: center;
+}
+
+.results thead th {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.82em;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+}
+
+.results thead tr:first-child th {
+    color: var(--text-color);
+}
+
+.results thead tr:last-child th {
+    border-bottom: 1px solid var(--text-color);
+}
+
+.results tbody th {
+    text-align: left;
+}
+
+.results tr.group > * {
+    border-top: 1px solid var(--border-color);
+}
+
+.table-note {
+    font-size: 0.82em;
+    color: var(--text-secondary);
+    margin-top: 0.5em;
+}
+
+/* BibTeX, with a button that copies it (js/project.js), in the corner of
+   the last line, which holds only the closing brace */
+.bibtex {
+    position: relative;
+}
+
+.bibtex pre {
+    margin: 0;
+    font-size: 0.8em;
+    white-space: pre;
+    overflow-x: auto;
+}
+
+.bibtex .copy {
+    position: absolute;
+    bottom: 0.7em;
+    right: 0.7em;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 0.25em 0.7em;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.72em;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.bibtex .copy:hover {
+    color: var(--text-color);
+}
+
+@media screen and (max-width: 599px) {
+    .project-head h1 {
+        font-size: 1.6em;
+    }
+
+    .project-fig .panels.four {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .equation {
+        font-size: 1em;
     }
 }
 
