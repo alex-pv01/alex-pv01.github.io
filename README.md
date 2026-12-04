@@ -112,10 +112,12 @@ Edit the list in `publications.html`, newest first. Each paper is one `<article 
 
 The home page reads the same file. Attributes on the `<article>` set how the paper appears there:
 
-- `id`: the anchor its card in the latest papers leads to.
+- `id`: its anchor (`publications.html#<id>`), and the name of its project page, if it has one.
 - `data-short`: the short title in bold on the card.
 - `data-tagline`: the one line under it.
 - `data-selected`: the paper is among the latest on the home page.
+
+A card in the latest papers opens the paper itself, where its title links to.
 
 ## Add software or news
 

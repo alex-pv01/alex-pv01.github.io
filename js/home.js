@@ -54,8 +54,8 @@
                     text: article.dataset.tagline || '',
                     image: img ? img.getAttribute('src') : null,
                     tint: tint ? tint[1].trim() : null,
+                    url: article.querySelector('.paper-title a')?.getAttribute('href') || null,   // the paper, where its title leads
                     selected: article.hasAttribute('data-selected'),
-                    onHome: false,
                 };
             });
         } catch (error) {
@@ -100,9 +100,8 @@
     async function fillLatest(papers) {
         const software = (await getJSON('data/software.json')).slice(0, MAX_LATEST);
         const selected = papers.filter(p => p.selected).slice(0, MAX_LATEST);
-        // a paper's card leads to it in the Publications section, or on its page
-        const href = p => (p.onHome && p.id ? '#' : 'publications.html#') + p.id;
-        const shelves = [['latest-papers', selected.map(p => card({ ...p, href: href(p) }))],
+        // a paper's card opens the paper, as its title does
+        const shelves = [['latest-papers', selected.map(p => card({ ...p, href: p.url || 'publications.html#' + p.id, external: Boolean(p.url) }))],
                          ['latest-software', software.map(s => card({ title: s.name, text: s.text, image: s.image, href: s.url, external: true }))]];
         for (const [id, cards] of shelves) {
             const shelf = document.getElementById(id);
@@ -157,7 +156,6 @@
                 button.textContent = open ? 'Show less' : 'Read more';
             });
             list.appendChild(article);
-            paper.onHome = true;
         }
         show('publications');
     }
