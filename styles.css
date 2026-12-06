@@ -1066,8 +1066,18 @@ h1 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.project-fig .panels.three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .project-fig .panels.four {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* a figure that is not as wide as the column, centred */
+.project-fig.narrow > img {
+    max-width: 560px;
+    margin: 0 auto;
 }
 
 .project-fig .panels figure {
@@ -1170,6 +1180,16 @@ table.results {
     border-top: 1px solid var(--border-color);
 }
 
+/* the difference with the row it is compared to, after the value */
+.results .delta {
+    font-size: 0.82em;
+    color: var(--plant-ink);
+}
+
+.results .delta.down {
+    color: var(--fire-ink);
+}
+
 .table-note {
     font-size: 0.82em;
     color: var(--text-secondary);
@@ -1214,6 +1234,10 @@ table.results {
 
     .project-fig .panels.four {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .project-fig .panels.three {
+        grid-template-columns: 1fr;
     }
 
     .equation {

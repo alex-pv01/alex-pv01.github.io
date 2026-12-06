@@ -125,9 +125,9 @@ A card in the latest papers opens the paper itself, where its title links to.
 
 A paper can have a page of its own, `papers/<id>.html`, named after the `id` of its `<article>`. `papers/hyperbolic-unlearning.html` is the model: copy it and replace its contents. It has the venue, title, authors with their affiliations, the links (paper, supplementary, arXiv, code, BibTeX), a figure, the abstract, the method, the main results, and the BibTeX. Everything on it comes from the paper: the abstract as published, the figures from the arXiv source, the numbers of its tables as printed.
 
-- **Figures** go in `img/papers/<id>/`, as PNG on a white background (they keep it in the dark theme), about 640 px wide, or 480 px for those shown four in a row. `preview.png`, 1200 × 630, is the picture of link previews (`og:image`) and of the paper on the publications page.
+- **Figures** go in `img/papers/<id>/`, on a white background (they keep it in the dark theme): PNG for plots and diagrams, JPG for those with photographs. A figure as wide as the column is about 1500 px wide; those shown side by side (`<div class="panels two">`, `three` or `four`) about 640 px; `<figure class="project-fig narrow">` centres one that should stay smaller. `preview.png` or `preview.jpg`, 1200 × 630, is the picture of link previews (`og:image`) and of the paper on the publications page.
 - **Equations** are typeset once with MathJax and kept as inline SVG, which follows the text colour, so that the page loads no MathJax.
-- **Tables** of results are `<table class="results">` inside `<div class="table-scroll">`, which scrolls sideways when the table is wider than the screen.
+- **Tables** of results are `<table class="results">` inside `<div class="table-scroll">`, which scrolls sideways when the table is wider than the screen. A difference after a value is `<span class="delta">(+3.8)</span>`, or `delta down` when it is negative.
 - **The `<head>`** holds the paper's own title, description, address, `og:` tags and structured data (`ScholarlyArticle`); update all of them.
 
 Then link it from the paper in `publications.html`, first among its links (`<a class="page" href="papers/<id>.html">Project page</a>`), and run `python3 tools/build.py`, which adds every `papers/*.html` to the sitemap.

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>A Hyperbolic Perspective on Hierarchical Structure in Object-Centric Scene Representations · Àlex Pujol Vidal</title>
+    <meta name="description" content="Projecting the slots of object-centric models onto the Lorentz hyperboloid reveals the hierarchy they already encode. CVPR 2026 Workshops.">
+    <link rel="canonical" href="https://alex-pv01.github.io/papers/hyperbolic-slots.html">
+    <link rel="icon" href="../favicon.ico" sizes="32x32">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <!-- How the page looks when its link is shared (Open Graph; twitter: for X) -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="A Hyperbolic Perspective on Hierarchical Structure in Object-Centric Scene Representations">
+    <meta property="og:description" content="Projecting the slots of object-centric models onto the Lorentz hyperboloid reveals the hierarchy they already encode. CVPR 2026 Workshops.">
+    <meta property="og:url" content="https://alex-pv01.github.io/papers/hyperbolic-slots.html">
+    <meta property="og:site_name" content="Àlex Pujol Vidal">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://alex-pv01.github.io/img/papers/hyperbolic-slots/preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The pipeline: slots from a frozen model are projected onto the Lorentz hyperboloid and compared with a hierarchy built from their masks">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@alexpujolv">
+    <meta name="twitter:creator" content="@alexpujolv">
+    <link rel="stylesheet" media="screen" href="../styles.css">
+    <link rel="me" href="https://x.com/alexpujolv">
+    <!-- The paper, for search engines (schema.org) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ScholarlyArticle",
+        "name": "A Hyperbolic Perspective on Hierarchical Structure in Object-Centric Scene Representations",
+        "url": "https://alex-pv01.github.io/papers/hyperbolic-slots.html",
+        "image": "https://alex-pv01.github.io/img/papers/hyperbolic-slots/preview.jpg",
+        "datePublished": "2026-06",
+        "pagination": "8476-8485",
+        "isPartOf": {
+            "@type": "PublicationVolume",
+            "name": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Workshops"
+        },
+        "author": [
+            {
+                "@type": "Person",
+                "name": "Neelu Madan",
+                "sameAs": "https://orcid.org/0000-0001-5778-3470"
+            },
+            {
+                "@type": "Person",
+                "@id": "https://alex-pv01.github.io/#me",
+                "name": "Àlex Pujol Vidal",
+                "url": "https://alex-pv01.github.io/"
+            },
+            {
+                "@type": "Person",
+                "name": "Andreas Møgelmose",
+                "sameAs": "https://orcid.org/0000-0003-0328-382X"
+            },
+            {
+                "@type": "Person",
+                "name": "Sergio Escalera",
+                "sameAs": "https://orcid.org/0000-0003-0617-8873"
+            },
+            {
+                "@type": "Person",
+                "name": "Kamal Nasrollahi",
+                "sameAs": "https://orcid.org/0000-0002-1953-0429"
+            },
+            {
+                "@type": "Person",
+                "name": "Graham W. Taylor",
+                "sameAs": "https://orcid.org/0000-0001-5867-3652"
+            },
+            {
+                "@type": "Person",
+                "name": "Thomas B. Moeslund",
+                "sameAs": "https://orcid.org/0000-0001-7584-5209"
+            }
+        ],
+        "sameAs": [
+            "https://openaccess.thecvf.com/content/CVPR2026W/PVUW/html/Madan_A_Hyperbolic_Perspective_on_Hierarchical_Structure_in_Object-Centric_Scene_Representations_CVPRW_2026_paper.html",
+            "https://arxiv.org/abs/2603.14022"
+        ],
+        "codeRepository": "https://github.com/NeeluMadan/HHS"
+    }
+    </script>
+
+<script src="../js/theme.js"></script>
+</head>
+<body>
+
+    <div id="content" class="content thought project">
+        <div id="header">
+            <nav style="margin-left: 0.2ex">
+                <ul>
+                    <li><a href="../" data-i18n="nav.home">home</a></li>
+                    <li><a href="../publications.html" data-i18n="nav.publications">publications</a></li>
+                    <li data-posts hidden><a href="../thoughts.html" data-i18n="nav.thoughts">thoughts</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <header class="project-head">
+            <p class="venue">CVPR 2026 Workshops · PVUW, WiCV</p>
+            <h1>A Hyperbolic Perspective on Hierarchical Structure in Object-Centric Scene Representations</h1>
+            <p class="authors"><a href="https://orcid.org/0000-0001-5778-3470">Neelu Madan</a><sup>1</sup>, <b class="me"><a href="../"><span style="color: var(--highlight-first);">À</span>lex<span class="surname"> Pujol Vidal</span></a></b><sup>1</sup>, <a href="https://orcid.org/0000-0003-0328-382X">Andreas Møgelmose</a><sup>1</sup>, <a href="https://orcid.org/0000-0003-0617-8873">Sergio Escalera</a><sup>1,2</sup>, <a href="https://orcid.org/0000-0002-1953-0429">Kamal Nasrollahi</a><sup>1,3</sup>, <a href="https://orcid.org/0000-0001-5867-3652">Graham W. Taylor</a><sup>4</sup>, <a href="https://orcid.org/0000-0001-7584-5209">Thomas B. Moeslund</a><sup>1</sup></p>
+            <p class="affiliations"><sup>1</sup>Aalborg University &amp; Pioneer Centre for AI · <sup>2</sup>Universitat de Barcelona &amp; Computer Vision Center · <sup>3</sup>Milestone Systems · <sup>4</sup>University of Guelph &amp; Vector Institute</p>
+            <p class="paper-links">
+                <a href="https://openaccess.thecvf.com/content/CVPR2026W/PVUW/html/Madan_A_Hyperbolic_Perspective_on_Hierarchical_Structure_in_Object-Centric_Scene_Representations_CVPRW_2026_paper.html" target="_blank" rel="noopener">Paper</a><a href="https://arxiv.org/abs/2603.14022" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/NeeluMadan/HHS" target="_blank" rel="noopener">Code</a><a class="local" href="#bibtex">BibTeX</a>
+            </p>
+        </header>
+
+        <figure class="project-fig">
+            <img src="../img/papers/hyperbolic-slots/pipeline.jpg" width="1528" height="585" alt="Diagram of the pipeline: an image goes through a frozen DINO model and slot attention; the slots are decoded into masks that give a visual hierarchy, and are also mapped onto a hyperboloid to be compared with it">
+            <figcaption>Overview of the post-hoc pipeline. Patch features from a frozen DINOv2 backbone are decoded into <i>N</i> slot representations via slot attention. The Euclidean path reconstructs slot masks through the baseline decoder, from which ground-truth parent–child pairs are derived via mask inclusion. The hyperbolic path projects the same slots onto the Lorentz hyperboloid via the exponential map, where geodesic distances and Lorentz norms are used for hierarchical analysis, without any modification to the original training.</figcaption>
+        </figure>
+
+        <section class="project-section">
+            <h2>Abstract</h2>
+            <p>Slot attention has emerged as a powerful framework for unsupervised object-centric learning, decomposing visual scenes into a small set of compact vector representations called slots, each capturing a distinct region or object. However, these slots are learned in Euclidean space, which provides no geometric inductive bias for the hierarchical relationships that naturally structure visual scenes. In this work, we propose a simple post-hoc pipeline to project Euclidean slot embeddings onto the Lorentz hyperboloid of hyperbolic space, without modifying the underlying training pipeline. We construct five-level visual hierarchies directly from slot attention masks and analyse whether hyperbolic geometry reveals latent hierarchical structure that remains invisible in Euclidean space. Integrating our pipeline with SPOT (images), VideoSAUR (video), and SlotContrast (video), We find that hyperbolic projection exposes a consistent scene-level to object-level organisation, where coarse slots occupy greater manifold depth than fine slots, which is absent in Euclidean space. We further identify a "curvature&ndash;task tradeoff": low curvature (c=0.2) matches or outperforms Euclidean on parent slot retrieval, while moderate curvature (c=0.5) achieves better inter-level separation. Together, these findings suggest that slot representations already encode latent hierarchy that hyperbolic geometry reveals, motivating end-to-end hyperbolic training as a natural next step.</p>
+        </section>
+
+        <section class="project-section">
+            <h2>Method</h2>
+            <p>The slots come from existing models, used as they are, with their pretrained weights and no retraining: SPOT on images, VideoSAUR and SlotContrast on video. Each scene is decomposed at five granularities, with 3, 5, 7, 11 and 13 slots, and the parent of a fine slot is the coarse slot whose mask covers the largest share of its own. Every slot is then projected onto the Lorentz hyperboloid with the exponential map at the origin, at a fixed curvature <i>c</i> of 0.2, 0.5 or 1:</p>
+            <!-- Typeset once by MathJax and kept as SVG (the page loads no MathJax) -->
+            <p class="equation" role="img" aria-label="The slot on the hyperboloid is the exponential map at the origin o of the slot s i: cosh of the square root of c times the norm of s i, times o, plus sinh of the same, times s i over the square root of c times the norm of s i"><svg xmlns="http://www.w3.org/2000/svg" width="42.693ex" height="8.806ex" role="img" focusable="false" viewBox="0 -2196.1 18870.4 3892.2" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -3.837ex;"><defs><path id="MJX-1-TEX-B-1D42C" d="M38 315Q38 339 45 360T70 404T127 440T223 453Q273 453 320 436L338 445L357 453H366Q380 453 383 447T386 403V387V355Q386 331 383 326T365 321H355H349Q333 321 329 324T324 341Q317 406 224 406H216Q123 406 123 353Q123 334 143 321T188 304T244 294T285 286Q305 281 325 273T373 237T412 172Q414 162 414 142Q414 -6 230 -6Q154 -6 117 22L68 -6H58Q44 -6 41 0T38 42V73Q38 85 38 101T37 122Q37 144 42 148T68 153H75Q87 153 91 151T97 147T103 132Q131 46 220 46H230Q257 46 265 47Q330 58 330 108Q330 127 316 142Q300 156 284 162Q271 168 212 178T122 202Q38 243 38 315Z"></path><path id="MJX-1-TEX-N-28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path><path id="MJX-1-TEX-C-4C" d="M62 -22T47 -22T32 -11Q32 -1 56 24T83 55Q113 96 138 172T180 320T234 473T323 609Q364 649 419 677T531 705Q559 705 578 696T604 671T615 645T618 623V611Q618 582 615 571T598 548Q581 531 558 520T518 509Q503 509 503 520Q503 523 505 536T507 560Q507 590 494 610T452 630Q423 630 410 617Q367 578 333 492T271 301T233 170Q211 123 204 112L198 103L224 102Q281 102 369 79T509 52H523Q535 64 544 87T579 128Q616 152 641 152Q656 152 656 142Q656 101 588 40T433 -22Q381 -22 289 1T156 28L141 29L131 20Q111 0 87 -11Z"></path><path id="MJX-1-TEX-N-29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"></path><path id="MJX-1-TEX-I-1D456" d="M184 600Q184 624 203 642T247 661Q265 661 277 649T290 619Q290 596 270 577T226 557Q211 557 198 567T184 600ZM21 287Q21 295 30 318T54 369T98 420T158 442Q197 442 223 419T250 357Q250 340 236 301T196 196T154 83Q149 61 149 51Q149 26 166 26Q175 26 185 29T208 43T235 78T260 137Q263 149 265 151T282 153Q302 153 302 143Q302 135 293 112T268 61T223 11T161 -11Q129 -11 102 10T74 74Q74 91 79 106T122 220Q160 321 166 341T173 380Q173 404 156 404H154Q124 404 99 371T61 287Q60 286 59 284T58 281T56 279T53 278T49 278T41 278H27Q21 284 21 287Z"></path><path id="MJX-1-TEX-N-3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path><path id="MJX-1-TEX-N-65" d="M28 218Q28 273 48 318T98 391T163 433T229 448Q282 448 320 430T378 380T406 316T415 245Q415 238 408 231H126V216Q126 68 226 36Q246 30 270 30Q312 30 342 62Q359 79 369 104L379 128Q382 131 395 131H398Q415 131 415 121Q415 117 412 108Q393 53 349 21T250 -11Q155 -11 92 58T28 218ZM333 275Q322 403 238 411H236Q228 411 220 410T195 402T166 381T143 340T127 274V267H333V275Z"></path><path id="MJX-1-TEX-N-78" d="M201 0Q189 3 102 3Q26 3 17 0H11V46H25Q48 47 67 52T96 61T121 78T139 96T160 122T180 150L226 210L168 288Q159 301 149 315T133 336T122 351T113 363T107 370T100 376T94 379T88 381T80 383Q74 383 44 385H16V431H23Q59 429 126 429Q219 429 229 431H237V385Q201 381 201 369Q201 367 211 353T239 315T268 274L272 270L297 304Q329 345 329 358Q329 364 327 369T322 376T317 380T310 384L307 385H302V431H309Q324 428 408 428Q487 428 493 431H499V385H492Q443 385 411 368Q394 360 377 341T312 257L296 236L358 151Q424 61 429 57T446 50Q464 46 499 46H516V0H510H502Q494 1 482 1T457 2T432 2T414 3Q403 3 377 3T327 1L304 0H295V46H298Q309 46 320 51T331 63Q331 65 291 120L250 175Q249 174 219 133T185 88Q181 83 181 74Q181 63 188 55T206 46Q208 46 208 23V0H201Z"></path><path id="MJX-1-TEX-N-70" d="M36 -148H50Q89 -148 97 -134V-126Q97 -119 97 -107T97 -77T98 -38T98 6T98 55T98 106Q98 140 98 177T98 243T98 296T97 335T97 351Q94 370 83 376T38 385H20V408Q20 431 22 431L32 432Q42 433 61 434T98 436Q115 437 135 438T165 441T176 442H179V416L180 390L188 397Q247 441 326 441Q407 441 464 377T522 216Q522 115 457 52T310 -11Q242 -11 190 33L182 40V-45V-101Q182 -128 184 -134T195 -145Q216 -148 244 -148H260V-194H252L228 -193Q205 -192 178 -192T140 -191Q37 -191 28 -194H20V-148H36ZM424 218Q424 292 390 347T305 402Q234 402 182 337V98Q222 26 294 26Q345 26 384 80T424 218Z"></path><path id="MJX-1-TEX-N-6D" d="M41 46H55Q94 46 102 60V68Q102 77 102 91T102 122T103 161T103 203Q103 234 103 269T102 328V351Q99 370 88 376T43 385H25V408Q25 431 27 431L37 432Q47 433 65 434T102 436Q119 437 138 438T167 441T178 442H181V402Q181 364 182 364T187 369T199 384T218 402T247 421T285 437Q305 442 336 442Q351 442 364 440T387 434T406 426T421 417T432 406T441 395T448 384T452 374T455 366L457 361L460 365Q463 369 466 373T475 384T488 397T503 410T523 422T546 432T572 439T603 442Q729 442 740 329Q741 322 741 190V104Q741 66 743 59T754 49Q775 46 803 46H819V0H811L788 1Q764 2 737 2T699 3Q596 3 587 0H579V46H595Q656 46 656 62Q657 64 657 200Q656 335 655 343Q649 371 635 385T611 402T585 404Q540 404 506 370Q479 343 472 315T464 232V168V108Q464 78 465 68T468 55T477 49Q498 46 526 46H542V0H534L510 1Q487 2 460 2T422 3Q319 3 310 0H302V46H318Q379 46 379 62Q380 64 380 200Q379 335 378 343Q372 371 358 385T334 402T308 404Q263 404 229 370Q202 343 195 315T187 232V168V108Q187 78 188 68T191 55T200 49Q221 46 249 46H265V0H257L234 1Q210 2 183 2T145 3Q42 3 33 0H25V46H41Z"></path><path id="MJX-1-TEX-I-1D450" d="M34 159Q34 268 120 355T306 442Q362 442 394 418T427 355Q427 326 408 306T360 285Q341 285 330 295T319 325T330 359T352 380T366 386H367Q367 388 361 392T340 400T306 404Q276 404 249 390Q228 381 206 359Q162 315 142 235T121 119Q121 73 147 50Q169 26 205 26H209Q321 26 394 111Q403 121 406 121Q410 121 419 112T429 98T420 83T391 55T346 25T282 0T202 -11Q127 -11 81 37T34 159Z"></path><path id="MJX-1-TEX-B-1D428" d="M287 -5Q228 -5 182 10T109 48T63 102T39 161T32 219Q32 272 50 314T94 382T154 423T214 446T265 452H279Q319 452 326 451Q428 439 485 376T542 221Q542 156 514 108T442 33Q384 -5 287 -5ZM399 230V250Q399 280 398 298T391 338T372 372T338 392T282 401Q241 401 212 380Q190 363 183 334T175 230Q175 202 175 189T177 153T183 118T195 91T215 68T245 56T287 50Q348 50 374 84Q388 101 393 132T399 230Z"></path><path id="MJX-1-TEX-N-63" d="M370 305T349 305T313 320T297 358Q297 381 312 396Q317 401 317 402T307 404Q281 408 258 408Q209 408 178 376Q131 329 131 219Q131 137 162 90Q203 29 272 29Q313 29 338 55T374 117Q376 125 379 127T395 129H409Q415 123 415 120Q415 116 411 104T395 71T366 33T318 2T249 -11Q163 -11 99 53T34 214Q34 318 99 383T250 448T370 421T404 357Q404 334 387 320Z"></path><path id="MJX-1-TEX-N-6F" d="M28 214Q28 309 93 378T250 448Q340 448 405 380T471 215Q471 120 407 55T250 -10Q153 -10 91 57T28 214ZM250 30Q372 30 372 193V225V250Q372 272 371 288T364 326T348 362T317 390T268 410Q263 411 252 411Q222 411 195 399Q152 377 139 338T126 246V226Q126 130 145 91Q177 30 250 30Z"></path><path id="MJX-1-TEX-N-73" d="M295 316Q295 356 268 385T190 414Q154 414 128 401Q98 382 98 349Q97 344 98 336T114 312T157 287Q175 282 201 278T245 269T277 256Q294 248 310 236T342 195T359 133Q359 71 321 31T198 -10H190Q138 -10 94 26L86 19L77 10Q71 4 65 -1L54 -11H46H42Q39 -11 33 -5V74V132Q33 153 35 157T45 162H54Q66 162 70 158T75 146T82 119T101 77Q136 26 198 26Q295 26 295 104Q295 133 277 151Q257 175 194 187T111 210Q75 227 54 256T33 318Q33 357 50 384T93 424T143 442T187 447H198Q238 447 268 432L283 424L292 431Q302 440 314 448H322H326Q329 448 335 442V310L329 304H301Q295 310 295 316Z"></path><path id="MJX-1-TEX-N-68" d="M41 46H55Q94 46 102 60V68Q102 77 102 91T102 124T102 167T103 217T103 272T103 329Q103 366 103 407T103 482T102 542T102 586T102 603Q99 622 88 628T43 637H25V660Q25 683 27 683L37 684Q47 685 66 686T103 688Q120 689 140 690T170 693T181 694H184V367Q244 442 328 442Q451 442 463 329Q464 322 464 190V104Q464 66 466 59T477 49Q498 46 526 46H542V0H534L510 1Q487 2 460 2T422 3Q319 3 310 0H302V46H318Q379 46 379 62Q380 64 380 200Q379 335 378 343Q372 371 358 385T334 402T308 404Q263 404 229 370Q202 343 195 315T187 232V168V108Q187 78 188 68T191 55T200 49Q221 46 249 46H265V0H257L234 1Q210 2 183 2T145 3Q42 3 33 0H25V46H41Z"></path><path id="MJX-1-TEX-SO-28" d="M152 251Q152 646 388 850H416Q422 844 422 841Q422 837 403 816T357 753T302 649T255 482T236 250Q236 124 255 19T301 -147T356 -251T403 -315T422 -340Q422 -343 416 -349H388Q359 -325 332 -296T271 -213T212 -97T170 56T152 251Z"></path><path id="MJX-1-TEX-N-221A" d="M95 178Q89 178 81 186T72 200T103 230T169 280T207 309Q209 311 212 311H213Q219 311 227 294T281 177Q300 134 312 108L397 -77Q398 -77 501 136T707 565T814 786Q820 800 834 800Q841 800 846 794T853 782V776L620 293L385 -193Q381 -200 366 -200Q357 -200 354 -197Q352 -195 256 15L160 225L144 214Q129 202 113 190T95 178Z"></path><path id="MJX-1-TEX-N-2016" d="M133 736Q138 750 153 750Q164 750 170 739Q172 735 172 250T170 -239Q164 -250 152 -250Q144 -250 138 -244L137 -243Q133 -241 133 -179T132 250Q132 731 133 736ZM329 739Q334 750 346 750Q353 750 361 744L362 743Q366 741 366 679T367 250T367 -178T362 -243L361 -244Q355 -250 347 -250Q335 -250 329 -239Q327 -235 327 250T329 739Z"></path><path id="MJX-1-TEX-SO-29" d="M305 251Q305 -145 69 -349H56Q43 -349 39 -347T35 -338Q37 -333 60 -307T108 -239T160 -136T204 27T221 250T204 473T160 636T108 740T60 807T35 839Q35 850 50 850H56H69Q197 743 256 566Q305 425 305 251Z"></path><path id="MJX-1-TEX-N-2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"></path><path id="MJX-1-TEX-N-69" d="M69 609Q69 637 87 653T131 669Q154 667 171 652T188 609Q188 579 171 564T129 549Q104 549 87 564T69 609ZM247 0Q232 3 143 3Q132 3 106 3T56 1L34 0H26V46H42Q70 46 91 49Q100 53 102 60T104 102V205V293Q104 345 102 359T88 378Q74 385 41 385H30V408Q30 431 32 431L42 432Q52 433 70 434T106 436Q123 437 142 438T171 441T182 442H185V62Q190 52 197 50T232 46H255V0H247Z"></path><path id="MJX-1-TEX-N-6E" d="M41 46H55Q94 46 102 60V68Q102 77 102 91T102 122T103 161T103 203Q103 234 103 269T102 328V351Q99 370 88 376T43 385H25V408Q25 431 27 431L37 432Q47 433 65 434T102 436Q119 437 138 438T167 441T178 442H181V402Q181 364 182 364T187 369T199 384T218 402T247 421T285 437Q305 442 336 442Q450 438 463 329Q464 322 464 190V104Q464 66 466 59T477 49Q498 46 526 46H542V0H534L510 1Q487 2 460 2T422 3Q319 3 310 0H302V46H318Q379 46 379 62Q380 64 380 200Q379 335 378 343Q372 371 358 385T334 402T308 404Q263 404 229 370Q202 343 195 315T187 232V168V108Q187 78 188 68T191 55T200 49Q221 46 249 46H265V0H257L234 1Q210 2 183 2T145 3Q42 3 33 0H25V46H41Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mtable"><g data-mml-node="mtr" transform="translate(0,1135.4)"><g data-mml-node="mtd"><g data-mml-node="msubsup"><g data-mml-node="TeXAtom" data-mjx-texclass="ORD"><g data-mml-node="mi"><use data-c="1D42C" xlink:href="#MJX-1-TEX-B-1D42C"></use></g></g><g data-mml-node="TeXAtom" transform="translate(487,530.4) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mo"><use data-c="28" xlink:href="#MJX-1-TEX-N-28"></use></g><g data-mml-node="TeXAtom" data-mjx-texclass="ORD" transform="translate(389,0)"><g data-mml-node="mi"><use data-c="4C" xlink:href="#MJX-1-TEX-C-4C"></use></g></g><g data-mml-node="mo" transform="translate(1079,0)"><use data-c="29" xlink:href="#MJX-1-TEX-N-29"></use></g></g><g data-mml-node="mi" transform="translate(487,-293.8) scale(0.707)"><use data-c="1D456" xlink:href="#MJX-1-TEX-I-1D456"></use></g></g><g data-mml-node="mo" transform="translate(1852.8,0)"><use data-c="3D" xlink:href="#MJX-1-TEX-N-3D"></use></g><g data-mml-node="msubsup" transform="translate(2908.6,0)"><g data-mml-node="mi"><use data-c="65" xlink:href="#MJX-1-TEX-N-65"></use><use data-c="78" xlink:href="#MJX-1-TEX-N-78" transform="translate(444,0)"></use><use data-c="70" xlink:href="#MJX-1-TEX-N-70" transform="translate(972,0)"></use><use data-c="6D" xlink:href="#MJX-1-TEX-N-6D" transform="translate(1528,0)"></use></g><g data-mml-node="mi" transform="translate(2394,413) scale(0.707)"><use data-c="1D450" xlink:href="#MJX-1-TEX-I-1D450"></use></g><g data-mml-node="TeXAtom" transform="translate(2394,-247) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="TeXAtom" data-mjx-texclass="ORD"><g data-mml-node="mi"><use data-c="1D428" xlink:href="#MJX-1-TEX-B-1D428"></use></g></g></g></g><g data-mml-node="mo" transform="translate(5759.2,0)"><use data-c="28" xlink:href="#MJX-1-TEX-N-28"></use></g><g data-mml-node="msub" transform="translate(6148.2,0)"><g data-mml-node="TeXAtom" data-mjx-texclass="ORD"><g data-mml-node="mi"><use data-c="1D42C" xlink:href="#MJX-1-TEX-B-1D42C"></use></g></g><g data-mml-node="mi" transform="translate(487,-150) scale(0.707)"><use data-c="1D456" xlink:href="#MJX-1-TEX-I-1D456"></use></g></g><g data-mml-node="mo" transform="translate(6929.1,0)"><use data-c="29" xlink:href="#MJX-1-TEX-N-29"></use></g></g><g data-mml-node="mtd" transform="translate(7318.1,0)"><g data-mml-node="mi"></g><g data-mml-node="mo" transform="translate(277.8,0)"><use data-c="3D" xlink:href="#MJX-1-TEX-N-3D"></use></g><g data-mml-node="mi" transform="translate(1333.6,0)"><use data-c="63" xlink:href="#MJX-1-TEX-N-63"></use><use data-c="6F" xlink:href="#MJX-1-TEX-N-6F" transform="translate(444,0)"></use><use data-c="73" xlink:href="#MJX-1-TEX-N-73" transform="translate(944,0)"></use><use data-c="68" xlink:href="#MJX-1-TEX-N-68" transform="translate(1338,0)"></use></g><g data-mml-node="mstyle" transform="translate(3227.6,0)"><g data-mml-node="mspace"></g></g><g data-mml-node="mrow" transform="translate(3227.2,0)"><g data-mml-node="mo" transform="translate(0 -0.5)"><use data-c="28" xlink:href="#MJX-1-TEX-SO-28"></use></g><g data-mml-node="msqrt" transform="translate(458,0)"><g transform="translate(853,0)"><g data-mml-node="mi"><use data-c="1D450" xlink:href="#MJX-1-TEX-I-1D450"></use></g></g><g data-mml-node="mo" transform="translate(0,30.8)"><use data-c="221A" xlink:href="#MJX-1-TEX-N-221A"></use></g><rect width="433" height="60" x="853" y="770.8"></rect></g><g data-mml-node="mstyle" transform="translate(1744,0)"><g data-mml-node="mspace"></g></g><g data-mml-node="mo" transform="translate(1911,0)"><use data-c="2016" xlink:href="#MJX-1-TEX-N-2016"></use></g><g data-mml-node="msub" transform="translate(2411,0)"><g data-mml-node="TeXAtom" data-mjx-texclass="ORD"><g data-mml-node="mi"><use data-c="1D42C" xlink:href="#MJX-1-TEX-B-1D42C"></use></g></g><g data-mml-node="mi" transform="translate(487,-150) scale(0.707)"><use data-c="1D456" xlink:href="#MJX-1-TEX-I-1D456"></use></g></g><g data-mml-node="mo" transform="translate(3192,0)"><use data-c="2016" xlink:href="#MJX-1-TEX-N-2016"></use></g><g data-mml-node="mo" transform="translate(3692,0) translate(0 -0.5)"><use data-c="29" xlink:href="#MJX-1-TEX-SO-29"></use></g></g><g data-mml-node="TeXAtom" data-mjx-texclass="ORD" transform="translate(7377.2,0)"><g data-mml-node="mi"><use data-c="1D428" xlink:href="#MJX-1-TEX-B-1D428"></use></g></g></g></g><g data-mml-node="mtr" transform="translate(0,-643.1)"><g data-mml-node="mtd" transform="translate(7318.1,0)"></g><g data-mml-node="mtd" transform="translate(7318.1,0)"><g data-mml-node="mstyle"><g data-mml-node="mspace"></g></g><g data-mml-node="mo" transform="translate(1000,0)"><use data-c="2B" xlink:href="#MJX-1-TEX-N-2B"></use></g><g data-mml-node="mi" transform="translate(1944.7,0)"><use data-c="73" xlink:href="#MJX-1-TEX-N-73"></use><use data-c="69" xlink:href="#MJX-1-TEX-N-69" transform="translate(394,0)"></use><use data-c="6E" xlink:href="#MJX-1-TEX-N-6E" transform="translate(672,0)"></use><use data-c="68" xlink:href="#MJX-1-TEX-N-68" transform="translate(1228,0)"></use></g><g data-mml-node="mstyle" transform="translate(3728.7,0)"><g data-mml-node="mspace"></g></g><g data-mml-node="mrow" transform="translate(3728.3,0)"><g data-mml-node="mo" transform="translate(0 -0.5)"><use data-c="28" xlink:href="#MJX-1-TEX-SO-28"></use></g><g data-mml-node="msqrt" transform="translate(458,0)"><g transform="translate(853,0)"><g data-mml-node="mi"><use data-c="1D450" xlink:href="#MJX-1-TEX-I-1D450"></use></g></g><g data-mml-node="mo" transform="translate(0,30.8)"><use data-c="221A" xlink:href="#MJX-1-TEX-N-221A"></use></g><rect width="433" height="60" x="853" y="770.8"></rect></g><g data-mml-node="mstyle" transform="translate(1744,0)"><g data-mml-node="mspace"></g></g><g data-mml-node="mo" transform="translate(1911,0)"><use data-c="2016" xlink:href="#MJX-1-TEX-N-2016"></use></g><g data-mml-node="msub" transform="translate(2411,0)"><g data-mml-node="TeXAtom" data-mjx-texclass="ORD"><g data-mml-node="mi"><use data-c="1D42C" xlink:href="#MJX-1-TEX-B-1D42C"></use></g></g><g data-mml-node="mi" transform="translate(487,-150) scale(0.707)"><use data-c="1D456" xlink:href="#MJX-1-TEX-I-1D456"></use></g></g><g data-mml-node="mo" transform="translate(3192,0)"><use data-c="2016" xlink:href="#MJX-1-TEX-N-2016"></use></g><g data-mml-node="mo" transform="translate(3692,0) translate(0 -0.5)"><use data-c="29" xlink:href="#MJX-1-TEX-SO-29"></use></g></g><g data-mml-node="mfrac" transform="translate(7878.3,0)"><g data-mml-node="msub" transform="translate(1446.5,676)"><g data-mml-node="TeXAtom" data-mjx-texclass="ORD"><g data-mml-node="mi"><use data-c="1D42C" xlink:href="#MJX-1-TEX-B-1D42C"></use></g></g><g data-mml-node="mi" transform="translate(487,-150) scale(0.707)"><use data-c="1D456" xlink:href="#MJX-1-TEX-I-1D456"></use></g></g><g data-mml-node="mrow" transform="translate(220,-803)"><g data-mml-node="msqrt"><g transform="translate(853,0)"><g data-mml-node="mi"><use data-c="1D450" xlink:href="#MJX-1-TEX-I-1D450"></use></g></g><g data-mml-node="mo" transform="translate(0,-17)"><use data-c="221A" xlink:href="#MJX-1-TEX-N-221A"></use></g><rect width="433" height="60" x="853" y="723"></rect></g><g data-mml-node="mstyle" transform="translate(1286,0)"><g data-mml-node="mspace"></g></g><g data-mml-node="mo" transform="translate(1453,0)"><use data-c="2016" xlink:href="#MJX-1-TEX-N-2016"></use></g><g data-mml-node="msub" transform="translate(1953,0)"><g data-mml-node="TeXAtom" data-mjx-texclass="ORD"><g data-mml-node="mi"><use data-c="1D42C" xlink:href="#MJX-1-TEX-B-1D42C"></use></g></g><g data-mml-node="mi" transform="translate(487,-150) scale(0.707)"><use data-c="1D456" xlink:href="#MJX-1-TEX-I-1D456"></use></g></g><g data-mml-node="mo" transform="translate(2734,0)"><use data-c="2016" xlink:href="#MJX-1-TEX-N-2016"></use></g></g><rect width="3434" height="60" x="120" y="220"></rect></g></g></g></g></g></g></svg></p>
+            <p>Two things are then measured on the projected slots: whether the five levels separate by their distance to the origin, and whether the coarse slot nearest to a fine slot is its parent, with the geodesic distance against the Euclidean cosine distance.</p>
+        </section>
+
+        <section class="project-section">
+            <h2>Results</h2>
+            <figure class="project-fig">
+                <div class="panels three">
+                    <figure><img src="../img/papers/hyperbolic-slots/violin-slotcontrast.png" width="760" height="478" loading="lazy" alt="Violin plots of the distance to the origin of the five levels, in Euclidean space and on the hyperboloid at three curvatures, for SlotContrast: the overlap between levels goes from 0.49 to 0.41, 0.38 and 0.37"><figcaption>SlotContrast (YTVIS)</figcaption></figure>
+                    <figure><img src="../img/papers/hyperbolic-slots/violin-videosaur.png" width="760" height="491" loading="lazy" alt="The same violin plots for VideoSAURv2"><figcaption>VideoSAURv2 (YTVIS)</figcaption></figure>
+                    <figure><img src="../img/papers/hyperbolic-slots/violin-spot.png" width="760" height="491" loading="lazy" alt="The same violin plots for SPOT"><figcaption>SPOT (COCO)</figcaption></figure>
+                </div>
+                <figcaption>Distance from each level's centroid to the origin, for the five levels and the four geometries, over 300 video frames (SlotContrast, VideoSAURv2) and 5000 images (SPOT). OV is the overlap between levels: lower means better separated. The largest drop comes with the first projection, from Euclidean to <i>c</i> = 0.2 (0.49 to 0.41 on SlotContrast, 0.62 to 0.37 on VideoSAURv2, 0.51 to 0.36 on SPOT); <i>c</i> = 0.5 adds a little, and beyond it the distributions are only compressed. In all three models the depth order is inverted: coarse slots lie furthest from the origin, fine slots closest.</figcaption>
+            </figure>
+
+            <p>For parent retrieval, low curvature (<i>c</i> = 0.2) matches or slightly improves on Euclidean for the coarser transitions, and retrieval degrades as the curvature grows. With the level separation above, this is the curvature–task tradeoff: low curvature for retrieving parents, moderate curvature for telling the levels apart.</p>
+            <div class="table-scroll">
+                <table class="results">
+                    <thead>
+                        <tr><th rowspan="2">Model</th><th rowspan="2">Geometry</th><th colspan="4">Hit@1 (%) ↑</th></tr>
+                        <tr><th>3 → 5</th><th>5 → 7</th><th>7 → 11</th><th>11 → 13</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th rowspan="4">SlotContrast</th><td>Euclidean</td><td>77.2</td><td>79.7</td><td><b>72.4</b></td><td><b>70.5</b></td></tr>
+                        <tr><td>Lorentz, <i>c</i> = 0.2</td><td><b>77.8</b></td><td><b>79.9</b></td><td>71.8</td><td>70.2</td></tr>
+                        <tr><td>Lorentz, <i>c</i> = 0.5</td><td>77.2</td><td>78.8</td><td>71.1</td><td>69.9</td></tr>
+                        <tr><td>Lorentz, <i>c</i> = 1.0</td><td>76.1</td><td>77.4</td><td>69.3</td><td>68.7</td></tr>
+                        <tr class="group"><th rowspan="4">VideoSAURv2</th><td>Euclidean</td><td>91.5</td><td>93.2</td><td><b>88.6</b></td><td><b>88.1</b></td></tr>
+                        <tr><td>Lorentz, <i>c</i> = 0.2</td><td><b>91.9</b></td><td><b>93.3</b></td><td>88.5</td><td><b>88.1</b></td></tr>
+                        <tr><td>Lorentz, <i>c</i> = 0.5</td><td>91.3</td><td>92.8</td><td>88.5</td><td><b>88.1</b></td></tr>
+                        <tr><td>Lorentz, <i>c</i> = 1.0</td><td>90.8</td><td>92.4</td><td>87.8</td><td>88.0</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="table-note">Parent slot retrieval between consecutive levels, Table 2 of the paper: the percentage of fine slots whose parent is the nearest coarse slot. In bold, the best of each model and transition.</p>
+        </section>
+
+        <section class="project-section" id="bibtex">
+            <h2>BibTeX</h2>
+            <div class="bibtex">
+                <button class="copy" type="button">Copy</button>
+<pre>@InProceedings{Madan_2026_CVPR,
+    author    = {Madan, Neelu and Pujol Vidal, {\`A}lex and M{\o}gelmose, Andreas and Escalera, Sergio and Nasrollahi, Kamal and Taylor, Graham W. and Moeslund, Thomas B.},
+    title     = {A Hyperbolic Perspective on Hierarchical Structure in Object-Centric Scene Representations},
+    booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Workshops},
+    month     = {June},
+    year      = {2026},
+    pages     = {8476--8485}
+}</pre>
+            </div>
+        </section>
+
+        <p class="page-footer">
+            Libertas perfundet omnia luce
+        </p>
+    </div>
+
+    <!-- Language Selector -->
+    <div class="language-selector">
+        <span data-lang="en" class="active-en">en</span>
+        <span class="separator">|</span>
+        <span data-lang="cat">cat</span>
+        <span class="separator">|</span>
+        <span data-lang="dk">dk</span>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">
+        <i class="bi bi-three-dots-vertical"></i>
+    </button>
+
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+        <i class="bi bi-moon-fill"></i>
+    </button>
+
+<script src="../js/language.js"></script>
+<script src="../js/mobile-menu.js"></script>
+<script src="../js/project.js"></script>
+<script src="../js/motif.js"></script>
+</body></html>

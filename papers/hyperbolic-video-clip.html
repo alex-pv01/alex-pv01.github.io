@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fine-Tuned Hyperbolic CLIP Models are Good Video Learners · Àlex Pujol Vidal</title>
+    <meta name="description" content="A systematic comparison of Euclidean and hyperbolic CLIP models fine-tuned on video, for zero-shot action recognition. CVPR 2026 Workshops.">
+    <link rel="canonical" href="https://alex-pv01.github.io/papers/hyperbolic-video-clip.html">
+    <link rel="icon" href="../favicon.ico" sizes="32x32">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <!-- How the page looks when its link is shared (Open Graph; twitter: for X) -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Fine-Tuned Hyperbolic CLIP Models are Good Video Learners">
+    <meta property="og:description" content="A systematic comparison of Euclidean and hyperbolic CLIP models fine-tuned on video, for zero-shot action recognition. CVPR 2026 Workshops.">
+    <meta property="og:url" content="https://alex-pv01.github.io/papers/hyperbolic-video-clip.html">
+    <meta property="og:site_name" content="Àlex Pujol Vidal">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://alex-pv01.github.io/img/papers/hyperbolic-video-clip/preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The two architectures compared: CLIP with cosine similarity on a sphere, and HyCoCLIP with geodesic distance on a hyperboloid">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@alexpujolv">
+    <meta name="twitter:creator" content="@alexpujolv">
+    <link rel="stylesheet" media="screen" href="../styles.css">
+    <link rel="me" href="https://x.com/alexpujolv">
+    <!-- The paper, for search engines (schema.org) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ScholarlyArticle",
+        "name": "Fine-Tuned Hyperbolic CLIP Models are Good Video Learners",
+        "url": "https://alex-pv01.github.io/papers/hyperbolic-video-clip.html",
+        "image": "https://alex-pv01.github.io/img/papers/hyperbolic-video-clip/preview.jpg",
+        "datePublished": "2026-06",
+        "pagination": "7445-7453",
+        "isPartOf": {
+            "@type": "PublicationVolume",
+            "name": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Workshops"
+        },
+        "author": [
+            {
+                "@type": "Person",
+                "@id": "https://alex-pv01.github.io/#me",
+                "name": "Àlex Pujol Vidal",
+                "url": "https://alex-pv01.github.io/"
+            },
+            {
+                "@type": "Person",
+                "name": "Sergio Escalera",
+                "sameAs": "https://orcid.org/0000-0003-0617-8873"
+            },
+            {
+                "@type": "Person",
+                "name": "Kamal Nasrollahi",
+                "sameAs": "https://orcid.org/0000-0002-1953-0429"
+            },
+            {
+                "@type": "Person",
+                "name": "Thomas B. Moeslund",
+                "sameAs": "https://orcid.org/0000-0001-7584-5209"
+            }
+        ],
+        "sameAs": [
+            "https://openaccess.thecvf.com/content/CVPR2026W/MMFM5/html/Vidal_Fine-tuned_Hyperbolic_CLIP_Models_are_Good_Video_Learners_CVPRW_2026_paper.html"
+        ]
+    }
+    </script>
+
+<script src="../js/theme.js"></script>
+</head>
+<body>
+
+    <div id="content" class="content thought project">
+        <div id="header">
+            <nav style="margin-left: 0.2ex">
+                <ul>
+                    <li><a href="../" data-i18n="nav.home">home</a></li>
+                    <li><a href="../publications.html" data-i18n="nav.publications">publications</a></li>
+                    <li data-posts hidden><a href="../thoughts.html" data-i18n="nav.thoughts">thoughts</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <header class="project-head">
+            <p class="venue">CVPR 2026 Workshops · MMFM5</p>
+            <h1>Fine-Tuned Hyperbolic CLIP Models are Good Video Learners</h1>
+            <p class="authors"><b class="me"><a href="../"><span style="color: var(--highlight-first);">À</span>lex<span class="surname"> Pujol Vidal</span></a></b><sup>1</sup>, <a href="https://orcid.org/0000-0003-0617-8873">Sergio Escalera</a><sup>1,2</sup>, <a href="https://orcid.org/0000-0002-1953-0429">Kamal Nasrollahi</a><sup>1,3</sup>, <a href="https://orcid.org/0000-0001-7584-5209">Thomas B. Moeslund</a><sup>1</sup></p>
+            <p class="affiliations"><sup>1</sup>Aalborg University &amp; Pioneer Centre for AI · <sup>2</sup>Universitat de Barcelona &amp; Computer Vision Center · <sup>3</sup>Milestone Systems</p>
+            <p class="paper-links">
+                <a href="https://openaccess.thecvf.com/content/CVPR2026W/MMFM5/html/Vidal_Fine-tuned_Hyperbolic_CLIP_Models_are_Good_Video_Learners_CVPRW_2026_paper.html" target="_blank" rel="noopener">Paper</a><a href="https://openaccess.thecvf.com/content/CVPR2026W/MMFM5/supplemental/Vidal_Fine-tuned_Hyperbolic_CLIP_CVPRW_2026_supplemental.pdf" target="_blank" rel="noopener">Supplementary</a><a class="local" href="#bibtex">BibTeX</a>
+            </p>
+        </header>
+
+        <figure class="project-fig">
+            <img src="../img/papers/hyperbolic-video-clip/architecture.jpg" width="1528" height="636" alt="Diagram of the two models: in both, an image encoder processes the frames, a temporal aggregation joins them, and a text encoder embeds the class names; the Euclidean one normalises the features onto a sphere, the hyperbolic one maps them onto a hyperboloid">
+            <figcaption>Architecture overview. Both ViFi-CLIP (top) and ViFi-HyCoCLIP (bottom) encode video frames independently with a ViT encoder, aggregate temporal information via mean pooling, LSTM or Transformer modules, and compute similarity with the text embeddings of the classes. The key difference is the embedding geometry: ViFi-CLIP uses cosine similarity in Euclidean space, while ViFi-HyCoCLIP projects features onto the Lorentz hyperboloid and uses geodesic distance as the similarity metric.</figcaption>
+        </figure>
+
+        <section class="project-section">
+            <h2>Abstract</h2>
+            <p>Hyperbolic geometry captures visual-semantic hierarchy effectively for images, yet whether this geometric property extends to video, where temporal dynamics add complexity, remains an open question. To study this, we integrate our method with video-language models and present the first systematic comparison of Euclidean and hyperbolic for videos models in zero-shot action recognition settings. We evaluate multiple freezing strategies and temporal aggregation methods across three standard benchmarks. Beyond aggregation accuracy, we introduce a per-class diagnostic analysis that reveals when hyperbolic geometry helps and validate these findings geometrically. We observe that hyperbolic features exhibit stronger entailment cone structure, hierarchically organized accuracy gains, and semantically closer misclassifications, confirming that the learned representations capture genuinely hierarchical organization. Our results show that hyperbolic geometry yields consistent improvements across all benchmarks, establishing both a strong baseline and a diagnostic framework for future work on hyperbolic video-language learning.</p>
+        </section>
+
+        <section class="project-section">
+            <h2>Method</h2>
+            <p>The two models differ only in the geometry of the space where video and text meet. ViFi-CLIP fine-tunes CLIP on video: each frame is encoded on its own, the frame features are aggregated into one video feature, and the classes are scored by cosine similarity with the text embeddings of their names. ViFi-HyCoCLIP starts instead from HyCoCLIP, a CLIP pre-trained on the Lorentz hyperboloid: after the temporal aggregation, video and text features are projected onto the hyperboloid, and the similarity is the negative Lorentz distance. No entailment loss is used during the fine-tuning; the entailment cones serve only to analyse the result.</p>
+            <p>Both are fine-tuned on Kinetics-400 with a ViT-B/16 backbone and evaluated on its validation set and, zero-shot, on Kinetics-600, HMDB-51 and UCF-101. The comparison crosses two geometries, four freezing strategies and three temporal aggregations (mean pooling, an LSTM, a Transformer): 24 configurations per dataset.</p>
+        </section>
+
+        <section class="project-section">
+            <h2>Results</h2>
+            <p>Hyperbolic geometry improves on every benchmark, most of all under full fine-tuning. The table shows the top-1 accuracy with mean pooling, for each part of the model kept frozen: none (full fine-tuning), both encoders (the pretrained baselines), the image encoder or the text encoder. In brackets, the difference between the hyperbolic model and the Euclidean one.</p>
+            <div class="table-scroll">
+                <table class="results">
+                    <thead>
+                        <tr><th>Geometry</th><th>Frozen</th><th>K400 (val)</th><th>K600</th><th>HMDB-51</th><th>UCF-101</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th rowspan="4">Euclidean</th><td>None</td><td><u>63.1</u></td><td><u>47.0</u></td><td><u>37.3</u></td><td><u>60.7</u></td></tr>
+                        <tr><td>Backbone</td><td>27.2</td><td>35.4</td><td>19.9</td><td>41.9</td></tr>
+                        <tr><td>Image</td><td>52.8</td><td>42.8</td><td>32.9</td><td>53.4</td></tr>
+                        <tr><td>Text</td><td>55.4</td><td>42.9</td><td>35.8</td><td>59.6</td></tr>
+                        <tr class="group"><th rowspan="4">Hyperbolic</th><td>None</td><td><b>66.9</b> <span class="delta">(+3.8)</span></td><td><b>51.3</b> <span class="delta">(+4.3)</span></td><td><b>39.6</b> <span class="delta">(+2.3)</span></td><td><b>65.7</b> <span class="delta">(+4.9)</span></td></tr>
+                        <tr><td>Backbone</td><td>28.7 <span class="delta">(+1.5)</span></td><td>38.7 <span class="delta">(+3.5)</span></td><td>23.5 <span class="delta">(+2.9)</span></td><td>44.5 <span class="delta">(+2.6)</span></td></tr>
+                        <tr><td>Image</td><td>55.5 <span class="delta">(+2.7)</span></td><td>46.5 <span class="delta">(+3.7)</span></td><td>34.5 <span class="delta">(+1.5)</span></td><td>57.0 <span class="delta">(+3.6)</span></td></tr>
+                        <tr><td>Text</td><td>60.4 <span class="delta">(+5.0)</span></td><td>42.8 <span class="delta down">(−0.1)</span></td><td>37.2 <span class="delta">(+1.4)</span></td><td>59.8 <span class="delta">(+0.2)</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="table-note">Top-1 accuracy (%), from Table 2 of the paper. K400 is the validation accuracy; the other three are zero-shot transfer. In bold, the best of each column; underlined, the second best.</p>
+
+            <figure class="project-fig narrow">
+                <img src="../img/papers/hyperbolic-video-clip/per-class-gains.png" width="706" height="783" loading="lazy" alt="Bar charts of the accuracy gain of each class, sorted, for all classes and for the temporal and static subsets: 237 classes gain and 163 lose for the baselines, 338 gain and 62 lose after fine-tuning">
+                <figcaption>Per-class accuracy gains (hyperbolic − Euclidean) on the K400 validation set, for all classes and for the curated temporal and static subsets. Top: the pretrained baselines (mean pooling, frozen backbone). Bottom: the fine-tuned models (SeqLSTM, no freezing). Each box gives the number of classes that gain and that lose.</figcaption>
+            </figure>
+
+            <p>On the action taxonomy of Long et al. (200 classes of K400, in 33 parent groups and 6 super-categories), hyperbolic geometry improves the accuracy at every level, most at the finest one. After fine-tuning, its mistakes also fall more often within the same parent category: 46.3% of them, against 44.3% for the Euclidean model.</p>
+            <div class="table-scroll">
+                <table class="results">
+                    <thead>
+                        <tr><th>Geometry</th><th>Model</th><th>Child (200)</th><th>Parent (33)</th><th>Grandparent (6)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th rowspan="2">Euclidean</th><td>Baseline</td><td>34.6</td><td>54.5</td><td>68.2</td></tr>
+                        <tr><td>SeqLSTM</td><td>73.1</td><td>85.0</td><td>89.9</td></tr>
+                        <tr class="group"><th rowspan="2">Hyperbolic</th><td>Baseline</td><td>37.1 <span class="delta">(+2.5)</span></td><td>57.1 <span class="delta">(+2.6)</span></td><td>68.2 <span class="delta">(+0.0)</span></td></tr>
+                        <tr><td>SeqLSTM</td><td>77.4 <span class="delta">(+4.3)</span></td><td>87.9 <span class="delta">(+2.8)</span></td><td>91.6 <span class="delta">(+1.7)</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="table-note">Hierarchical accuracy (%) on K400, Table 8 of the paper: at the level of the class, of its parent group and of its super-category.</p>
+        </section>
+
+        <section class="project-section" id="bibtex">
+            <h2>BibTeX</h2>
+            <div class="bibtex">
+                <button class="copy" type="button">Copy</button>
+<pre>@InProceedings{PujolVidal_2026_CVPRW,
+    author    = {Pujol Vidal, {\`A}lex and Escalera, Sergio and Nasrollahi, Kamal and Moeslund, Thomas B.},
+    title     = {Fine-tuned Hyperbolic {CLIP} Models are Good Video Learners},
+    booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Workshops},
+    month     = {June},
+    year      = {2026},
+    pages     = {7445--7453}
+}</pre>
+            </div>
+        </section>
+
+        <p class="page-footer">
+            Libertas perfundet omnia luce
+        </p>
+    </div>
+
+    <!-- Language Selector -->
+    <div class="language-selector">
+        <span data-lang="en" class="active-en">en</span>
+        <span class="separator">|</span>
+        <span data-lang="cat">cat</span>
+        <span class="separator">|</span>
+        <span data-lang="dk">dk</span>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">
+        <i class="bi bi-three-dots-vertical"></i>
+    </button>
+
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+        <i class="bi bi-moon-fill"></i>
+    </button>
+
+<script src="../js/language.js"></script>
+<script src="../js/mobile-menu.js"></script>
+<script src="../js/project.js"></script>
+<script src="../js/motif.js"></script>
+</body></html>
