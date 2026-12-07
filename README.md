@@ -11,6 +11,7 @@ It is a static site with plain HTML, CSS and JavaScript. GitHub Pages serves the
 | `index.html` | Home: the portrait on the first screen, then the latest papers and software, news, publications and thoughts (see below) |
 | `publications.html` | Peer-reviewed publications |
 | `papers/<id>.html` | A paper's project page (see [Project pages](#project-pages)); its figures are in `img/papers/<id>/` |
+| `papers/project.css` | The project pages' own styles: they use none of `styles.css` |
 | `thoughts.html` | Blog index, built in the browser from `thoughts/posts.json` |
 | `thoughts/post.html` | Renders one Markdown post: `post.html?md=<file>.md` |
 | `thoughts/*.md` | Blog posts |
@@ -31,7 +32,7 @@ It is a static site with plain HTML, CSS and JavaScript. GitHub Pages serves the
 | `img/software/` | Pictures for the software cards |
 | `js/motif.js` | The animated background (see below) |
 | `styles.css` | All shared styles; colours are CSS variables at the top |
-| `fonts/` | The fonts, served from the site itself: CMU Serif (headings), Atkinson Hyperlegible (text) and Fira Code (labels), under the SIL Open Font License, and the icons (Bootstrap Icons, MIT) |
+| `fonts/` | The fonts, served from the site itself: CMU Serif (headings), Atkinson Hyperlegible (text) and Fira Code (labels), and Google Sans and Noto Sans for the project pages, all under the SIL Open Font License; and the icons (Bootstrap Icons, MIT) |
 | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | The green "À" icon, from the CMU Serif bold glyph. The SVG turns a lighter green in dark mode; the ICO is the fallback for browsers without SVG icons |
 | `.nojekyll` | Tells GitHub Pages to serve files as they are, without Jekyll |
 
@@ -123,11 +124,14 @@ A card in the latest papers opens the paper itself, where its title links to.
 
 ## Project pages
 
-A paper can have a page of its own, `papers/<id>.html`, named after the `id` of its `<article>`. `papers/hyperbolic-unlearning.html` is the model: copy it and replace its contents. It has the venue, title, authors with their affiliations, the links (paper, supplementary, arXiv, code, BibTeX), a figure, the abstract, the method, the main results, and the BibTeX. Everything on it comes from the paper: the abstract as published, the figures from the arXiv source, the numbers of its tables as printed.
+A paper can have a page of its own, `papers/<id>.html`, named after the `id` of its `<article>`. `papers/hyperbolic-unlearning.html` is the model: copy it and replace its contents. It has the title, the authors with their affiliations, the venue, the links (paper, supplementary, arXiv, code, BibTeX), a figure, the abstract, the method, the main results, and the BibTeX. Everything on it comes from the paper: the abstract as published, the figures from the arXiv source, the numbers of its tables as printed.
 
-- **Figures** go in `img/papers/<id>/`, on a white background (they keep it in the dark theme): PNG for plots and diagrams, JPG for those with photographs. A figure as wide as the column is about 1500 px wide; those shown side by side (`<div class="panels two">`, `three` or `four`) about 640 px; `<figure class="project-fig narrow">` centres one that should stay smaller. `preview.png` or `preview.jpg`, 1200 × 630, is the picture of link previews (`og:image`) and of the paper on the publications page.
+These pages do not look like the rest of the site. They have the layout that project pages usually have, that of the [Nerfies](https://nerfies.github.io) page: a centred title, the authors, dark round buttons, a first figure, then centred headings over a justified column. `papers/project.css` holds all of it and nothing comes from `styles.css`: no dark theme, no languages, no background drawing, only a bar at the top that leads back to the site. Its fonts are Google Sans and Noto Sans, served from `fonts/` (Latin subset).
+
+- **The header** is `<header class="hero">`: each author and each affiliation in a `<span class="author-block">`, so that none is split between two lines, and each link an `<a class="button">` that starts with its icon, `<span class="icon pdf">`, `arxiv`, `github` or `quote`. The icons are drawn by `papers/project.css` (Bootstrap Icons, and arXiv's mark from [Simple Icons](https://simpleicons.org/)).
+- **Figures** go in `img/papers/<id>/`, on a white background: PNG for plots and diagrams, JPG for those with photographs. The first one, in `<section class="teaser">`, comes right under the links. A figure can be as wide as the page (960 px on screen, so about 1500 px wide); those shown side by side (`<div class="panels two">`, `three` or `four`) are about 640 px; `<figure class="narrow">` centres one that should stay smaller. `preview.png` or `preview.jpg`, 1200 × 630, is the picture of link previews (`og:image`) and of the paper on the publications page.
 - **Equations** are typeset once with MathJax and kept as inline SVG, which follows the text colour, so that the page loads no MathJax.
-- **Tables** of results are `<table class="results">` inside `<div class="table-scroll">`, which scrolls sideways when the table is wider than the screen. A difference after a value is `<span class="delta">(+3.8)</span>`, or `delta down` when it is negative.
+- **Tables** of results are `<table class="results">` inside `<div class="table-scroll">`, which scrolls sideways when the table is wider than the screen. `<tr class="group">` starts a group of rows, under a heavier rule. A difference after a value is `<span class="delta">(+3.8)</span>`, or `delta down` when it is negative.
 - **The `<head>`** holds the paper's own title, description, address, `og:` tags and structured data (`ScholarlyArticle`); update all of them.
 
 Then link it from the paper in `publications.html`, first among its links (`<a class="page" href="papers/<id>.html">Project page</a>`), and run `python3 tools/build.py`, which adds every `papers/*.html` to the sitemap.
@@ -179,4 +183,4 @@ On each push, a check (`.github/workflows/check.yml`) runs `tools/build.py` and 
 
 ## Credits
 
-Fonts: [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/) and [Fira Code](https://github.com/tonsky/FiraCode). Icons: [Bootstrap Icons](https://icons.getbootstrap.com/). Markdown: [marked](https://marked.js.org/). Maths: [MathJax](https://www.mathjax.org/).
+Fonts: [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/) and [Fira Code](https://github.com/tonsky/FiraCode); on the project pages, [Google Sans](https://fonts.google.com/specimen/Google+Sans) and [Noto Sans](https://fonts.google.com/noto/specimen/Noto+Sans), with the layout of the [Nerfies](https://nerfies.github.io) page. Icons: [Bootstrap Icons](https://icons.getbootstrap.com/). Markdown: [marked](https://marked.js.org/). Maths: [MathJax](https://www.mathjax.org/).

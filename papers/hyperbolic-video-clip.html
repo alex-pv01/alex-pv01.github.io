@@ -23,7 +23,9 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@alexpujolv">
     <meta name="twitter:creator" content="@alexpujolv">
-    <link rel="stylesheet" media="screen" href="../styles.css">
+    <link rel="preload" href="../fonts/google-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/noto-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="project.css">
     <link rel="me" href="https://x.com/alexpujolv">
     <!-- The paper, for search engines (schema.org) -->
     <script type="application/ld+json">
@@ -67,49 +69,56 @@
         ]
     }
     </script>
-
-<script src="../js/theme.js"></script>
 </head>
 <body>
 
-    <div id="content" class="content thought project">
-        <div id="header">
-            <nav style="margin-left: 0.2ex">
-                <ul>
-                    <li><a href="../" data-i18n="nav.home">home</a></li>
-                    <li><a href="../publications.html" data-i18n="nav.publications">publications</a></li>
-                    <li data-posts hidden><a href="../thoughts.html" data-i18n="nav.thoughts">thoughts</a></li>
-                </ul>
-            </nav>
-        </div>
+    <!-- The way back to the site -->
+    <nav class="navbar" aria-label="Site">
+        <a href="../" aria-label="Home" title="Home"><span class="icon home"></span></a>
+        <a href="../publications.html">More research</a>
+    </nav>
 
-        <header class="project-head">
-            <p class="venue">CVPR 2026 Workshops · MMFM5</p>
-            <h1>Fine-Tuned Hyperbolic CLIP Models are Good Video Learners</h1>
-            <p class="authors"><b class="me"><a href="../"><span style="color: var(--highlight-first);">À</span>lex<span class="surname"> Pujol Vidal</span></a></b><sup>1</sup>, <a href="https://orcid.org/0000-0003-0617-8873">Sergio Escalera</a><sup>1,2</sup>, <a href="https://orcid.org/0000-0002-1953-0429">Kamal Nasrollahi</a><sup>1,3</sup>, <a href="https://orcid.org/0000-0001-7584-5209">Thomas B. Moeslund</a><sup>1</sup></p>
-            <p class="affiliations"><sup>1</sup>Aalborg University &amp; Pioneer Centre for AI · <sup>2</sup>Universitat de Barcelona &amp; Computer Vision Center · <sup>3</sup>Milestone Systems</p>
-            <p class="paper-links">
-                <a href="https://openaccess.thecvf.com/content/CVPR2026W/MMFM5/html/Vidal_Fine-tuned_Hyperbolic_CLIP_Models_are_Good_Video_Learners_CVPRW_2026_paper.html" target="_blank" rel="noopener">Paper</a><a href="https://openaccess.thecvf.com/content/CVPR2026W/MMFM5/supplemental/Vidal_Fine-tuned_Hyperbolic_CLIP_CVPRW_2026_supplemental.pdf" target="_blank" rel="noopener">Supplementary</a><a class="local" href="#bibtex">BibTeX</a>
-            </p>
+    <main>
+        <header class="hero">
+            <h1 class="publication-title">Fine-Tuned Hyperbolic CLIP Models are Good Video Learners</h1>
+            <div class="publication-authors">
+                <span class="author-block"><a href="../">Àlex Pujol Vidal</a><sup>1</sup>,</span>
+                <span class="author-block"><a href="https://orcid.org/0000-0003-0617-8873">Sergio Escalera</a><sup>1,2</sup>,</span>
+                <span class="author-block"><a href="https://orcid.org/0000-0002-1953-0429">Kamal Nasrollahi</a><sup>1,3</sup>,</span>
+                <span class="author-block"><a href="https://orcid.org/0000-0001-7584-5209">Thomas B. Moeslund</a><sup>1</sup></span>
+            </div>
+            <div class="publication-authors">
+                <span class="author-block"><sup>1</sup>Aalborg University &amp; Pioneer Centre for AI,</span>
+                <span class="author-block"><sup>2</sup>Universitat de Barcelona &amp; Computer Vision Center,</span>
+                <span class="author-block"><sup>3</sup>Milestone Systems</span>
+            </div>
+            <div class="publication-venue">CVPR 2026 Workshops · MMFM5</div>
+            <div class="publication-links">
+                <a class="button" href="https://openaccess.thecvf.com/content/CVPR2026W/MMFM5/html/Vidal_Fine-tuned_Hyperbolic_CLIP_Models_are_Good_Video_Learners_CVPRW_2026_paper.html" target="_blank" rel="noopener"><span class="icon pdf"></span>Paper</a>
+                <a class="button" href="https://openaccess.thecvf.com/content/CVPR2026W/MMFM5/supplemental/Vidal_Fine-tuned_Hyperbolic_CLIP_CVPRW_2026_supplemental.pdf" target="_blank" rel="noopener"><span class="icon pdf"></span>Supplementary</a>
+                <a class="button" href="#bibtex"><span class="icon quote"></span>BibTeX</a>
+            </div>
         </header>
 
-        <figure class="project-fig">
-            <img src="../img/papers/hyperbolic-video-clip/architecture.jpg" width="1528" height="636" alt="Diagram of the two models: in both, an image encoder processes the frames, a temporal aggregation joins them, and a text encoder embeds the class names; the Euclidean one normalises the features onto a sphere, the hyperbolic one maps them onto a hyperboloid">
-            <figcaption>Architecture overview. Both ViFi-CLIP (top) and ViFi-HyCoCLIP (bottom) encode video frames independently with a ViT encoder, aggregate temporal information via mean pooling, LSTM or Transformer modules, and compute similarity with the text embeddings of the classes. The key difference is the embedding geometry: ViFi-CLIP uses cosine similarity in Euclidean space, while ViFi-HyCoCLIP projects features onto the Lorentz hyperboloid and uses geodesic distance as the similarity metric.</figcaption>
-        </figure>
+        <section class="teaser">
+            <figure>
+                <img src="../img/papers/hyperbolic-video-clip/architecture.jpg" width="1528" height="636" alt="Diagram of the two models: in both, an image encoder processes the frames, a temporal aggregation joins them, and a text encoder embeds the class names; the Euclidean one normalises the features onto a sphere, the hyperbolic one maps them onto a hyperboloid">
+                <figcaption>Architecture overview. Both ViFi-CLIP (top) and ViFi-HyCoCLIP (bottom) encode video frames independently with a ViT encoder, aggregate temporal information via mean pooling, LSTM or Transformer modules, and compute similarity with the text embeddings of the classes. The key difference is the embedding geometry: ViFi-CLIP uses cosine similarity in Euclidean space, while ViFi-HyCoCLIP projects features onto the Lorentz hyperboloid and uses geodesic distance as the similarity metric.</figcaption>
+            </figure>
+        </section>
 
-        <section class="project-section">
+        <section class="section">
             <h2>Abstract</h2>
             <p>Hyperbolic geometry captures visual-semantic hierarchy effectively for images, yet whether this geometric property extends to video, where temporal dynamics add complexity, remains an open question. To study this, we integrate our method with video-language models and present the first systematic comparison of Euclidean and hyperbolic for videos models in zero-shot action recognition settings. We evaluate multiple freezing strategies and temporal aggregation methods across three standard benchmarks. Beyond aggregation accuracy, we introduce a per-class diagnostic analysis that reveals when hyperbolic geometry helps and validate these findings geometrically. We observe that hyperbolic features exhibit stronger entailment cone structure, hierarchically organized accuracy gains, and semantically closer misclassifications, confirming that the learned representations capture genuinely hierarchical organization. Our results show that hyperbolic geometry yields consistent improvements across all benchmarks, establishing both a strong baseline and a diagnostic framework for future work on hyperbolic video-language learning.</p>
         </section>
 
-        <section class="project-section">
+        <section class="section">
             <h2>Method</h2>
             <p>The two models differ only in the geometry of the space where video and text meet. ViFi-CLIP fine-tunes CLIP on video: each frame is encoded on its own, the frame features are aggregated into one video feature, and the classes are scored by cosine similarity with the text embeddings of their names. ViFi-HyCoCLIP starts instead from HyCoCLIP, a CLIP pre-trained on the Lorentz hyperboloid: after the temporal aggregation, video and text features are projected onto the hyperboloid, and the similarity is the negative Lorentz distance. No entailment loss is used during the fine-tuning; the entailment cones serve only to analyse the result.</p>
             <p>Both are fine-tuned on Kinetics-400 with a ViT-B/16 backbone and evaluated on its validation set and, zero-shot, on Kinetics-600, HMDB-51 and UCF-101. The comparison crosses two geometries, four freezing strategies and three temporal aggregations (mean pooling, an LSTM, a Transformer): 24 configurations per dataset.</p>
         </section>
 
-        <section class="project-section">
+        <section class="section">
             <h2>Results</h2>
             <p>Hyperbolic geometry improves on every benchmark, most of all under full fine-tuning. The table shows the top-1 accuracy with mean pooling, for each part of the model kept frozen: none (full fine-tuning), both encoders (the pretrained baselines), the image encoder or the text encoder. In brackets, the difference between the hyperbolic model and the Euclidean one.</p>
             <div class="table-scroll">
@@ -131,7 +140,7 @@
             </div>
             <p class="table-note">Top-1 accuracy (%), from Table 2 of the paper. K400 is the validation accuracy; the other three are zero-shot transfer. In bold, the best of each column; underlined, the second best.</p>
 
-            <figure class="project-fig narrow">
+            <figure class="narrow">
                 <img src="../img/papers/hyperbolic-video-clip/per-class-gains.png" width="706" height="783" loading="lazy" alt="Bar charts of the accuracy gain of each class, sorted, for all classes and for the temporal and static subsets: 237 classes gain and 163 lose for the baselines, 338 gain and 62 lose after fine-tuning">
                 <figcaption>Per-class accuracy gains (hyperbolic − Euclidean) on the K400 validation set, for all classes and for the curated temporal and static subsets. Top: the pretrained baselines (mean pooling, frozen backbone). Bottom: the fine-tuned models (SeqLSTM, no freezing). Each box gives the number of classes that gain and that lose.</figcaption>
             </figure>
@@ -153,7 +162,7 @@
             <p class="table-note">Hierarchical accuracy (%) on K400, Table 8 of the paper: at the level of the class, of its parent group and of its super-category.</p>
         </section>
 
-        <section class="project-section" id="bibtex">
+        <section class="section" id="bibtex">
             <h2>BibTeX</h2>
             <div class="bibtex">
                 <button class="copy" type="button">Copy</button>
@@ -168,32 +177,11 @@
             </div>
         </section>
 
-        <p class="page-footer">
-            Libertas perfundet omnia luce
-        </p>
-    </div>
+    </main>
 
-    <!-- Language Selector -->
-    <div class="language-selector">
-        <span data-lang="en" class="active-en">en</span>
-        <span class="separator">|</span>
-        <span data-lang="cat">cat</span>
-        <span class="separator">|</span>
-        <span data-lang="dk">dk</span>
-    </div>
+    <footer class="footer">
+        <p>This page follows the layout of the <a href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a> project page.</p>
+    </footer>
 
-    <!-- Mobile Menu Toggle -->
-    <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">
-        <i class="bi bi-three-dots-vertical"></i>
-    </button>
-
-    <!-- Theme Toggle Button -->
-    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
-        <i class="bi bi-moon-fill"></i>
-    </button>
-
-<script src="../js/language.js"></script>
-<script src="../js/mobile-menu.js"></script>
 <script src="../js/project.js"></script>
-<script src="../js/motif.js"></script>
 </body></html>

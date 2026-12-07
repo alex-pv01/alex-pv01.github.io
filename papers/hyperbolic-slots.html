@@ -23,7 +23,9 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@alexpujolv">
     <meta name="twitter:creator" content="@alexpujolv">
-    <link rel="stylesheet" media="screen" href="../styles.css">
+    <link rel="preload" href="../fonts/google-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/noto-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="project.css">
     <link rel="me" href="https://x.com/alexpujolv">
     <!-- The paper, for search engines (schema.org) -->
     <script type="application/ld+json">
@@ -84,43 +86,55 @@
         "codeRepository": "https://github.com/NeeluMadan/HHS"
     }
     </script>
-
-<script src="../js/theme.js"></script>
 </head>
 <body>
 
-    <div id="content" class="content thought project">
-        <div id="header">
-            <nav style="margin-left: 0.2ex">
-                <ul>
-                    <li><a href="../" data-i18n="nav.home">home</a></li>
-                    <li><a href="../publications.html" data-i18n="nav.publications">publications</a></li>
-                    <li data-posts hidden><a href="../thoughts.html" data-i18n="nav.thoughts">thoughts</a></li>
-                </ul>
-            </nav>
-        </div>
+    <!-- The way back to the site -->
+    <nav class="navbar" aria-label="Site">
+        <a href="../" aria-label="Home" title="Home"><span class="icon home"></span></a>
+        <a href="../publications.html">More research</a>
+    </nav>
 
-        <header class="project-head">
-            <p class="venue">CVPR 2026 Workshops · PVUW, WiCV</p>
-            <h1>A Hyperbolic Perspective on Hierarchical Structure in Object-Centric Scene Representations</h1>
-            <p class="authors"><a href="https://orcid.org/0000-0001-5778-3470">Neelu Madan</a><sup>1</sup>, <b class="me"><a href="../"><span style="color: var(--highlight-first);">À</span>lex<span class="surname"> Pujol Vidal</span></a></b><sup>1</sup>, <a href="https://orcid.org/0000-0003-0328-382X">Andreas Møgelmose</a><sup>1</sup>, <a href="https://orcid.org/0000-0003-0617-8873">Sergio Escalera</a><sup>1,2</sup>, <a href="https://orcid.org/0000-0002-1953-0429">Kamal Nasrollahi</a><sup>1,3</sup>, <a href="https://orcid.org/0000-0001-5867-3652">Graham W. Taylor</a><sup>4</sup>, <a href="https://orcid.org/0000-0001-7584-5209">Thomas B. Moeslund</a><sup>1</sup></p>
-            <p class="affiliations"><sup>1</sup>Aalborg University &amp; Pioneer Centre for AI · <sup>2</sup>Universitat de Barcelona &amp; Computer Vision Center · <sup>3</sup>Milestone Systems · <sup>4</sup>University of Guelph &amp; Vector Institute</p>
-            <p class="paper-links">
-                <a href="https://openaccess.thecvf.com/content/CVPR2026W/PVUW/html/Madan_A_Hyperbolic_Perspective_on_Hierarchical_Structure_in_Object-Centric_Scene_Representations_CVPRW_2026_paper.html" target="_blank" rel="noopener">Paper</a><a href="https://arxiv.org/abs/2603.14022" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/NeeluMadan/HHS" target="_blank" rel="noopener">Code</a><a class="local" href="#bibtex">BibTeX</a>
-            </p>
+    <main>
+        <header class="hero">
+            <h1 class="publication-title">A Hyperbolic Perspective on Hierarchical Structure in Object-Centric Scene Representations</h1>
+            <div class="publication-authors">
+                <span class="author-block"><a href="https://orcid.org/0000-0001-5778-3470">Neelu Madan</a><sup>1</sup>,</span>
+                <span class="author-block"><a href="../">Àlex Pujol Vidal</a><sup>1</sup>,</span>
+                <span class="author-block"><a href="https://orcid.org/0000-0003-0328-382X">Andreas Møgelmose</a><sup>1</sup>,</span>
+                <span class="author-block"><a href="https://orcid.org/0000-0003-0617-8873">Sergio Escalera</a><sup>1,2</sup>,</span>
+                <span class="author-block"><a href="https://orcid.org/0000-0002-1953-0429">Kamal Nasrollahi</a><sup>1,3</sup>,</span>
+                <span class="author-block"><a href="https://orcid.org/0000-0001-5867-3652">Graham W. Taylor</a><sup>4</sup>,</span>
+                <span class="author-block"><a href="https://orcid.org/0000-0001-7584-5209">Thomas B. Moeslund</a><sup>1</sup></span>
+            </div>
+            <div class="publication-authors">
+                <span class="author-block"><sup>1</sup>Aalborg University &amp; Pioneer Centre for AI,</span>
+                <span class="author-block"><sup>2</sup>Universitat de Barcelona &amp; Computer Vision Center,</span>
+                <span class="author-block"><sup>3</sup>Milestone Systems,</span>
+                <span class="author-block"><sup>4</sup>University of Guelph &amp; Vector Institute</span>
+            </div>
+            <div class="publication-venue">CVPR 2026 Workshops · PVUW, WiCV</div>
+            <div class="publication-links">
+                <a class="button" href="https://openaccess.thecvf.com/content/CVPR2026W/PVUW/html/Madan_A_Hyperbolic_Perspective_on_Hierarchical_Structure_in_Object-Centric_Scene_Representations_CVPRW_2026_paper.html" target="_blank" rel="noopener"><span class="icon pdf"></span>Paper</a>
+                <a class="button" href="https://arxiv.org/abs/2603.14022" target="_blank" rel="noopener"><span class="icon arxiv"></span>arXiv</a>
+                <a class="button" href="https://github.com/NeeluMadan/HHS" target="_blank" rel="noopener"><span class="icon github"></span>Code</a>
+                <a class="button" href="#bibtex"><span class="icon quote"></span>BibTeX</a>
+            </div>
         </header>
 
-        <figure class="project-fig">
-            <img src="../img/papers/hyperbolic-slots/pipeline.jpg" width="1528" height="585" alt="Diagram of the pipeline: an image goes through a frozen DINO model and slot attention; the slots are decoded into masks that give a visual hierarchy, and are also mapped onto a hyperboloid to be compared with it">
-            <figcaption>Overview of the post-hoc pipeline. Patch features from a frozen DINOv2 backbone are decoded into <i>N</i> slot representations via slot attention. The Euclidean path reconstructs slot masks through the baseline decoder, from which ground-truth parent–child pairs are derived via mask inclusion. The hyperbolic path projects the same slots onto the Lorentz hyperboloid via the exponential map, where geodesic distances and Lorentz norms are used for hierarchical analysis, without any modification to the original training.</figcaption>
-        </figure>
+        <section class="teaser">
+            <figure>
+                <img src="../img/papers/hyperbolic-slots/pipeline.jpg" width="1528" height="585" alt="Diagram of the pipeline: an image goes through a frozen DINO model and slot attention; the slots are decoded into masks that give a visual hierarchy, and are also mapped onto a hyperboloid to be compared with it">
+                <figcaption>Overview of the post-hoc pipeline. Patch features from a frozen DINOv2 backbone are decoded into <i>N</i> slot representations via slot attention. The Euclidean path reconstructs slot masks through the baseline decoder, from which ground-truth parent–child pairs are derived via mask inclusion. The hyperbolic path projects the same slots onto the Lorentz hyperboloid via the exponential map, where geodesic distances and Lorentz norms are used for hierarchical analysis, without any modification to the original training.</figcaption>
+            </figure>
+        </section>
 
-        <section class="project-section">
+        <section class="section">
             <h2>Abstract</h2>
             <p>Slot attention has emerged as a powerful framework for unsupervised object-centric learning, decomposing visual scenes into a small set of compact vector representations called slots, each capturing a distinct region or object. However, these slots are learned in Euclidean space, which provides no geometric inductive bias for the hierarchical relationships that naturally structure visual scenes. In this work, we propose a simple post-hoc pipeline to project Euclidean slot embeddings onto the Lorentz hyperboloid of hyperbolic space, without modifying the underlying training pipeline. We construct five-level visual hierarchies directly from slot attention masks and analyse whether hyperbolic geometry reveals latent hierarchical structure that remains invisible in Euclidean space. Integrating our pipeline with SPOT (images), VideoSAUR (video), and SlotContrast (video), We find that hyperbolic projection exposes a consistent scene-level to object-level organisation, where coarse slots occupy greater manifold depth than fine slots, which is absent in Euclidean space. We further identify a "curvature&ndash;task tradeoff": low curvature (c=0.2) matches or outperforms Euclidean on parent slot retrieval, while moderate curvature (c=0.5) achieves better inter-level separation. Together, these findings suggest that slot representations already encode latent hierarchy that hyperbolic geometry reveals, motivating end-to-end hyperbolic training as a natural next step.</p>
         </section>
 
-        <section class="project-section">
+        <section class="section">
             <h2>Method</h2>
             <p>The slots come from existing models, used as they are, with their pretrained weights and no retraining: SPOT on images, VideoSAUR and SlotContrast on video. Each scene is decomposed at five granularities, with 3, 5, 7, 11 and 13 slots, and the parent of a fine slot is the coarse slot whose mask covers the largest share of its own. Every slot is then projected onto the Lorentz hyperboloid with the exponential map at the origin, at a fixed curvature <i>c</i> of 0.2, 0.5 or 1:</p>
             <!-- Typeset once by MathJax and kept as SVG (the page loads no MathJax) -->
@@ -128,9 +142,9 @@
             <p>Two things are then measured on the projected slots: whether the five levels separate by their distance to the origin, and whether the coarse slot nearest to a fine slot is its parent, with the geodesic distance against the Euclidean cosine distance.</p>
         </section>
 
-        <section class="project-section">
+        <section class="section">
             <h2>Results</h2>
-            <figure class="project-fig">
+            <figure>
                 <div class="panels three">
                     <figure><img src="../img/papers/hyperbolic-slots/violin-slotcontrast.png" width="760" height="478" loading="lazy" alt="Violin plots of the distance to the origin of the five levels, in Euclidean space and on the hyperboloid at three curvatures, for SlotContrast: the overlap between levels goes from 0.49 to 0.41, 0.38 and 0.37"><figcaption>SlotContrast (YTVIS)</figcaption></figure>
                     <figure><img src="../img/papers/hyperbolic-slots/violin-videosaur.png" width="760" height="491" loading="lazy" alt="The same violin plots for VideoSAURv2"><figcaption>VideoSAURv2 (YTVIS)</figcaption></figure>
@@ -161,7 +175,7 @@
             <p class="table-note">Parent slot retrieval between consecutive levels, Table 2 of the paper: the percentage of fine slots whose parent is the nearest coarse slot. In bold, the best of each model and transition.</p>
         </section>
 
-        <section class="project-section" id="bibtex">
+        <section class="section" id="bibtex">
             <h2>BibTeX</h2>
             <div class="bibtex">
                 <button class="copy" type="button">Copy</button>
@@ -176,32 +190,11 @@
             </div>
         </section>
 
-        <p class="page-footer">
-            Libertas perfundet omnia luce
-        </p>
-    </div>
+    </main>
 
-    <!-- Language Selector -->
-    <div class="language-selector">
-        <span data-lang="en" class="active-en">en</span>
-        <span class="separator">|</span>
-        <span data-lang="cat">cat</span>
-        <span class="separator">|</span>
-        <span data-lang="dk">dk</span>
-    </div>
+    <footer class="footer">
+        <p>This page follows the layout of the <a href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a> project page.</p>
+    </footer>
 
-    <!-- Mobile Menu Toggle -->
-    <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">
-        <i class="bi bi-three-dots-vertical"></i>
-    </button>
-
-    <!-- Theme Toggle Button -->
-    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
-        <i class="bi bi-moon-fill"></i>
-    </button>
-
-<script src="../js/language.js"></script>
-<script src="../js/mobile-menu.js"></script>
 <script src="../js/project.js"></script>
-<script src="../js/motif.js"></script>
 </body></html>

@@ -23,7 +23,9 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@alexpujolv">
     <meta name="twitter:creator" content="@alexpujolv">
-    <link rel="stylesheet" media="screen" href="../styles.css">
+    <link rel="preload" href="../fonts/google-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/noto-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="project.css">
     <link rel="me" href="https://x.com/alexpujolv">
     <!-- The paper, for search engines (schema.org) -->
     <script type="application/ld+json">
@@ -49,46 +51,56 @@
         "codeRepository": "https://github.com/alex-pv01/HAC"
     }
     </script>
-
-<script src="../js/theme.js"></script>
 </head>
 <body>
 
-    <div id="content" class="content thought project">
-        <div id="header">
-            <nav style="margin-left: 0.2ex">
-                <ul>
-                    <li><a href="../" data-i18n="nav.home">home</a></li>
-                    <li><a href="../publications.html" data-i18n="nav.publications">publications</a></li>
-                    <li data-posts hidden><a href="../thoughts.html" data-i18n="nav.thoughts">thoughts</a></li>
-                </ul>
-            </nav>
-        </div>
+    <!-- The way back to the site -->
+    <nav class="navbar" aria-label="Site">
+        <a href="../" aria-label="Home" title="Home"><span class="icon home"></span></a>
+        <a href="../publications.html">More research</a>
+    </nav>
 
-        <header class="project-head">
-            <p class="venue">CVPR 2025 Workshops · TMM-OpenWorld</p>
-            <h1>Machine Unlearning in Hyperbolic vs. Euclidean Multimodal Contrastive Learning: Adapting Alignment Calibration to MERU</h1>
-            <p class="authors"><b class="me"><a href="../"><span style="color: var(--highlight-first);">À</span>lex<span class="surname"> Pujol Vidal</span></a></b><sup>1,3</sup>, <a href="https://orcid.org/0000-0002-1953-0429">Kamal Nasrollahi</a><sup>1,3,4</sup>, <a href="https://orcid.org/0000-0001-7584-5209">Thomas B. Moeslund</a><sup>1,4</sup>, <a href="https://orcid.org/0000-0003-0617-8873">Sergio Escalera</a><sup>1,2,4</sup></p>
-            <p class="affiliations"><sup>1</sup>Aalborg University · <sup>2</sup>University of Barcelona and Computer Vision Center · <sup>3</sup>Milestone Systems · <sup>4</sup>Pioneer Centre for Artificial Intelligence</p>
-            <p class="paper-links">
-                <a href="https://openaccess.thecvf.com/content/CVPR2025W/TMM-OpenWorld/html/Vidal_Machine_Unlearning_in_Hyperbolic_vs._Euclidean_Multimodal_Contrastive_Learning_Adapting_CVPRW_2025_paper.html" target="_blank" rel="noopener">Paper</a><a href="https://openaccess.thecvf.com/content/CVPR2025W/TMM-OpenWorld/supplemental/Vidal_Machine_Unlearning_in_CVPRW_2025_supplemental.pdf" target="_blank" rel="noopener">Supplementary</a><a href="https://arxiv.org/abs/2503.15166" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/alex-pv01/HAC" target="_blank" rel="noopener">Code</a><a class="local" href="#bibtex">BibTeX</a>
-            </p>
+    <main>
+        <header class="hero">
+            <h1 class="publication-title">Machine Unlearning in Hyperbolic vs. Euclidean Multimodal Contrastive Learning: Adapting Alignment Calibration to MERU</h1>
+            <div class="publication-authors">
+                <span class="author-block"><a href="../">Àlex Pujol Vidal</a><sup>1,3</sup>,</span>
+                <span class="author-block"><a href="https://orcid.org/0000-0002-1953-0429">Kamal Nasrollahi</a><sup>1,3,4</sup>,</span>
+                <span class="author-block"><a href="https://orcid.org/0000-0001-7584-5209">Thomas B. Moeslund</a><sup>1,4</sup>,</span>
+                <span class="author-block"><a href="https://orcid.org/0000-0003-0617-8873">Sergio Escalera</a><sup>1,2,4</sup></span>
+            </div>
+            <div class="publication-authors">
+                <span class="author-block"><sup>1</sup>Aalborg University,</span>
+                <span class="author-block"><sup>2</sup>University of Barcelona and Computer Vision Center,</span>
+                <span class="author-block"><sup>3</sup>Milestone Systems,</span>
+                <span class="author-block"><sup>4</sup>Pioneer Centre for Artificial Intelligence</span>
+            </div>
+            <div class="publication-venue">CVPR 2025 Workshops · TMM-OpenWorld</div>
+            <div class="publication-links">
+                <a class="button" href="https://openaccess.thecvf.com/content/CVPR2025W/TMM-OpenWorld/html/Vidal_Machine_Unlearning_in_Hyperbolic_vs._Euclidean_Multimodal_Contrastive_Learning_Adapting_CVPRW_2025_paper.html" target="_blank" rel="noopener"><span class="icon pdf"></span>Paper</a>
+                <a class="button" href="https://openaccess.thecvf.com/content/CVPR2025W/TMM-OpenWorld/supplemental/Vidal_Machine_Unlearning_in_CVPRW_2025_supplemental.pdf" target="_blank" rel="noopener"><span class="icon pdf"></span>Supplementary</a>
+                <a class="button" href="https://arxiv.org/abs/2503.15166" target="_blank" rel="noopener"><span class="icon arxiv"></span>arXiv</a>
+                <a class="button" href="https://github.com/alex-pv01/HAC" target="_blank" rel="noopener"><span class="icon github"></span>Code</a>
+                <a class="button" href="#bibtex"><span class="icon quote"></span>BibTeX</a>
+            </div>
         </header>
 
-        <figure class="project-fig">
-            <div class="panels two">
-                <figure><img src="../img/papers/hyperbolic-unlearning/htsne-meru.png" width="640" height="640" alt="Hyperbolic t-SNE of the original MERU: image and text embeddings of dogs, cats, pizzas and buses gathered near the origin"><figcaption>Original MERU</figcaption></figure>
-                <figure><img src="../img/papers/hyperbolic-unlearning/htsne-meru-unlearned.png" width="640" height="640" alt="Hyperbolic t-SNE of MERU after unlearning dog: the image embeddings pushed towards the boundary, the text embeddings near the origin"><figcaption>Unlearned MERU</figcaption></figure>
-            </div>
-            <figcaption>MERU's embeddings in hyperbolic t-SNE before and after removing the concept "dog". Triangles are text embeddings, circles image embeddings; colours are <span class="key" style="--key: #e377c2">dogs</span>, <span class="key" style="--key: #d62728">cats</span>, <span class="key" style="--key: #17becf">pizzas</span> and <span class="key" style="--key: #1f77b4">buses</span>. After unlearning, the image embeddings are pushed far from the origin while the text embeddings stay close to it, and the text of "dog" sits behind that of "cat" as seen from the images of dogs.</figcaption>
-        </figure>
+        <section class="teaser">
+            <figure>
+                <div class="panels two">
+                    <figure><img src="../img/papers/hyperbolic-unlearning/htsne-meru.png" width="640" height="640" alt="Hyperbolic t-SNE of the original MERU: image and text embeddings of dogs, cats, pizzas and buses gathered near the origin"><figcaption>Original MERU</figcaption></figure>
+                    <figure><img src="../img/papers/hyperbolic-unlearning/htsne-meru-unlearned.png" width="640" height="640" alt="Hyperbolic t-SNE of MERU after unlearning dog: the image embeddings pushed towards the boundary, the text embeddings near the origin"><figcaption>Unlearned MERU</figcaption></figure>
+                </div>
+                <figcaption>MERU's embeddings in hyperbolic t-SNE before and after removing the concept "dog". Triangles are text embeddings, circles image embeddings; colours are <span class="key" style="--key: #e377c2">dogs</span>, <span class="key" style="--key: #d62728">cats</span>, <span class="key" style="--key: #17becf">pizzas</span> and <span class="key" style="--key: #1f77b4">buses</span>. After unlearning, the image embeddings are pushed far from the origin while the text embeddings stay close to it, and the text of "dog" sits behind that of "cat" as seen from the images of dogs.</figcaption>
+            </figure>
+        </section>
 
-        <section class="project-section">
+        <section class="section">
             <h2>Abstract</h2>
             <p>Machine unlearning methods have become increasingly important for selective removal of harmful concepts in large multimodal models. While recent work has explored unlearning in Euclidean contrastive vision-language models, the effectiveness of concept removal in hyperbolic spaces remains unexplored. This paper explores this gap by adapting Alignment Calibration to MERU, a model that embeds images and text in hyperbolic space to better capture semantic hierarchies. Through systematic experiments and ablation studies, we demonstrate that hyperbolic geometry offers distinct advantages for concept removal, achieving lower accuracy at zero classification in forget set with reasonable performance on retain set, particularly when scaling to multiple concept removal. Our approach introduces hyperbolic-specific components including entailment calibration and norm regularization that leverage the unique properties of hyperbolic space. Comparative analysis with Euclidean models reveals fundamental differences in unlearning dynamics, with hyperbolic unlearning reorganizing the semantic hierarchy while Euclidean approaches merely disconnect cross-modal associations. These findings provide insights into the geometric properties that influence concept removal, setting a direction towards better control and safer deployment for large multimodal models.</p>
         </section>
 
-        <section class="project-section">
+        <section class="section">
             <h2>Method</h2>
             <p>Alignment Calibration (AC) removes a concept from a contrastive model such as CLIP by pushing apart the images and captions of the concept to forget, while a retain loss keeps the rest of the model as it was. Hyperbolic Alignment Calibration (HAC) carries it over to MERU, which embeds images and text in the Lorentz model of hyperbolic space: cosine similarity becomes the negative hyperbolic distance, and two entailment terms act on MERU's entailment cones. One keeps the images of retained concepts inside the cones of their captions; the other pushes the images of the forgotten concept to the edge of theirs. A last term pulls the embeddings to forget towards the origin, where hyperbolic models tend to place out-of-distribution samples.</p>
             <!-- The loss, typeset once by MathJax and kept as SVG (the page loads no MathJax) -->
@@ -96,7 +108,7 @@
             <p>Both methods start from the CLIP and MERU models that MERU's authors trained on RedCaps (ViT-S image encoder), and unlearn on 7M of its image-text pairs. Forgetting is measured by zero-shot classification: accuracy on the classes of the forgotten concepts (F-acc, lower is better) and on the other classes (R-acc, higher is better).</p>
         </section>
 
-        <section class="project-section">
+        <section class="section">
             <h2>Results</h2>
             <p>Forgetting more and more concepts at once: (A) "dog"; (B) "dog" and "cat"; (C) "dog", "cat", "food" and "plant". AC keeps a higher accuracy on the retained classes, while HAC forgets far more, and keeps forgetting as the task grows. Values in bold are the better of the two methods; a dash means the dataset has no retained or no forgotten classes for that task.</p>
             <div class="table-scroll">
@@ -117,7 +129,7 @@
             </div>
             <p class="table-note">Zero-shot classification accuracy on the retained (R) and forgotten (F) classes, Table 5 of the paper.</p>
 
-            <figure class="project-fig">
+            <figure>
                 <div class="panels four">
                     <figure><img src="../img/papers/hyperbolic-unlearning/tsne-clip.png" width="480" height="480" loading="lazy" alt="t-SNE of the original CLIP: each class in its own cluster, images and text close together"><figcaption>Original CLIP</figcaption></figure>
                     <figure><img src="../img/papers/hyperbolic-unlearning/tsne-clip-unlearned.png" width="480" height="480" loading="lazy" alt="t-SNE of CLIP after unlearning dog: images and text apart, each modality still clustered by class"><figcaption>Unlearned CLIP</figcaption></figure>
@@ -128,7 +140,7 @@
             </figure>
         </section>
 
-        <section class="project-section" id="bibtex">
+        <section class="section" id="bibtex">
             <h2>BibTeX</h2>
             <div class="bibtex">
                 <button class="copy" type="button">Copy</button>
@@ -143,32 +155,11 @@
             </div>
         </section>
 
-        <p class="page-footer">
-            Libertas perfundet omnia luce
-        </p>
-    </div>
+    </main>
 
-    <!-- Language Selector -->
-    <div class="language-selector">
-        <span data-lang="en" class="active-en">en</span>
-        <span class="separator">|</span>
-        <span data-lang="cat">cat</span>
-        <span class="separator">|</span>
-        <span data-lang="dk">dk</span>
-    </div>
+    <footer class="footer">
+        <p>This page follows the layout of the <a href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a> project page.</p>
+    </footer>
 
-    <!-- Mobile Menu Toggle -->
-    <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">
-        <i class="bi bi-three-dots-vertical"></i>
-    </button>
-
-    <!-- Theme Toggle Button -->
-    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
-        <i class="bi bi-moon-fill"></i>
-    </button>
-
-<script src="../js/language.js"></script>
-<script src="../js/mobile-menu.js"></script>
 <script src="../js/project.js"></script>
-<script src="../js/motif.js"></script>
 </body></html>

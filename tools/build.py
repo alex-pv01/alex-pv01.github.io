@@ -137,7 +137,7 @@ def mark_posts(has_posts):
     li = '<li data-posts>' if has_posts else '<li data-posts hidden>'
     noindex = re.compile(r'^([ \t]*)(<!-- noindex while there are no posts[^\n]*-->\n)'
                          r'(?:[ \t]*<meta name="robots" content="noindex">\n)?', re.M)
-    for page in sorted(ROOT.glob('*.html')) + sorted(ROOT.glob('papers/*.html')) + [ROOT / 'thoughts' / 'post.html']:
+    for page in sorted(ROOT.glob('*.html')) + [ROOT / 'thoughts' / 'post.html']:
         text = page.read_text(encoding='utf-8')
         new = re.sub(r'<li data-posts(?: hidden)?>', li, text)
         new = noindex.sub(lambda m: m.group(1) + m.group(2) + (
